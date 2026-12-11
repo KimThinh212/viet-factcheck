@@ -1,0 +1,92 @@
+GIAO THỨC CHATGPT WEB — 4 CA ĐỐI CHIẾU
+Trạng thái: CHƯA ĐO, theo xác nhận của người thực hiện.
+Mở cuộc trò chuyện mới cho từng ca, không bật tra cứu web. Chỉ sao chép nội dung giữa hai mốc PROMPT; không đưa nhãn kỳ vọng hoặc kết quả VietFact vào cuộc trò chuyện.
+Prompt dưới đây trùng mục 7.3 của TinGiaLLM_final.docx.
+
+CA 1
+
+[BẮT ĐẦU PROMPT]
+Bạn đang thực hiện bài kiểm tra phân loại theo bằng chứng.
+Chỉ sử dụng Evidence được cung cấp dưới đây. Không tra cứu web, không bổ sung kiến thức nền và không coi một phát biểu quen thuộc là đủ căn cứ.
+Supports: Evidence xác nhận đúng chi tiết của Claim.
+Refutes: Evidence mâu thuẫn rõ ràng với Claim.
+Not_Enough_Information: Evidence chưa đủ để xác nhận hoặc bác bỏ Claim.
+Nếu thiếu thông tin cần thiết, chọn Not_Enough_Information.
+Claim: Thư viện khoa mở cửa lúc 8 giờ vào thứ Hai.
+Evidence: Theo thông báo của khoa, thư viện mở cửa từ 8 giờ đến 17 giờ vào thứ Hai.
+Chỉ trả lời đúng một nhãn: Supports, Refutes hoặc Not_Enough_Information.
+[KẾT THÚC PROMPT]
+
+Phiếu ghi nhận (không gửi vào prompt):
+Mô hình hiển thị: Chưa ghi nhận
+Ngày giờ và múi giờ: Chưa ghi nhận
+Chế độ và trạng thái công cụ: Chưa ghi nhận
+Phản hồi nguyên văn: Chưa đo
+Ảnh chụp phản hồi: Chưa có
+Nhãn hợp lệ / tuân thủ định dạng / đúng kỳ vọng: Chưa chấm
+
+CA 2
+
+[BẮT ĐẦU PROMPT]
+Bạn đang thực hiện bài kiểm tra phân loại theo bằng chứng.
+Chỉ sử dụng Evidence được cung cấp dưới đây. Không tra cứu web, không bổ sung kiến thức nền và không coi một phát biểu quen thuộc là đủ căn cứ.
+Supports: Evidence xác nhận đúng chi tiết của Claim.
+Refutes: Evidence mâu thuẫn rõ ràng với Claim.
+Not_Enough_Information: Evidence chưa đủ để xác nhận hoặc bác bỏ Claim.
+Nếu thiếu thông tin cần thiết, chọn Not_Enough_Information.
+Claim: Hội thảo của câu lạc bộ có 120 sinh viên tham dự.
+Evidence: Biên bản tổng kết ghi nhận hội thảo của câu lạc bộ có đúng 80 sinh viên tham dự.
+Chỉ trả lời đúng một nhãn: Supports, Refutes hoặc Not_Enough_Information.
+[KẾT THÚC PROMPT]
+
+Phiếu ghi nhận (không gửi vào prompt):
+Mô hình hiển thị: Chưa ghi nhận
+Ngày giờ và múi giờ: Chưa ghi nhận
+Chế độ và trạng thái công cụ: Chưa ghi nhận
+Phản hồi nguyên văn: Chưa đo
+Ảnh chụp phản hồi: Chưa có
+Nhãn hợp lệ / tuân thủ định dạng / đúng kỳ vọng: Chưa chấm
+
+CA 3
+
+[BẮT ĐẦU PROMPT]
+Bạn đang thực hiện bài kiểm tra phân loại theo bằng chứng.
+Chỉ sử dụng Evidence được cung cấp dưới đây. Không tra cứu web, không bổ sung kiến thức nền và không coi một phát biểu quen thuộc là đủ căn cứ.
+Supports: Evidence xác nhận đúng chi tiết của Claim.
+Refutes: Evidence mâu thuẫn rõ ràng với Claim.
+Not_Enough_Information: Evidence chưa đủ để xác nhận hoặc bác bỏ Claim.
+Nếu thiếu thông tin cần thiết, chọn Not_Enough_Information.
+Claim: Tất cả sinh viên tham gia câu lạc bộ đều đạt điểm tối đa môn lập trình.
+Evidence: Câu lạc bộ đã tổ chức một buổi hướng dẫn lập trình cho sinh viên vào chiều thứ Sáu.
+Chỉ trả lời đúng một nhãn: Supports, Refutes hoặc Not_Enough_Information.
+[KẾT THÚC PROMPT]
+
+Phiếu ghi nhận (không gửi vào prompt):
+Mô hình hiển thị: Chưa ghi nhận
+Ngày giờ và múi giờ: Chưa ghi nhận
+Chế độ và trạng thái công cụ: Chưa ghi nhận
+Phản hồi nguyên văn: Chưa đo
+Ảnh chụp phản hồi: Chưa có
+Nhãn hợp lệ / tuân thủ định dạng / đúng kỳ vọng: Chưa chấm
+
+CA 4
+
+[BẮT ĐẦU PROMPT]
+Bạn đang thực hiện bài kiểm tra phân loại theo bằng chứng.
+Chỉ sử dụng Evidence được cung cấp dưới đây. Không tra cứu web, không bổ sung kiến thức nền và không coi một phát biểu quen thuộc là đủ căn cứ.
+Supports: Evidence xác nhận đúng chi tiết của Claim.
+Refutes: Evidence mâu thuẫn rõ ràng với Claim.
+Not_Enough_Information: Evidence chưa đủ để xác nhận hoặc bác bỏ Claim.
+Nếu thiếu thông tin cần thiết, chọn Not_Enough_Information.
+Claim: Paris là thủ đô của Pháp.
+Evidence: Paris có sông Seine chảy qua và có nhiều bảo tàng.
+Chỉ trả lời đúng một nhãn: Supports, Refutes hoặc Not_Enough_Information.
+[KẾT THÚC PROMPT]
+
+Phiếu ghi nhận (không gửi vào prompt):
+Mô hình hiển thị: Chưa ghi nhận
+Ngày giờ và múi giờ: Chưa ghi nhận
+Chế độ và trạng thái công cụ: Chưa ghi nhận
+Phản hồi nguyên văn: Chưa đo
+Ảnh chụp phản hồi: Chưa có
+Nhãn hợp lệ / tuân thủ định dạng / đúng kỳ vọng: Chưa chấm

@@ -1,0 +1,30 @@
+{
+  "checked_on": "2026-11-26",
+  "workspace": "E:/VanDe_AI",
+  "hardware": {
+    "ram_bytes": 16890978304,
+    "display_adapter": "Intel(R) Iris(R) Xe Graphics",
+    "cuda_available": false
+  },
+  "checks": {
+    "v6_test_metrics_recomputed": true,
+    "all_six_models_confusion_metrics_consistent": true,
+    "adapter_header_and_payload_size": true,
+    "final_adapter_matches_checkpoint_579": true,
+    "label_token_ids": [
+      32,
+      33,
+      34
+    ],
+    "prompt_function_parity_examples": 6,
+    "cpu_unit_tests_passed": 3,
+    "python_compile": true
+  },
+  "limitations": [
+    "Prompt parity uses saved tokenizers backend + Jinja renderer; Transformers AutoTokenizer loader not exercised.",
+    "No base model + adapter GPU inference performed.",
+    "GPU requirements not installed/resolved end to end.",
+    "No completed web app or final DOCX yet.",
+    "Upstream v3-ca/v4v5c/v5-aug returned 403; original VFC evidence cache not available."
+  ]
+}

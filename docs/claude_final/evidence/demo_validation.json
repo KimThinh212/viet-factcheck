@@ -1,0 +1,25 @@
+{
+  "api_unit_tests_passed": 8,
+  "browser": "Chrome headless",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1050
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "flows_passed": [
+    "replay correct/error",
+    "stale result cleared",
+    "download valid replay JSON",
+    "live unavailable guard",
+    "metrics from artifacts",
+    "navigation",
+    "no horizontal overflow on mobile"
+  ],
+  "javascript_errors": 0,
+  "real_gpu_inference_tested": false
+}

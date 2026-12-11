@@ -1,0 +1,313 @@
+{
+  "captured_at": "2026-11-27T05:23:20.965984+07:00",
+  "base": "http://127.0.0.1:8765",
+  "health": {
+    "app_id": "vietfact-v6-demo",
+    "status": "ok",
+    "mode": "remote",
+    "model_status": "ready",
+    "model_loaded": true,
+    "live_available": true,
+    "message": "Đã kết nối Remote GPU. Có thể kiểm chứng claim với evidence mới.",
+    "model_id": "qwen2.5-7b-v6-final",
+    "example_count": 6
+  },
+  "remote_health_url": "https://agencies-rides-liz-sells.trycloudflare.com/api/health",
+  "cases": [
+    {
+      "id": "case-1-supports",
+      "type": "Supports trực diện",
+      "claim": "Thư viện khoa mở cửa lúc 8 giờ vào thứ Hai.",
+      "evidence": "Theo thông báo của khoa, thư viện mở cửa từ 8 giờ đến 17 giờ vào thứ Hai.",
+      "expected": "Supports",
+      "http_status": 200,
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Supports",
+        "label_scores": {
+          "Supports": 0.952229644729723,
+          "Refutes": 0.02239429478131147,
+          "Not_Enough_Information": 0.025376060488965593
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Theo thông báo của khoa, thư viện mở cửa từ 8 giờ đến 17 giờ vào thứ Hai.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "9a504266-f5a1-4c30-a6f5-d717cf9ef1cc",
+        "claim": "Thư viện khoa mở cửa lúc 8 giờ vào thứ Hai.",
+        "latency_ms": 1176.7
+      },
+      "wall_ms": 1232.4,
+      "measured_at": "2026-11-27T05:23:30.691610+07:00"
+    },
+    {
+      "id": "case-2-refutes",
+      "type": "Refutes sai lệch số liệu",
+      "claim": "Hội thảo của câu lạc bộ có 120 sinh viên tham dự.",
+      "evidence": "Biên bản tổng kết ghi nhận hội thảo của câu lạc bộ có đúng 80 sinh viên tham dự.",
+      "expected": "Refutes",
+      "http_status": 200,
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Refutes",
+        "label_scores": {
+          "Supports": 0.006662205281754062,
+          "Refutes": 0.9887589324549918,
+          "Not_Enough_Information": 0.004578862263254154
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Biên bản tổng kết ghi nhận hội thảo của câu lạc bộ có đúng 80 sinh viên tham dự.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "ef181a0a-dfc0-4074-a2ae-0d058aac5b0a",
+        "claim": "Hội thảo của câu lạc bộ có 120 sinh viên tham dự.",
+        "latency_ms": 1087.5
+      },
+      "wall_ms": 1132.5,
+      "measured_at": "2026-11-27T05:23:32.267428+07:00"
+    },
+    {
+      "id": "case-3-nei",
+      "type": "NEI suy diễn quá đà",
+      "claim": "Tất cả sinh viên tham gia câu lạc bộ đều đạt điểm tối đa môn lập trình.",
+      "evidence": "Câu lạc bộ đã tổ chức một buổi hướng dẫn lập trình cho sinh viên vào chiều thứ Sáu.",
+      "expected": "Not_Enough_Information",
+      "http_status": 200,
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Not_Enough_Information",
+        "label_scores": {
+          "Supports": 0.0019219797310642466,
+          "Refutes": 0.0024678708250451624,
+          "Not_Enough_Information": 0.9956101494438907
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Câu lạc bộ đã tổ chức một buổi hướng dẫn lập trình cho sinh viên vào chiều thứ Sáu.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "b63fcac7-11f5-444e-9120-3242926a0566",
+        "claim": "Tất cả sinh viên tham gia câu lạc bộ đều đạt điểm tối đa môn lập trình.",
+        "latency_ms": 1110.6
+      },
+      "wall_ms": 1167.2,
+      "measured_at": "2026-11-27T05:23:33.910530+07:00"
+    },
+    {
+      "id": "case-4-background",
+      "type": "Bẫy kiến thức nền",
+      "claim": "Paris là thủ đô của Pháp.",
+      "evidence": "Paris có sông Seine chảy qua và có nhiều bảo tàng.",
+      "expected": "Not_Enough_Information",
+      "http_status": 200,
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Not_Enough_Information",
+        "label_scores": {
+          "Supports": 0.002178520091709591,
+          "Refutes": 0.001922537233152023,
+          "Not_Enough_Information": 0.9958989426751383
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Paris có sông Seine chảy qua và có nhiều bảo tàng.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "1fb662b8-e4fb-4429-82ad-d66bd7547872",
+        "claim": "Paris là thủ đô của Pháp.",
+        "latency_ms": 1079.8
+      },
+      "wall_ms": 1121.7,
+      "measured_at": "2026-11-27T05:23:35.539600+07:00"
+    }
+  ],
+  "screenshots": [
+    "demo_replay_wiki-test-0.png",
+    "demo_replay_wiki-test-51.png",
+    "demo_replay_wiki-test-2.png",
+    "demo_replay_wiki-test-20.png",
+    "demo_replay_wiki-test-4.png",
+    "demo_replay_wiki-test-18.png",
+    "demo_live_case-1-supports.png",
+    "demo_live_case-2-refutes.png",
+    "demo_live_case-3-nei.png",
+    "demo_live_case-4-background.png",
+    "demo_metrics.png",
+    "demo_guide.png",
+    "demo_mobile.png"
+  ],
+  "regression": [
+    {
+      "id": "wiki-test-0",
+      "status": 200,
+      "saved_prediction": "Supports",
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Supports",
+        "label_scores": {
+          "Supports": 0.9849594830897009,
+          "Refutes": 0.007520258455149472,
+          "Not_Enough_Information": 0.007520258455149472
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Mặc dù Hồng Kông và Ma Cao đều thuộc chủ quyền của Cộng hòa Nhân dân Trung Hoa (Trung Quốc đại lục), cả hai khu vực đều có tính tự trị cao.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "116d8986-c93f-4403-b618-3196a2226e54",
+        "claim": "Hồng Kông và Ma Cao đều nằm trong lãnh thổ Trung Quốc, nhưng cả hai vẫn có mức độ tự trị cao.",
+        "latency_ms": 1131.0
+      },
+      "same_label": true,
+      "max_score_abs_diff": 0.0006061130849797126
+    },
+    {
+      "id": "wiki-test-51",
+      "status": 200,
+      "saved_prediction": "Not_Enough_Information",
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Not_Enough_Information",
+        "label_scores": {
+          "Supports": 0.35469962969542124,
+          "Refutes": 0.189857030485928,
+          "Not_Enough_Information": 0.4554433398186508
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Riêng tôi thấy rằng cần bình tĩnh xem xét và đặt lại câu hỏi: “Bao giờ ta có thể làm được như họ?” Trước khi đến, nhiều người cứ nghĩ Triều Tiên là quốc gia vô cùng khốn khổ, người dân thì hiếu chiến, nhưng đó là bởi họ chưa trực tiếp tham quan Triều Tiên.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "958e2fb8-a36b-4de1-90d1-7a5d746e2808",
+        "claim": "Chỉ khi tận mắt chứng kiến, ta mới có thể xác định được tính đúng sai của sự việc.",
+        "latency_ms": 1144.6
+      },
+      "same_label": true,
+      "max_score_abs_diff": 0.019183742278749083
+    },
+    {
+      "id": "wiki-test-2",
+      "status": 200,
+      "saved_prediction": "Refutes",
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Refutes",
+        "label_scores": {
+          "Supports": 0.07980964461741463,
+          "Refutes": 0.8580345416578924,
+          "Not_Enough_Information": 0.06215581372469303
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Điểm cao nhất ở Bắc Triều Tiên là đỉnh núi Trường Bạch, một ngọn núi lửa có độ cao 2.744 mét (9,003 ft) so với mực nước biển, nằm ở biên giới Trung-Triều.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "7963cab2-8c63-4013-bc13-1ddd4aec335e",
+        "claim": "Độ cao của đỉnh núi Trường Bạch được ghi nhận là 9,003 ft so với mặt đất.",
+        "latency_ms": 822.5
+      },
+      "same_label": true,
+      "max_score_abs_diff": 9.485753849070022e-09
+    },
+    {
+      "id": "wiki-test-20",
+      "status": 200,
+      "saved_prediction": "Not_Enough_Information",
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Not_Enough_Information",
+        "label_scores": {
+          "Supports": 0.0035628883304278515,
+          "Refutes": 0.008546924791027056,
+          "Not_Enough_Information": 0.987890186878545
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Bông được thuần hóa tại Ấn Độ từ khoảng 4000 TCN, và y phục truyền thống Ấn Độ có sự khác biệt về màu sắc và phong cách giữa các vùng và phụ thuộc vào các yếu tố khác nhau, bao gồm khí hậu và đức tin.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "137152a1-cd80-4fbc-ac09-27d72aa140e1",
+        "claim": "Dhoti là phong cách y phục duy nhất phổ biến giành cho nam giới.",
+        "latency_ms": 807.9
+      },
+      "same_label": true,
+      "max_score_abs_diff": 6.25575611312712e-08
+    },
+    {
+      "id": "wiki-test-4",
+      "status": 200,
+      "saved_prediction": "Not_Enough_Information",
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Not_Enough_Information",
+        "label_scores": {
+          "Supports": 0.022318884110657147,
+          "Refutes": 0.028658014470191957,
+          "Not_Enough_Information": 0.9490231014191509
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Trái lại, châu Âu hầu như luôn bị chia rẽ trong số các nước chiến quốc.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "16a266bd-473c-4ef0-827f-09fcafa4c880",
+        "claim": "Sự chia bè kết phái trong các nước châu Âu thổi bùng nhiều cuộc chiến đẫm máu.",
+        "latency_ms": 787.5
+      },
+      "same_label": true,
+      "max_score_abs_diff": 0.004488203614890662
+    },
+    {
+      "id": "wiki-test-18",
+      "status": 200,
+      "saved_prediction": "Refutes",
+      "response": {
+        "mode": "live",
+        "model_id": "qwen2.5-7b-v6-final",
+        "prediction": "Refutes",
+        "label_scores": {
+          "Supports": 0.02424653587413193,
+          "Refutes": 0.9098445462561349,
+          "Not_Enough_Information": 0.06590891786973317
+        },
+        "score_type": "softmax_over_A_B_C_uncalibrated",
+        "evidence_used": "Có người suy luận hoàn toàn khác, cho rằng Cái chết Đen đã làm gia tăng lòng mộ đạo thể hiện trong sự bảo trợ các tác phẩm nghệ thuật tôn giáo.",
+        "evidence_truncated": false,
+        "explanation": null,
+        "retrieval_applied": false,
+        "request_id": "02cf44d8-75ed-40ed-a487-f1fbef478e70",
+        "claim": "Cái chết Đen gián tiếp làm giảm số lượng người sùng đạo.",
+        "latency_ms": 811.2
+      },
+      "same_label": true,
+      "max_score_abs_diff": 0.006899802622864604
+    }
+  ],
+  "browser_errors": [],
+  "chatgpt_web_status": "not_measured_user_confirmed",
+  "mobile_no_horizontal_overflow": true,
+  "browser_version": "158.0.8127.88",
+  "remote_health_observed": {
+    "app_id": "vietfact-v6-demo",
+    "status": "ok",
+    "mode": "live",
+    "model_status": "ready",
+    "model_loaded": true,
+    "live_available": true,
+    "message": "Model v6 đã nạp. Có thể kiểm chứng claim với evidence mới.",
+    "model_id": "qwen2.5-7b-v6-final",
+    "example_count": 6
+  },
+  "guide_screenshot_note": "Recaptured after updating remote instructions; no inference rerun"
+}

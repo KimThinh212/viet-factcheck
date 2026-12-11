@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """
 Main Entry Point for HUIT Course Project Report Generator
-Course: CÁC VẤN ĐỀ HIỆN ĐẠI TRONG TRÍ TUỆ NHÂN TẠO
+Course: CÁC VẤN ĐỀ HIỆN ĐẠI TRONG TRÍ TUỆ NHÂN TẠO - HUIT
 Topic: MÔ HÌNH NGÔN NGỮ LỚN CHO PHÁT HIỆN TIN GIẢ VÀ KIỂM CHỨNG THÔNG TIN TIẾNG VIỆT
 Team:
   - Nguyễn Hữu Trí (MSSV: 2045230111) - Nhóm trưởng
   - Võ Bạch Kim Thịnh (MSSV: 2045230096)
   - Trần Nguyên Khải (MSSV: 2045230048)
 Instructor: TS. Trần Khải Thiện
+Target Deliverable: docs/TinGiaLLM_HoanChinh.docx
 """
 
 import os
@@ -24,8 +25,8 @@ from lxml import etree
 from build_report_data import (
     ABBREVIATIONS, TEAM_MEMBERS, DATASET_SURVEY_TABLE,
     BASELINES_SURVEY_TABLE, RETRIEVAL_RESULTS_TABLE,
-    VERDICT_RESULTS_TABLE, PER_CLASS_METRICS_TABLE,
-    PROMPT_ABLATION_TABLE, CASE_STUDIES_TABLE, REFERENCES_LIST
+    PER_CLASS_METRICS_TABLE, PROMPT_ABLATION_TABLE,
+    CASE_STUDIES_TABLE, REFERENCES_LIST
 )
 from build_chapters import build_all_chapters
 
@@ -36,38 +37,82 @@ print("Starting document creation...")
 # ============================================================
 doc = docx.Document()
 
-# Configure Settings for Automatic Field Updates (TOC, page numbers)
+# Configure Settings for Automatic Field Updates (TOC, page numbers, PAGEREF)
 doc.settings.element.append(parse_xml(
     r'<w:updateFields xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:val="true"/>'
 ))
 
-# MathML to OMML Transformer
-xsl_path = r'C:\Program Files\Microsoft Office\root\Office16\MML2OMML.XSL'
-xslt = etree.parse(xsl_path)
-transform = etree.XSLT(xslt)
+# MathML to OMML Transformer with multi-path candidates and fallback
+transform = None
+xsl_candidates = [
+    r'C:\Program Files\Microsoft Office\root\Office16\MML2OMML.XSL',
+    r'C:\Program Files (x86)\Microsoft Office\root\Office16\MML2OMML.XSL',
+    r'C:\Program Files\Microsoft Office\Office16\MML2OMML.XSL',
+    r'C:\Program Files (x86)\Microsoft Office\Office16\MML2OMML.XSL',
+    os.path.join(os.path.dirname(__file__), 'MML2OMML.XSL'),
+]
 
-def latex_to_omml(latex_code):
-    mml = latex2mathml.converter.convert(latex_code)
-    tree = etree.fromstring(mml)
-    omml = transform(tree)
-    return etree.tostring(omml, encoding='utf-8').decode('utf-8')
+for candidate in xsl_candidates:
+    if os.path.exists(candidate):
+        try:
+            xslt = etree.parse(candidate)
+            transform = etree.XSLT(xslt)
+            print(f"Loaded XSLT from {candidate}")
+            break
+        except Exception as e:
+            print(f"Warning: Failed to load XSLT from {candidate}: {e}")
+
+def latex_to_inline_omml(latex_code):
+    """Convert LaTeX string to Word OMML XML string (<m:oMath>)"""
+    if transform is not None:
+        try:
+            mml = latex2mathml.converter.convert(latex_code)
+            tree = etree.fromstring(mml)
+            omml = transform(tree)
+            xml_str = etree.tostring(omml, encoding='utf-8').decode('utf-8')
+            if xml_str.startswith('<?xml'):
+                xml_str = xml_str.split('?>', 1)[1].strip()
+            return xml_str
+        except Exception as e:
+            pass
+    # Fallback to direct OMML XML tag if transform is not available
+    escaped_latex = html.escape(latex_code)
+    return f'<m:oMath xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><m:r><m:t>{escaped_latex}</m:t></m:r></m:oMath>'
 
 def add_equation_table(latex_code, eq_number=None):
+    """Display equation wrapped in oMathPara"""
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(4)
     p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.line_spacing = 1.15
-    omml_xml = latex_to_omml(latex_code)
+    omml_xml = latex_to_inline_omml(latex_code)
     omml_para = f'<m:oMathPara xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math">{omml_xml}</m:oMathPara>'
     p._element.append(parse_xml(omml_para))
     return p
 
-COLOR_PRIMARY = RGBColor(0, 0, 0)   # Standard Black matching DACN01_VuPhuLoc.docx
+COLOR_PRIMARY = RGBColor(0, 0, 0)
 COLOR_TEXT = RGBColor(0, 0, 0)
 
-def style_heading_1(text):
+# Bookmark counter for unique bookmark IDs
+bm_counter = 100
+def add_bookmark(paragraph, name):
+    global bm_counter
+    bm_id = bm_counter
+    bm_counter += 1
+    bm_start = parse_xml(f'<w:bookmarkStart xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:id="{bm_id}" w:name="{name}"/>')
+    bm_end = parse_xml(f'<w:bookmarkEnd xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:id="{bm_id}"/>')
+    pPr = paragraph._element.find('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pPr')
+    if pPr is not None:
+        idx = paragraph._element.index(pPr) + 1
+        paragraph._element.insert(idx, bm_start)
+    else:
+        paragraph._element.insert(0, bm_start)
+    paragraph._element.append(bm_end)
+
+def style_heading_1(text, bm_name=None):
     p = doc.add_paragraph(style='Heading 1')
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(14)
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.keep_with_next = True
@@ -77,10 +122,13 @@ def style_heading_1(text):
     run.font.size = Pt(14.5)
     run.font.bold = True
     run.font.color.rgb = COLOR_PRIMARY
+    if bm_name:
+        add_bookmark(p, bm_name)
     return p
 
-def style_heading_2(text):
+def style_heading_2(text, bm_name=None):
     p = doc.add_paragraph(style='Heading 2')
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.space_before = Pt(10)
     p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.keep_with_next = True
@@ -90,10 +138,13 @@ def style_heading_2(text):
     run.font.size = Pt(13.5)
     run.font.bold = True
     run.font.color.rgb = COLOR_PRIMARY
+    if bm_name:
+        add_bookmark(p, bm_name)
     return p
 
-def style_heading_3(text):
+def style_heading_3(text, bm_name=None):
     p = doc.add_paragraph(style='Heading 3')
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     p.paragraph_format.space_before = Pt(8)
     p.paragraph_format.space_after = Pt(3)
     p.paragraph_format.keep_with_next = True
@@ -104,6 +155,8 @@ def style_heading_3(text):
     run.font.bold = True
     run.font.italic = True
     run.font.color.rgb = COLOR_TEXT
+    if bm_name:
+        add_bookmark(p, bm_name)
     return p
 
 def add_body_p(text="", bold_prefix=None, italic=False, space_after=4):
@@ -127,6 +180,33 @@ def add_body_p(text="", bold_prefix=None, italic=False, space_after=4):
         r.font.size = Pt(13)
         r.font.italic = italic
         r.font.color.rgb = COLOR_TEXT
+    return p
+
+def add_body_p_with_math(segments, bold_prefix=None, space_after=4):
+    p = doc.add_paragraph(style='Normal')
+    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p.paragraph_format.first_line_indent = Inches(0.5)
+    p.paragraph_format.space_before = Pt(0)
+    p.paragraph_format.space_after = Pt(space_after)
+    p.paragraph_format.line_spacing = 1.3
+    
+    if bold_prefix:
+        r_pre = p.add_run(bold_prefix)
+        r_pre.font.name = 'Times New Roman'
+        r_pre.font.size = Pt(13)
+        r_pre.font.bold = True
+        r_pre.font.color.rgb = COLOR_TEXT
+        
+    for seg in segments:
+        if seg[0] == 'text':
+            r = p.add_run(seg[1])
+            r.font.name = 'Times New Roman'
+            r.font.size = Pt(13)
+            if len(seg) > 2 and seg[2]: r.font.bold = True
+            if len(seg) > 3 and seg[3]: r.font.italic = True
+        elif seg[0] == 'math':
+            omml_xml = latex_to_inline_omml(seg[1])
+            p._element.append(parse_xml(omml_xml))
     return p
 
 def add_bullet_p(text, bold_prefix=None):
@@ -157,7 +237,7 @@ def add_bullet_p(text, bold_prefix=None):
     r.font.color.rgb = COLOR_TEXT
     return p
 
-def add_table_caption(text):
+def add_table_caption(text, bm_name=None):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(8)
@@ -169,9 +249,11 @@ def add_table_caption(text):
     r.font.bold = True
     r.font.italic = True
     r.font.color.rgb = COLOR_PRIMARY
+    if bm_name:
+        add_bookmark(p, bm_name)
     return p
 
-def add_figure(image_path, caption_text, width_inches=5.8):
+def add_figure(image_path, caption_text, width_inches=5.8, bm_name=None):
     p_img = doc.add_paragraph()
     p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_img.paragraph_format.space_before = Pt(8)
@@ -190,6 +272,8 @@ def add_figure(image_path, caption_text, width_inches=5.8):
     r_cap.font.bold = True
     r_cap.font.italic = True
     r_cap.font.color.rgb = COLOR_PRIMARY
+    if bm_name:
+        add_bookmark(p_cap, bm_name)
     return p_img, p_cap
 
 def format_table(table, col_widths, col_alignments=None, font_size=11):
@@ -197,69 +281,107 @@ def format_table(table, col_widths, col_alignments=None, font_size=11):
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
     
+    # Proportionally scale column widths to fit printable page width (6.30 in / 16.0 cm)
+    total_w = sum(col_widths)
+    target_total = 6.30
+    scale = target_total / total_w if total_w > 0 else 1.0
+    scaled_widths = [w * scale for w in col_widths]
+    
     header_row = table.rows[0]
     trPr = header_row._tr.get_or_add_trPr()
     trPr.append(parse_xml(r'<w:tblHeader xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>'))
     
-    for i, cell in enumerate(header_row.cells):
-        cell.width = Inches(col_widths[i])
-        p = cell.paragraphs[0]
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_before = Pt(3)
-        p.paragraph_format.space_after = Pt(3)
-        p.paragraph_format.line_spacing = 1.15
-        for r in p.runs:
-            r.font.name = 'Times New Roman'
-            r.font.size = Pt(font_size)
-            r.font.bold = True
-            r.font.color.rgb = RGBColor(0, 0, 0)
-            
-    for row_idx, row in enumerate(table.rows[1:]):
+    for row_idx, row in enumerate(table.rows):
+        trPr_row = row._tr.get_or_add_trPr()
+        trPr_row.append(parse_xml(r'<w:cantSplit xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>'))
+        
         for col_idx, cell in enumerate(row.cells):
-            cell.width = Inches(col_widths[col_idx])
-            p = cell.paragraphs[0]
-            if col_alignments and col_idx < len(col_alignments):
-                p.alignment = col_alignments[col_idx]
-            else:
-                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            p.paragraph_format.space_before = Pt(2)
-            p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.line_spacing = 1.15
-            for r in p.runs:
-                r.font.name = 'Times New Roman'
-                r.font.size = Pt(font_size)
-                r.font.color.rgb = RGBColor(0, 0, 0)
+            cell.width = Inches(scaled_widths[col_idx])
+            tcPr = cell._tc.get_or_add_tcPr()
+            
+            # Academic cell margins (top/bottom: 120 dxa, left/right: 140 dxa)
+            tcMar = parse_xml(r'''
+                <w:tcMar xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                    <w:top w:w="120" w:type="dxa"/>
+                    <w:bottom w:w="120" w:type="dxa"/>
+                    <w:left w:w="140" w:type="dxa"/>
+                    <w:right w:w="140" w:type="dxa"/>
+                </w:tcMar>
+            ''')
+            tcPr.append(tcMar)
+            
+            # Vertical cell alignment (center)
+            vAlign = parse_xml(r'<w:vAlign xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:val="center"/>')
+            tcPr.append(vAlign)
+            
+            # Academic header background shading: #D9E2F3 (soft blue from BaoCaoTienDo_v2.docx)
+            if row_idx == 0:
+                shd = parse_xml(r'<w:shd xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:val="clear" w:color="auto" w:fill="D9E2F3"/>')
+                tcPr.append(shd)
+            
+            for p in cell.paragraphs:
+                p.paragraph_format.space_before = Pt(2)
+                p.paragraph_format.space_after = Pt(2)
+                p.paragraph_format.line_spacing = 1.15
+                if row_idx == 0:
+                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                elif col_alignments:
+                    p.alignment = col_alignments[col_idx]
+                for r in p.runs:
+                    r.font.name = 'Times New Roman'
+                    r.font.size = Pt(font_size)
+                    if row_idx == 0:
+                        r.font.bold = True
+                        r.font.color.rgb = RGBColor(0, 32, 96)
+                    else:
+                        r.font.color.rgb = COLOR_TEXT
 
-def add_leader_tab_entry(p_or_doc, title, page_num, level=0, is_bold=False, font_size=11.5):
-    """Adds a paragraph with right-aligned dot leader tab stop for figures/tables/lists."""
-    p = p_or_doc.add_paragraph() if hasattr(p_or_doc, 'add_paragraph') else p_or_doc
+def add_hyperlinked_toc_entry(doc, title, target_bm, page_num_fallback, level=0, is_bold=False, font_size=11.5):
+    """Generates an interactive clickable hyperlink in TOC with dynamic PAGEREF field."""
+    p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(2)
     p.paragraph_format.space_after = Pt(2)
     p.paragraph_format.line_spacing = 1.15
-    
-    # Text area width = 9070 dxa (approx 6.3 inches)
-    pPr = p._element.get_or_add_pPr()
-    tabs_xml = r'<w:tabs xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:tab w:val="right" w:leader="dot" w:pos="9070"/></w:tabs>'
-    pPr.append(parse_xml(tabs_xml))
-    
     if level > 0:
         p.paragraph_format.left_indent = Inches(0.25 * level)
         
-    r_tit = p.add_run(title)
-    r_tit.font.name = 'Times New Roman'
-    r_tit.font.size = Pt(font_size)
-    r_tit.font.bold = is_bold
-    r_tit.font.color.rgb = COLOR_TEXT
+    pPr = p._element.get_or_add_pPr()
+    pPr.append(parse_xml(r'<w:tabs xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:tab w:val="right" w:leader="dot" w:pos="9070"/></w:tabs>'))
     
-    r_tab = p.add_run()
-    r_tab.font.name = 'Times New Roman'
-    r_tab._element.append(parse_xml(r'<w:tab xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>'))
-    
-    r_p = p.add_run(str(page_num))
-    r_p.font.name = 'Times New Roman'
-    r_p.font.size = Pt(font_size)
-    r_p.font.bold = is_bold
-    r_p.font.color.rgb = COLOR_TEXT
+    b_val = "<w:b/>" if is_bold else ""
+    hl_xml = f'''
+    <w:hyperlink xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:anchor="{target_bm}" w:history="1">
+        <w:r>
+            <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="{int(font_size*2)}"/><w:color w:val="000000"/>{b_val}</w:rPr>
+            <w:t>{html.escape(title)}</w:t>
+        </w:r>
+        <w:r>
+            <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="{int(font_size*2)}"/><w:color w:val="000000"/>{b_val}</w:rPr>
+            <w:tab/>
+        </w:r>
+        <w:r>
+            <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="{int(font_size*2)}"/><w:color w:val="000000"/>{b_val}</w:rPr>
+            <w:fldChar w:fldCharType="begin"/>
+        </w:r>
+        <w:r>
+            <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="{int(font_size*2)}"/><w:color w:val="000000"/>{b_val}</w:rPr>
+            <w:instrText xml:space="preserve"> PAGEREF {target_bm} \\h </w:instrText>
+        </w:r>
+        <w:r>
+            <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="{int(font_size*2)}"/><w:color w:val="000000"/>{b_val}</w:rPr>
+            <w:fldChar w:fldCharType="separate"/>
+        </w:r>
+        <w:r>
+            <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="{int(font_size*2)}"/><w:color w:val="000000"/>{b_val}</w:rPr>
+            <w:t>{html.escape(str(page_num_fallback))}</w:t>
+        </w:r>
+        <w:r>
+            <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="{int(font_size*2)}"/><w:color w:val="000000"/>{b_val}</w:rPr>
+            <w:fldChar w:fldCharType="end"/>
+        </w:r>
+    </w:hyperlink>
+    '''
+    p._element.append(parse_xml(hl_xml))
     return p
 
 # ============================================================
@@ -272,9 +394,6 @@ sec0.left_margin = Pt(85.05)
 sec0.right_margin = Pt(56.7)
 sec0.header.is_linked_to_previous = False
 sec0.footer.is_linked_to_previous = False
-
-# Note: pgBorders will be attached to sec0 after all sections are created,
-# to prevent python-docx from cloning borders into subsequent sections.
 
 logo_path = r'E:\VanDe_AI\docs\assets\huit_logo.jpeg'
 
@@ -333,18 +452,18 @@ def render_main_cover():
     '''))
     
     info_rows = [
-        ("GIẢNG VIÊN HƯỚNG DẪN:", "TS. TRẦN KHẢI THIỆN"),
-        ("SINH VIÊN THỰC HIỆN:", "1. Nguyễn Hữu Trí     - MSSV: 2045230111 (Nhóm trưởng)"),
-        ("", "2. Võ Bạch Kim Thịnh - MSSV: 2045230096"),
-        ("", "3. Trần Nguyên Khải  - MSSV: 2045230048"),
-        ("CHUYÊN NGÀNH:", "Khoa học Dữ liệu / Trí tuệ Nhân tạo")
+        ("Giảng viên hướng dẫn:", "TS. TRẦN KHẢI THIỆN"),
+        ("Sinh viên thực hiện:", "1. Nguyễn Hữu Trí          - MSSV: 2045230111"),
+        ("", "2. Võ Bạch Kim Thịnh    - MSSV: 2045230096"),
+        ("", "3. Trần Nguyên Khải      - MSSV: 2045230048"),
+        ("Ngành:", "Khoa học Dữ liệu")
     ]
     
     for idx, (label, val) in enumerate(info_rows):
         row = tbl_info.rows[idx]
         cell_lbl, cell_val = row.cells[0], row.cells[1]
-        cell_lbl.width = Inches(2.6)
-        cell_val.width = Inches(3.8)
+        cell_lbl.width = Inches(2.2)
+        cell_val.width = Inches(4.1)
         
         p_l = cell_lbl.paragraphs[0]
         p_l.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -352,7 +471,7 @@ def render_main_cover():
         p_l.paragraph_format.space_after = Pt(1)
         r_l = p_l.add_run(label)
         r_l.font.name = 'Times New Roman'
-        r_l.font.size = Pt(12.5)
+        r_l.font.size = Pt(13)
         r_l.font.bold = True
         
         p_v = cell_val.paragraphs[0]
@@ -361,8 +480,8 @@ def render_main_cover():
         p_v.paragraph_format.space_after = Pt(1)
         r_v = p_v.add_run(val)
         r_v.font.name = 'Times New Roman'
-        r_v.font.size = Pt(12.5)
-        r_v.font.bold = (idx == 0 or "Nhóm trưởng" in val)
+        r_v.font.size = Pt(13)
+        r_v.font.bold = (idx == 0)
 
     p_space = doc.add_paragraph()
     p_space.paragraph_format.space_before = Pt(18)
@@ -395,8 +514,8 @@ def render_sub_cover():
     run_img = p_img.add_run()
     run_img.add_picture(logo_path, width=Inches(1.8))
     
-    add_p("BÁO CÁO ĐỒ ÁN MÔN HỌC (BÌA PHỤ)", font_size=15, bold=True, space_before=4, color=COLOR_PRIMARY)
-    add_p("HỌC PHẦN: CÁC VẤN ĐỀ HIỆN ĐẠI TRONG TRÍ TUỆ NHÂN TẠO", font_size=14, bold=True, color=COLOR_PRIMARY)
+    add_p("BÁO CÁO ĐỒ ÁN MÔN HỌC", font_size=16, bold=True, space_before=4, color=COLOR_PRIMARY)
+    add_p("HỌC PHẦN: CÁC VẤN ĐỀ HIỆN ĐẠI TRONG TRÍ TUỆ NHÂN TẠO", font_size=13.5, bold=True, color=COLOR_PRIMARY)
     add_p("ĐỀ TÀI:", font_size=12.5, bold=True, space_before=6)
     
     p_topic = doc.add_paragraph()
@@ -421,7 +540,7 @@ def render_sub_cover():
     r_sub.font.italic = True
     r_sub.font.color.rgb = RGBColor(80, 80, 80)
     
-    tbl_info = doc.add_table(rows=6, cols=2)
+    tbl_info = doc.add_table(rows=5, cols=2)
     tbl_info.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl_info.autofit = False
     
@@ -434,19 +553,18 @@ def render_sub_cover():
     '''))
     
     info_rows = [
-        ("GIẢNG VIÊN HƯỚNG DẪN:", "TS. TRẦN KHẢI THIỆN"),
-        ("SINH VIÊN THỰC HIỆN:", "1. Nguyễn Hữu Trí - MSSV: 2045230111\n    Email: nguyenhuutri868@gmail.com (Nhóm trưởng)"),
-        ("", "2. Võ Bạch Kim Thịnh - MSSV: 2045230096\n    Email: bizero1424@gmail.com"),
-        ("", "3. Trần Nguyên Khải - MSSV: 2045230048\n    Email: khaitran17635@gmail.com"),
-        ("CHUYÊN NGÀNH:", "Khoa học Dữ liệu / Trí tuệ Nhân tạo"),
-        ("KHÓA HỌC / NIÊN KHÓA:", "Đại học chính quy Khóa 13 (2023 - 2027)")
+        ("Giảng viên hướng dẫn:", "TS. TRẦN KHẢI THIỆN"),
+        ("Sinh viên thực hiện:", "1. Nguyễn Hữu Trí          - MSSV: 2045230111"),
+        ("", "2. Võ Bạch Kim Thịnh    - MSSV: 2045230096"),
+        ("", "3. Trần Nguyên Khải      - MSSV: 2045230048"),
+        ("Ngành:", "Khoa học Dữ liệu")
     ]
     
     for idx, (label, val) in enumerate(info_rows):
         row = tbl_info.rows[idx]
         cell_lbl, cell_val = row.cells[0], row.cells[1]
-        cell_lbl.width = Inches(2.5)
-        cell_val.width = Inches(3.9)
+        cell_lbl.width = Inches(2.2)
+        cell_val.width = Inches(4.1)
         
         p_l = cell_lbl.paragraphs[0]
         p_l.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -454,7 +572,7 @@ def render_sub_cover():
         p_l.paragraph_format.space_after = Pt(1)
         r_l = p_l.add_run(label)
         r_l.font.name = 'Times New Roman'
-        r_l.font.size = Pt(11.5)
+        r_l.font.size = Pt(13)
         r_l.font.bold = True
         
         p_v = cell_val.paragraphs[0]
@@ -463,18 +581,11 @@ def render_sub_cover():
         p_v.paragraph_format.space_after = Pt(1)
         r_v = p_v.add_run(val)
         r_v.font.name = 'Times New Roman'
-        r_v.font.size = Pt(11.5)
-        r_v.font.bold = (idx == 0 or "Nhóm trưởng" in val)
+        r_v.font.size = Pt(13)
+        r_v.font.bold = (idx == 0)
 
-    p_sig_box = doc.add_paragraph()
-    p_sig_box.paragraph_format.space_before = Pt(14)
-    p_sig_box.paragraph_format.space_after = Pt(2)
-    r_sb = p_sig_box.add_run("CÁN BỘ CHẤM 1: .......................................            CÁN BỘ CHẤM 2: .......................................")
-    r_sb.font.name = 'Times New Roman'
-    r_sb.font.size = Pt(11)
-    r_sb.font.bold = True
-    p_sig_box.alignment = WD_ALIGN_PARAGRAPH.CENTER
-
+    p_space = doc.add_paragraph()
+    p_space.paragraph_format.space_before = Pt(18)
     add_p("TP. HỒ CHÍ MINH, THÁNG 09 NĂM 2026", font_size=12.5, bold=True, space_before=12)
 
 render_main_cover()
@@ -506,7 +617,7 @@ f_run1.font.size = Pt(11)
 f_run1._element.append(parse_xml(r'<w:fldSimple xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:instr="PAGE"/>'))
 
 # 3.1. LỜI CAM ĐOAN
-style_heading_1("LỜI CAM ĐOAN")
+style_heading_1("LỜI CAM ĐOAN", bm_name="bm_camdoan")
 add_body_p("Nhóm sinh viên thực hiện đồ án môn học với đề tài: “Mô hình ngôn ngữ lớn cho phát hiện tin giả và kiểm chứng thông tin tiếng Việt”, xin cam đoan một cách danh dự và nghiêm túc rằng:")
 add_bullet_p("Đồ án môn học này là công trình nghiên cứu độc lập, nghiêm túc của tập thể các thành viên trong nhóm dưới sự dẫn dắt, định hướng chuyên môn của Giảng viên hướng dẫn TS. Trần Khải Thiện.", bold_prefix="1. Tính nguyên bản: ")
 add_bullet_p("Toàn bộ dữ liệu, mã nguồn thí nghiệm, các kết quả đánh giá định lượng (Accuracy, Macro-F1, Strict FEVER Score) và các hình vẽ biểu đồ trình bày trong báo cáo đều được thực thi trung thực trên các bộ benchmark chuẩn công bố (ViWikiFC, ViFactCheck, ReINTEL) và môi trường thực nghiệm của nhóm, không có bất kỳ hành vi ngụy tạo hay bóp méo dữ liệu.", bold_prefix="2. Tính trung thực dữ liệu: ")
@@ -560,7 +671,7 @@ r0_names.font.bold = True
 doc.add_page_break()
 
 # 3.2. LỜI CẢM ƠN
-style_heading_1("LỜI CẢM ƠN")
+style_heading_1("LỜI CẢM ƠN", bm_name="bm_camon")
 add_body_p("Để hoàn thành đồ án môn học “Các vấn đề hiện đại trong Trí tuệ Nhân tạo” với đề tài nghiên cứu chuyên sâu về ứng dụng Mô hình Ngôn ngữ Lớn trong Kiểm chứng thông tin và Phát hiện tin giả tiếng Việt, nhóm chúng em đã nhận được sự quan tâm, chỉ dẫn tận tình và tạo mọi điều kiện thuận lợi nhất từ phía các Thầy Cô giáo và Nhà trường.")
 add_body_p("Lời đầu tiên, nhóm chúng em xin được bày tỏ lòng biết ơn sâu sắc và chân thành nhất tới Thầy TS. Trần Khải Thiện – Giảng viên trực tiếp phụ trách và giảng dạy học phần. Trong suốt thời gian diễn ra học phần, Thầy không chỉ trang bị cho chúng em những nền tảng lý thuyết vững chắc về các mô hình AI tiên tiến, học sâu đa phương thức và xử lý ngôn ngữ tự nhiên hiện đại, mà còn định hướng đề tài nghiên cứu bám sát các công bố khoa học quốc tế uy tín (AAAI, ACL, EMNLP). Sự tận tâm theo dõi, những phản biện sắc bén và các góp ý định hướng về phương pháp tiếp cận RAG, kỹ nghệ Prompting và cơ chế phân loại hai bước TVC đã giúp chúng em vượt qua nhiều nút thắt kỹ thuật khó khăn để hoàn thiện hệ thống.")
 add_body_p("Nhóm chúng em cũng xin chân thành cảm ơn Ban Giám hiệu Trường Đại học Công Thương TP. Hồ Chí Minh (HUIT), Ban Chủ nhiệm Khoa Công nghệ Thông tin cùng quý Thầy Cô giảng viên trong Khoa đã luôn tạo môi trường học tập, nghiên cứu năng động, hỗ trợ cơ sở vật chất và truyền cảm hứng say mê nghiên cứu khoa học cho sinh viên.")
@@ -579,7 +690,7 @@ r_ack.font.italic = True
 doc.add_page_break()
 
 # 3.3. NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN
-style_heading_1("NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN")
+style_heading_1("NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN", bm_name="bm_gvhd")
 add_body_p("TS. Trần Khải Thiện", bold_prefix="Họ và tên Giảng viên: ")
 add_body_p("Các vấn đề hiện đại trong Trí tuệ Nhân tạo", bold_prefix="Môn học: ")
 add_body_p("Mô hình ngôn ngữ lớn cho phát hiện tin giả và kiểm chứng thông tin tiếng Việt", bold_prefix="Tên đề tài: ")
@@ -605,7 +716,7 @@ r_gv_s.font.bold = True
 doc.add_page_break()
 
 # 3.4. BẢNG PHÂN CÔNG CÔNG VIỆC
-style_heading_1("BẢNG PHÂN CÔNG CÔNG VIỆC")
+style_heading_1("BẢNG PHÂN CÔNG CÔNG VIỆC", bm_name="bm_phancong")
 add_body_p("Để đảm bảo tiến độ và chất lượng khoa học cao nhất của đồ án môn học, nhóm đã phân công nhiệm vụ cụ thể dựa trên năng lực và thế mạnh chuyên môn của từng thành viên, đồng thời duy trì sự phối hợp chặt chẽ trong từng giai đoạn:")
 
 tbl_work = doc.add_table(rows=4, cols=4)
@@ -642,89 +753,105 @@ r_th.font.name = 'Times New Roman'
 r_th.font.size = Pt(16)
 r_th.font.bold = True
 r_th.font.color.rgb = COLOR_PRIMARY
+add_bookmark(p_toc_heading, "bm_mucluc")
 
 toc_entries = [
-    ("LỜI CAM ĐOAN", "i", 0),
-    ("LỜI CẢM ƠN", "ii", 0),
-    ("NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN", "iii", 0),
-    ("BẢNG PHÂN CÔNG CÔNG VIỆC", "iv", 0),
-    ("MỤC LỤC", "v", 0),
-    ("DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT", "vi", 0),
-    ("DANH MỤC HÌNH ẢNH", "vii", 0),
-    ("DANH MỤC BẢNG BIỂU", "viii", 0),
-    ("CHƯƠNG 1: MỞ ĐẦU", "1", 0),
-    ("1.1. Bối cảnh và Tính cấp thiết của đề tài", "1", 1),
-    ("1.2. Phân định bản chất khoa học: Phát hiện tin giả vs. Kiểm chứng thông tin", "2", 1),
-    ("1.3. Mục tiêu nghiên cứu", "3", 1),
-    ("1.3.1. Mục tiêu khoa học", "3", 2),
-    ("1.3.2. Mục tiêu thực tiễn", "4", 2),
-    ("1.4. Đối tượng và Phạm vi nghiên cứu", "4", 1),
-    ("1.5. Đóng góp chính của đề tài", "4", 1),
-    ("1.6. Bố cục của báo cáo đồ án", "5", 1),
-    ("CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÁC CÔNG TRÌNH LIÊN QUAN", "6", 0),
-    ("2.1. Hệ thống kiểm chứng thông tin (Fact Verification) và Bài toán FEVER", "6", 1),
-    ("2.2. Kiến trúc Retrieval-Augmented Generation (RAG)", "7", 1),
-    ("2.3. Thuật toán truy xuất từ vựng BM25 (Best Matching 25)", "8", 1),
-    ("2.4. Mô hình biểu diễn ngữ nghĩa đa ngôn ngữ BGE-M3", "9", 1),
-    ("2.5. Dung hợp thứ hạng nghịch đảo (Reciprocal Rank Fusion - RRF)", "10", 1),
-    ("2.6. Tái xếp hạng bằng Cross-Encoder Reranker", "11", 1),
-    ("2.7. Mô hình Qwen2.5-7B-Instruct và Kỹ thuật lượng tử hóa 4-bit NF4", "12", 1),
-    ("2.8. Thách thức đặc thù trong Xử lý ngôn ngữ tự nhiên tiếng Việt", "13", 1),
-    ("2.8.1. Phân định ranh giới từ (Word Segmentation)", "13", 2),
-    ("2.8.2. Dấu thanh điệu và Chuẩn hóa Unicode", "13", 2),
-    ("2.8.3. Khan hiếm tài nguyên ngữ liệu kiểm chứng", "14", 2),
-    ("2.9. Khảo sát toàn diện các Baseline và Công trình liên quan", "14", 1),
-    ("2.9.1. Baseline 1: BM25 + InfoXLM-Large (ViWikiFC gốc)", "14", 2),
-    ("2.9.2. Baseline 2: SemViQA / SemViQA Faster (SOTA ViWikiFC)", "15", 2),
-    ("2.9.3. Baseline 3: ViFactCheck Baseline (AAAI 2025)", "15", 2),
-    ("2.9.4. Baseline 4: ReINTEL SOTA Baseline (VLSP 2020)", "16", 2),
-    ("2.9.5. Baseline 5: Program-FC (ACL 2023)", "16", 2),
-    ("2.9.6. Baseline 6: Self-Checker / RAG-FactLLM (2024)", "17", 2),
-    ("2.9.7. Baseline 7: LLM Direct Prompting (Ablation)", "17", 2),
-    ("CHƯƠNG 3: DỮ LIỆU THỰC NGHIỆM VÀ QUY TRÌNH TIỀN XỬ LÝ", "18", 0),
-    ("3.1. Khảo sát các bộ dữ liệu Fact-Checking và Fake News đã công bố", "18", 1),
-    ("3.2. Tập dữ liệu ViWikiFC (Bách khoa toàn thư Wikipedia)", "19", 1),
-    ("3.3. Tập dữ liệu ViFactCheck (Báo chí chính thống đa lĩnh vực - AAAI 2025)", "20", 1),
-    ("3.4. Quy trình Chuẩn hóa và Hợp nhất dữ liệu (Data Harmonization)", "21", 1),
-    ("3.5. Xây dựng Kho ngữ liệu tri thức thống nhất (Unified Evidence Corpus)", "22", 1),
-    ("CHƯƠNG 4: PHƯƠNG PHÁP ĐỀ XUẤT: HỆ THỐNG SER + TVC + RAG", "23", 0),
-    ("4.1. Kiến trúc tổng thể hệ thống", "23", 1),
-    ("4.2. Mô-đun Truy xuất bằng chứng ngữ nghĩa (Semantic Evidence Retrieval - SER)", "24", 1),
-    ("4.2.1. Sparse Retrieval với BM25Okapi", "24", 2),
-    ("4.2.2. Dense Retrieval với BGE-M3 + FAISS", "24", 2),
-    ("4.2.3. Dung hợp thứ hạng nghịch đảo RRF", "25", 2),
-    ("4.2.4. Neural Cross-Encoder Reranking", "25", 2),
-    ("4.3. Mô-đun Phân loại phán quyết hai bước (Two-step Verdict Classification - TVC)", "26", 1),
-    ("4.3.1. Phân tích nguyên nhân thất bại phân loại 3 nhãn trực tiếp", "26", 2),
-    ("4.3.2. Bước 1: Bộ lọc tính đầy đủ (Sufficiency Filter)", "26", 2),
-    ("4.3.3. Bước 2: Xác minh lập trường (Stance Verification)", "27", 2),
-    ("4.3.4. Thiết kế kỹ nghệ Prompting Few-shot tiếng Việt", "27", 2),
-    ("4.4. Mô-đun RAG Rationale Generation và Trích xuất có cấu trúc (Pydantic)", "28", 1),
-    ("CHƯƠNG 5: KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ", "30", 0),
-    ("5.1. Thiết lập thực nghiệm và Siêu tham số", "30", 1),
-    ("5.2. Kết quả đánh giá mô-đun Truy xuất bằng chứng (SER)", "31", 1),
-    ("5.3. Kết quả đánh giá mô-đun Phân loại phán quyết (TVC)", "32", 1),
-    ("5.4. Nghiên cứu thành phần (Ablation Study)", "33", 1),
-    ("5.5. So sánh hiệu quả các chiến lược kỹ nghệ Prompting", "34", 1),
-    ("5.6. Phân tích định tính và Nghiên cứu trường hợp điển hình (Case Studies)", "35", 1),
-    ("5.6.1. Ca 1: Phán quyết SUPPORTED (Kiểm chứng tri thức bách khoa)", "35", 2),
-    ("5.6.2. Ca 2: Phán quyết REFUTED (Phát hiện tin xuyên tạc sự thật)", "35", 2),
-    ("5.6.3. Ca 3: Phán quyết NOT ENOUGH INFO (Lọc thiếu căn cứ)", "36", 2),
-    ("5.6.4. Ca 4: Phân tích sai sót (Error Analysis)", "36", 2),
-    ("CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN", "38", 0),
-    ("6.1. Kết luận", "38", 1),
-    ("6.2. Hạn chế", "38", 1),
-    ("6.3. Hướng phát triển trong tương lai", "39", 1),
-    ("TÀI LIỆU THAM KHẢO", "40", 0)
+    ("LỜI CAM ĐOAN", "bm_camdoan", "i", 0),
+    ("LỜI CẢM ƠN", "bm_camon", "ii", 0),
+    ("NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN", "bm_gvhd", "iii", 0),
+    ("BẢNG PHÂN CÔNG CÔNG VIỆC", "bm_phancong", "iv", 0),
+    ("MỤC LỤC", "bm_mucluc", "v", 0),
+    ("DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT", "bm_viettat", "vi", 0),
+    ("DANH MỤC HÌNH ẢNH", "bm_hinhanh", "vii", 0),
+    ("DANH MỤC BẢNG BIỂU", "bm_bangbieu", "viii", 0),
+    ("CHƯƠNG 1: MỞ ĐẦU", "bm_c1", "1", 0),
+    ("1.1. Bối cảnh và Tính cấp thiết của đề tài", "bm_c1_1", "1", 1),
+    ("1.2. Phân định bản chất khoa học: Phát hiện tin giả vs. Kiểm chứng thông tin", "bm_c1_2", "2", 1),
+    ("1.3. Mục tiêu nghiên cứu", "bm_c1_3", "3", 1),
+    ("1.3.1. Mục tiêu khoa học", "bm_c1_3_1", "3", 2),
+    ("1.3.2. Mục tiêu thực tiễn", "bm_c1_3_2", "4", 2),
+    ("1.4. Đối tượng và Phạm vi nghiên cứu", "bm_c1_4", "4", 1),
+    ("1.5. Đóng góp chính của đề tài", "bm_c1_5", "4", 1),
+    ("1.6. Bố cục của báo cáo đồ án", "bm_c1_6", "5", 1),
+    ("CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÁC CÔNG TRÌNH LIÊN QUAN", "bm_c2", "6", 0),
+    ("2.1. Hệ thống kiểm chứng thông tin (Fact Verification) và Bài toán FEVER", "bm_c2_1", "6", 1),
+    ("2.2. Kiến trúc Retrieval-Augmented Generation (RAG)", "bm_c2_2", "7", 1),
+    ("2.3. Thuật toán truy xuất từ vựng BM25 (Best Matching 25)", "bm_c2_3", "8", 1),
+    ("2.4. Mô hình biểu diễn ngữ nghĩa đa ngôn ngữ BGE-M3", "bm_c2_4", "9", 1),
+    ("2.5. Dung hợp thứ hạng nghịch đảo (Reciprocal Rank Fusion - RRF)", "bm_c2_5", "10", 1),
+    ("2.6. Tái xếp hạng bằng Cross-Encoder Reranker", "bm_c2_6", "11", 1),
+    ("2.7. Mô hình Qwen2.5-7B-Instruct và Kỹ thuật lượng tử hóa 4-bit NF4", "bm_c2_7", "12", 1),
+    ("2.8. Thách thức đặc thù trong Xử lý ngôn ngữ tự nhiên tiếng Việt", "bm_c2_8", "13", 1),
+    ("2.8.1. Phân định ranh giới từ (Word Segmentation)", "bm_c2_8_1", "13", 2),
+    ("2.8.2. Dấu thanh điệu và Chuẩn hóa Unicode", "bm_c2_8_2", "13", 2),
+    ("2.8.3. Khan hiếm tài nguyên ngữ liệu kiểm chứng", "bm_c2_8_3", "14", 2),
+    ("2.9. Khảo sát toàn diện các Baseline và Công trình liên quan", "bm_c2_9", "14", 1),
+    ("2.9.1. Baseline 1: BM25 + InfoXLM-Large (ViWikiFC gốc)", "bm_c2_9_1", "14", 2),
+    ("2.9.2. Baseline 2: SemViQA / SemViQA Faster (SOTA ViWikiFC)", "bm_c2_9_2", "15", 2),
+    ("2.9.3. Baseline 3: ViFactCheck Baseline (AAAI 2025)", "bm_c2_9_3", "15", 2),
+    ("2.9.4. Baseline 4: ReINTEL SOTA Baseline (VLSP 2020)", "bm_c2_9_4", "16", 2),
+    ("2.9.5. Baseline 5: Program-FC (ACL 2023)", "bm_c2_9_5", "16", 2),
+    ("2.9.6. Baseline 6: Self-Checker / RAG-FactLLM (2024)", "bm_c2_9_6", "17", 2),
+    ("2.9.7. Baseline 7: LLM Direct Prompting (Ablation)", "bm_c2_9_7", "17", 2),
+    ("CHƯƠNG 3: DỮ LIỆU THỰC NGHIỆM VÀ PHÂN TÍCH ĐỊNH LƯỢNG EDA", "bm_c3", "18", 0),
+    ("3.1. Khảo sát các bộ dữ liệu Fact-Checking và Fake News đã công bố", "bm_c3_1", "18", 1),
+    ("3.2. Tập dữ liệu ViWikiFC (Bách khoa toàn thư Wikipedia)", "bm_c3_2", "19", 1),
+    ("3.3. Tập dữ liệu ViFactCheck (Báo chí chính thống đa lĩnh vực - AAAI 2025)", "bm_c3_3", "20", 1),
+    ("3.4. Quy trình Chuẩn hóa và Hợp nhất dữ liệu (Data Harmonization)", "bm_c3_4", "21", 1),
+    ("3.5. Xây dựng Kho ngữ liệu tri thức thống nhất (Unified Evidence Corpus)", "bm_c3_5", "22", 1),
+    ("3.6. Số liệu thực nghiệm đối chuẩn chi tiết trên ViWikiFC (Evidence Retrieval, Verdict Prediction, Pipeline)", "bm_c3_6", "23", 1),
+    ("3.6.1. Truy xuất bằng chứng (Evidence Retrieval - ER Accuracy)", "bm_c3_6_1", "23", 2),
+    ("3.6.2. Dự đoán nhãn (Verdict Prediction) trên tập Test", "bm_c3_6_2", "24", 2),
+    ("3.6.3. Đánh giá hệ thống toàn trình (Pipeline Strict Accuracy)", "bm_c3_6_3", "25", 2),
+    ("3.7. Số liệu thực nghiệm đối chuẩn chi tiết trên ViFactCheck (Fine-tuning vs Prompting)", "bm_c3_7", "26", 1),
+    ("3.7.1. Hiệu năng Full Context vs Gold Evidence trên các mô hình PLM và LLM", "bm_c3_7_1", "26", 2),
+    ("3.7.2. Đối sánh hiệu năng giữa Con người và Mô hình AI", "bm_c3_7_2", "27", 2),
+    ("3.8. Phân tích khám phá dữ liệu chuyên sâu (EDA): Đặc trưng định lượng", "bm_c3_8", "28", 1),
+    ("3.8.1. Phân phối cân bằng nhãn trên tập test gộp 3.538 mẫu", "bm_c3_8_1", "28", 2),
+    ("3.8.2. Độ dài Claim & Context và sự vượt ngưỡng context window", "bm_c3_8_2", "29", 2),
+    ("3.8.3. Hiện tượng rò rỉ từ vựng (Word Overlap / Lexical Bias)", "bm_c3_8_3", "30", 2),
+    ("3.8.4. Phân bố Topic và 9 Nguồn báo chí chính thống", "bm_c3_8_4", "31", 2),
+    ("3.8.5. Bảng đối chiếu định lượng toàn diện giữa ViWikiFC và ViFactCheck", "bm_c3_8_5", "32", 2),
+    ("CHƯƠNG 4: PHƯƠNG PHÁP ĐỀ XUẤT: HỆ THỐNG SER + TVC + RAG", "bm_c4", "33", 0),
+    ("4.1. Kiến trúc tổng thể hệ thống", "bm_c4_1", "33", 1),
+    ("4.2. Mô-đun Truy xuất bằng chứng ngữ nghĩa (Semantic Evidence Retrieval - SER)", "bm_c4_2", "34", 1),
+    ("4.2.1. Sparse Retrieval với BM25Okapi", "bm_c4_2_1", "34", 2),
+    ("4.2.2. Dense Retrieval với BGE-M3 + FAISS", "bm_c4_2_2", "34", 2),
+    ("4.2.3. Dung hợp thứ hạng nghịch đảo RRF", "bm_c4_2_3", "35", 2),
+    ("4.2.4. Neural Cross-Encoder Reranking", "bm_c4_2_4", "35", 2),
+    ("4.3. Mô-đun Phân loại phán quyết hai bước (Two-step Verdict Classification - TVC)", "bm_c4_3", "36", 1),
+    ("4.3.1. Phân tích nguyên nhân thất bại của phân loại 3 nhãn trực tiếp trên LLM", "bm_c4_3_1", "36", 2),
+    ("4.3.2. Bước 1: Bộ lọc tính đầy đủ (Sufficiency Filter)", "bm_c4_3_2", "36", 2),
+    ("4.3.3. Bước 2: Xác minh lập trường (Stance Verification)", "bm_c4_3_3", "37", 2),
+    ("4.3.4. Thiết kế kỹ nghệ Prompt Engineering v2 chống 'Supports bias'", "bm_c4_3_4", "37", 2),
+    ("4.4. Mô-đun RAG Rationale Generation và Trích xuất có cấu trúc (Pydantic)", "bm_c4_4", "38", 1),
+    ("CHƯƠNG 5: KẾT QUẢ THỰC NGHIỆM VÀ ĐÁNH GIÁ", "bm_c5", "40", 0),
+    ("5.1. Thiết lập thực nghiệm và Siêu tham số", "bm_c5_1", "40", 1),
+    ("5.2. Khảo sát điều tra ban đầu và Hiệu năng mô-đun Truy xuất (SER)", "bm_c5_2", "41", 1),
+    ("5.3. Kết quả đánh giá Full Pipeline thực tế trên 3.538 mẫu", "bm_c5_3", "42", 1),
+    ("5.4. Nghiên cứu thành phần (Ablation Study)", "bm_c5_4", "43", 1),
+    ("5.5. Phân tích lỗi hệ thống (Error Analysis): Lỗi format và Supports bias", "bm_c5_5", "44", 1),
+    ("5.6. So sánh hiệu năng các chiến lược Prompting (Prompt v1 vs Prompt v2)", "bm_c5_6", "45", 1),
+    ("5.7. Phân tích định tính và Nghiên cứu trường hợp điển hình (Case Studies)", "bm_c5_7", "46", 1),
+    ("5.7.1. Ca 1: Phán quyết SUPPORTED (Kiểm chứng tri thức bách khoa)", "bm_c5_7_1", "46", 2),
+    ("5.7.2. Ca 2: Phán quyết REFUTED (Phát hiện tin xuyên tạc sự thật)", "bm_c5_7_2", "46", 2),
+    ("5.7.3. Ca 3: Phán quyết NOT ENOUGH INFO (Lọc thiếu căn cứ)", "bm_c5_7_3", "47", 2),
+    ("5.7.4. Ca 4: Phân tích sai sót (Error Analysis)", "bm_c5_7_4", "47", 2),
+    ("5.8. Kế hoạch hoàn thiện và Đối chuẩn mốc cận trên (Upper-bound Benchmark)", "bm_c5_8", "48", 1),
+    ("CHƯƠNG 6: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN", "bm_c6", "49", 0),
+    ("6.1. Kết luận", "bm_c6_1", "49", 1),
+    ("6.2. Hạn chế", "bm_c6_2", "49", 1),
+    ("6.3. Hướng phát triển trong tương lai", "bm_c6_3", "50", 1),
+    ("TÀI LIỆU THAM KHẢO", "bm_tailieu", "51", 0)
 ]
 
-for title, page_num, level in toc_entries:
-    add_leader_tab_entry(doc, title, page_num, level=level, is_bold=(level==0))
+for title, target_bm, page_num, level in toc_entries:
+    add_hyperlinked_toc_entry(doc, title, target_bm, page_num, level=level, is_bold=(level==0))
 
 doc.add_page_break()
 
 # 3.7. DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT
-style_heading_1("DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT")
+style_heading_1("DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT", bm_name="bm_viettat")
 tbl_abbr = doc.add_table(rows=len(ABBREVIATIONS) + 1, cols=3)
 tbl_abbr.rows[0].cells[0].paragraphs[0].text = "Viết tắt"
 tbl_abbr.rows[0].cells[1].paragraphs[0].text = "Tên tiếng Anh"
@@ -740,37 +867,47 @@ format_table(tbl_abbr, [1.5, 2.5, 2.5], [WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PAR
 doc.add_page_break()
 
 # 3.8. DANH MỤC HÌNH ẢNH
-style_heading_1("DANH MỤC HÌNH ẢNH")
+style_heading_1("DANH MỤC HÌNH ẢNH", bm_name="bm_hinhanh")
 figures_list = [
-    ("Hình 3.1", "So sánh quy mô và phân chia dữ liệu giữa các Benchmark tiếng Việt", "22"),
-    ("Hình 4.1", "Sơ đồ kiến trúc tổng thể hệ thống SER + TVC + RAG Fact-Checking tiếng Việt", "23"),
-    ("Hình 5.1", "Hiệu năng truy xuất bằng chứng đối chứng trên tập kiểm thử (SER Module)", "31"),
-    ("Hình 5.2", "So sánh kết quả thực nghiệm Ablation Study giữa 3 cấu hình hệ thống", "33"),
-    ("Hình 5.3", "Ma trận nhầm lẫn (Confusion Matrix) của phương pháp đề xuất SER + TVC + RAG", "32")
+    ("Hình 3.1", "So sánh quy mô và phân chia dữ liệu giữa các Benchmark tiếng Việt", "bm_fig_3_1", "22"),
+    ("Hình 4.1", "Sơ đồ kiến trúc tổng thể hệ thống SER + TVC + RAG Fact-Checking tiếng Việt", "bm_fig_4_1", "33"),
+    ("Hình 5.1", "Hiệu năng truy xuất bằng chứng đối chứng trên tập kiểm thử (SER Module)", "bm_fig_5_1", "41"),
+    ("Hình 5.2", "So sánh kết quả thực nghiệm Ablation Study giữa 3 cấu hình hệ thống", "bm_fig_5_2", "43"),
+    ("Hình 5.3", "Ma trận nhầm lẫn (Confusion Matrix) của phương pháp đề xuất SER + TVC + RAG", "bm_fig_5_3", "42")
 ]
-for fig_id, fig_desc, page_num in figures_list:
-    add_leader_tab_entry(doc, f"{fig_id}: {fig_desc}", page_num, level=0, is_bold=False)
+for fig_id, fig_desc, target_bm, page_num in figures_list:
+    add_hyperlinked_toc_entry(doc, f"{fig_id}: {fig_desc}", target_bm, page_num, level=0, is_bold=False)
 
 doc.add_page_break()
 
 # 3.9. DANH MỤC BẢNG BIỂU
-style_heading_1("DANH MỤC BẢNG BIỂU")
+style_heading_1("DANH MỤC BẢNG BIỂU", bm_name="bm_bangbieu")
 tables_list = [
-    ("Bảng 1.1", "So sánh bản chất khoa học giữa Phát hiện tin giả và Kiểm chứng thông tin", "3"),
-    ("Bảng 2.1", "Tổng hợp đối sánh toàn diện các phương pháp Baseline và đề xuất", "17"),
-    ("Bảng 3.1", "Tổng hợp các bộ dữ liệu Fact-Checking và Fake News đã công bố", "18"),
-    ("Bảng 3.2", "Thống kê chi tiết quy mô và phân phối nhãn của tập dữ liệu ViWikiFC", "19"),
-    ("Bảng 3.3", "Thống kê chi tiết tập dữ liệu ViFactCheck theo 12 chuyên mục báo chí", "20"),
-    ("Bảng 4.1", "Lược đồ dữ liệu đầu ra có cấu trúc (Pydantic Schema) của mô-đun RAG", "28"),
-    ("Bảng 5.1", "Kết quả thực nghiệm mô-đun truy xuất bằng chứng ngữ nghĩa (SER)", "31"),
-    ("Bảng 5.2", "Kết quả thực nghiệm mô-đun phân loại phán quyết (TVC) trên tập kiểm thử", "32"),
-    ("Bảng 5.3", "Bảng chi tiết hiệu năng phân loại theo từng lớp (Per-class Performance)", "32"),
-    ("Bảng 5.4", "Kết quả nghiên cứu thành phần (Ablation Study) giữa 3 cấu hình hệ thống", "33"),
-    ("Bảng 5.5", "So sánh hiệu năng giữa các chiến lược kỹ nghệ Prompting", "34"),
-    ("Bảng 5.6", "Tổng hợp các ca kiểm chứng thực tế điển hình và phân tích sai sót", "36")
+    ("Bảng 1.1", "So sánh bản chất khoa học giữa Phát hiện tin giả và Kiểm chứng thông tin", "bm_tbl_1_1", "3"),
+    ("Bảng 2.1", "Tổng hợp đối sánh toàn diện các phương pháp Baseline và đề xuất", "bm_tbl_2_1", "17"),
+    ("Bảng 3.1", "Tổng hợp các bộ dữ liệu Fact-Checking và Fake News đã công bố", "bm_tbl_3_1", "18"),
+    ("Bảng 3.2", "Thống kê chi tiết quy mô và phân phối nhãn của tập dữ liệu ViWikiFC", "bm_tbl_3_2", "19"),
+    ("Bảng 3.3", "Thống kê chi tiết tập dữ liệu ViFactCheck theo 12 chuyên mục báo chí", "bm_tbl_3_3", "20"),
+    ("Bảng 3.4", "Accuracy truy xuất bằng chứng (ER) trên ViWikiFC theo nhãn", "bm_tbl_3_4", "23"),
+    ("Bảng 3.5", "Accuracy/Macro F1 dự đoán nhãn (VP) trên ViWikiFC", "bm_tbl_3_5", "24"),
+    ("Bảng 3.6", "Strict Accuracy của pipeline ER+VP trên ViWikiFC", "bm_tbl_3_6", "25"),
+    ("Bảng 3.7", "F1 Fine-tuning vs Prompting trên ViFactCheck (Full Context vs Gold Evidence)", "bm_tbl_3_7", "26"),
+    ("Bảng 3.8", "So sánh Con người vs Mô hình AI trên ViFactCheck (200 mẫu)", "bm_tbl_3_8", "27"),
+    ("Bảng 3.9", "Thống kê chỉ số trùng lặp từ vựng Jaccard Word Overlap theo nhãn", "bm_tbl_3_9", "30"),
+    ("Bảng 3.10", "Phân bố số lượng bài viết theo 9 cơ quan báo chí chính thống trong ViFactCheck", "bm_tbl_3_10", "31"),
+    ("Bảng 3.11", "Bảng đối chiếu định lượng toàn diện giữa ViWikiFC và ViFactCheck", "bm_tbl_3_11", "32"),
+    ("Bảng 4.1", "Lược đồ dữ liệu đầu ra có cấu trúc (Pydantic Schema) của mô-đun RAG", "bm_tbl_4_1", "38"),
+    ("Bảng 5.1", "Kết quả điều tra ban đầu SemViQA trên 2 tập dữ liệu và BM25-prefilter", "bm_tbl_5_1", "41"),
+    ("Bảng 5.2", "Hiệu năng mô-đun truy xuất bằng chứng ngữ nghĩa (SER) trên tập kiểm thử", "bm_tbl_5_2", "41"),
+    ("Bảng 5.3", "Kết quả thực nghiệm Full Pipeline thực tế trên 3.538 mẫu gộp", "bm_tbl_5_3", "42"),
+    ("Bảng 5.4", "Bảng chi tiết hiệu năng phân loại theo từng lớp (Per-class Performance) của phương pháp đề xuất", "bm_tbl_5_4", "42"),
+    ("Bảng 5.5", "Kết quả nghiên cứu thành phần (Ablation Study) giữa 3 cấu hình hệ thống", "bm_tbl_5_5", "43"),
+    ("Bảng 5.6", "So sánh hiệu năng giữa các chiến lược kỹ nghệ Prompting", "bm_tbl_5_6", "45"),
+    ("Bảng 5.7", "Tổng hợp các ca kiểm chứng thực tế điển hình và phân tích sai sót", "bm_tbl_5_7", "46"),
+    ("Bảng 5.8", "Đối chuẩn Cận trên (Upper Bounds) và Lộ trình hoàn thiện hệ thống", "bm_tbl_5_8", "48")
 ]
-for tbl_id, tbl_desc, page_num in tables_list:
-    add_leader_tab_entry(doc, f"{tbl_id}: {tbl_desc}", page_num, level=0, is_bold=False)
+for tbl_id, tbl_desc, target_bm, page_num in tables_list:
+    add_hyperlinked_toc_entry(doc, f"{tbl_id}: {tbl_desc}", target_bm, page_num, level=0, is_bold=False)
 
 # ============================================================
 # 4. SECTION 2: NỘI DUNG CHÍNH (MAIN BODY - ARABIC 1, 2, 3...)
@@ -811,18 +948,22 @@ f_run2._element.append(parse_xml(r'<w:fldSimple xmlns:w="http://schemas.openxmlf
 # Build all chapters
 helpers = (
     style_heading_1, style_heading_2, style_heading_3,
-    add_body_p, add_bullet_p, add_table_caption,
-    add_figure, format_table, add_equation_table
+    add_body_p, add_body_p_with_math, add_bullet_p,
+    add_table_caption, add_figure, format_table, add_equation_table
 )
 build_all_chapters(doc, helpers)
 
 # ============================================================
 # 5. SAVE FINAL DOCUMENT
 # ============================================================
-# Set standard A4 paper size for all sections (210mm x 297mm)
+# Set standard A4 paper size and precise HUIT margins for all sections
 for s in doc.sections:
     s.page_width = Mm(210)
     s.page_height = Mm(297)
+    s.top_margin = Pt(56.7)
+    s.bottom_margin = Pt(56.7)
+    s.left_margin = Pt(85.05)
+    s.right_margin = Pt(56.7)
 
 # Attach page border ONLY to Section 0 (Cover pages: Bìa chính và Bìa phụ)
 sectPr0 = doc.sections[0]._sectPr
@@ -844,7 +985,8 @@ for s in doc.sections[1:]:
     for elem in s._sectPr.findall('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}pgBorders'):
         s._sectPr.remove(elem)
 
-output_path = r'E:\VanDe_AI\docs\BAO_CAO_DO_AN_HUIT.docx'
+output_dir = r'E:\VanDe_AI\docs'
+os.makedirs(output_dir, exist_ok=True)
+output_path = os.path.join(output_dir, 'TinGiaLLM_HoanChinh.docx')
 doc.save(output_path)
 print(f"SUCCESS: Document saved to {output_path}!")
-

@@ -1,0 +1,98 @@
+test_evidence.json -> /kaggle/input/notebooks/krisev/v5-aug/semviqa_checkpoints/test_evidence.json
+Test: 2091 ViWikiFC + 1447 ViFactCheck
+qlora_v5_prepared.json -> /kaggle/input/notebooks/krisev/v4v5c/semviqa_checkpoints/qlora_v5_prepared.json
+[train 0/9261] 57s
+[train 1000/9261] 92s
+[train 2000/9261] 123s
+[train 3000/9261] 149s
+[train 4000/9261] 174s
+[train 5000/9261] 197s
+[train 6000/9261] 218s
+[train 7000/9261] 236s
+[train 8000/9261] 253s
+[train 9000/9261] 271s
+[test ViWikiFC 0/2091] 286s
+[test ViWikiFC 500/2091] 304s
+[test ViWikiFC 1000/2091] 322s
+[test ViWikiFC 1500/2091] 341s
+[test ViWikiFC 2000/2091] 359s
+Đã lưu: /kaggle/working/semviqa_checkpoints/qlora_v6_prepared.json
+Thống kê: {'wiki_n': 4500, 'top1_phủ_gold': 3873, 'test_top1_phủ_gold': 1840, 'test_top2_phủ_gold': 2020, 'test_top3_phủ_gold': 2055}
+Recall@1 (câu top-1 phủ gold) trên train ViWikiFC: 0.861 | test ViWikiFC: top1=0.880 top2=0.966 top3=0.983
+Train: 9261 Counter({'ViFactCheck': 4761, 'ViWikiFC': 4500}) Counter({'retrieved': 3383, 'wiki_gold': 2888, 'wiki_top1': 1612, 'gold': 1378})
+
+[Ví dụ train ViWikiFC] Not_Enough_Information | wiki_gold 
+  CLAIM: Nguyễn Ái Quốc về sau bị chính quyền Tưởng Giới Thạch cầm tù hơn hai năm. 
+  EVID : Sau khi học tại Liên Xô, cuối năm 1924, Nguyễn Ái Quốc rời Liên Xô tới Quảng Châu theo phái đoàn cố vấn của chính phủ Liên Xô do Mikhail Markovich Borodin làm trưởng đoàn đến giúp chính phủ Trung Hoa Dân quốc của Tưởng Giới Thạch, làm phiên dịch lấy 
+
+[Ví dụ train ViWikiFC] Not_Enough_Information | wiki_gold 
+  CLAIM: Kerala là một bang nằm ở phía nam Ấn Độ, được biết đến với tên gọi "Đất của những người Malayali". 
+  EVID : Kerala là bang có tỷ lệ người biết chữ cao nhất; còn bang Bihar có tỷ lệ người biết chữ thấp nhất.
+Đã load model. VRAM (GB): 5.56
+Forward OK
+Số mẫu train: 9261 | token TB: 329 | max: 891
+trainable params: 40,370,176 || all params: 7,655,986,688 || trainable%: 0.5273
+total_steps=579 (v5_noaug: 579; ~30-35 giây/step)
+Resume từ checkpoint: False
+Loss theo step: [(10, 1.2301), (20, 0.4996), (30, 0.4058), (40, 0.3983), (50, 0.4249), (60, 0.4312), (70, 0.4241), (80, 0.4066), (90, 0.4558), (100, 0.3883), (110, 0.3398), (120, 0.3503), (130, 0.3364), (140, 0.3439), (150, 0.3327), (160, 0.3182), (170, 0.3322), (180, 0.2929), (190, 0.2635), (200, 0.2764), (210, 0.2612), (220, 0.2913), (230, 0.2328), (240, 0.2172), (250, 0.218), (260, 0.2287), (270, 0.2287), (280, 0.2692), (290, 0.2382), (300, 0.2258), (310, 0.2115), (320, 0.2019), (330, 0.2407), (340, 0.1952), (350, 0.194), (360, 0.1946), (370, 0.2068), (380, 0.1389), (390, 0.2173), (400, 0.1432), (410, 0.1799), (420, 0.2198), (430, 0.1672), (440, 0.1636), (450, 0.1386), (460, 0.2036), (470, 0.1931), (480, 0.2232), (490, 0.1407), (500, 0.1484), (510, 0.1994), (520, 0.1721), (530, 0.138), (540, 0.1087), (550, 0.1742), (560, 0.1572), (570, 0.1657)]
+Đã lưu adapter: /kaggle/working/semviqa_checkpoints/qlora_qwen7b_v6/final_adapter
+ViFactCheck dev (evidence cũ): acc=0.8667
+ViWikiFC dev theo loại evidence:
+  default  acc=0.8300  NEI recall=0.6900
+  top1     acc=0.8600  NEI recall=0.8200
+  top2     acc=0.8367  NEI recall=0.7000
+  top3     acc=0.8233  NEI recall=0.6800
+=> Chọn k = 1 theo dev
+DEV tổng (k=1) acc=0.8633 macroF1=0.8633 | tham chiếu dev: v3 0.8583, v5_noaug 0.8600, v5_aug 0.8450
+Đã có 0 / 3538 mẫu test
+[128/3538] 33s
+[256/3538] 66s
+[384/3538] 101s
+[512/3538] 135s
+[640/3538] 168s
+[768/3538] 202s
+[896/3538] 237s
+[1024/3538] 271s
+[1152/3538] 304s
+[1280/3538] 338s
+[1408/3538] 372s
+[1536/3538] 407s
+[1664/3538] 441s
+[1792/3538] 475s
+[1920/3538] 510s
+[2048/3538] 544s
+[2176/3538] 609s
+[2304/3538] 689s
+[2432/3538] 769s
+[2560/3538] 848s
+[2688/3538] 928s
+[2816/3538] 1006s
+[2944/3538] 1086s
+[3072/3538] 1166s
+[3200/3538] 1243s
+[3328/3538] 1323s
+[3456/3538] 1401s
+[3538/3538] 1452s
+
+[v6, k=1] TEST acc=0.8542 macroF1=0.8538
+  ViWikiFC    : acc=0.8369 macroF1=0.8367 | v5_noaug: 0.8192 (chênh +1.77)
+  ViFactCheck : acc=0.8791 macroF1=0.8788 | v5_noaug: 0.8956 (chênh -1.65)
+  Supports                : 0.8898 (n=1216)
+  Refutes                 : 0.8484 (n=1174)
+  Not_Enough_Information  : 0.8223 (n=1148)
+[[1082   51   83]
+ [  89  996   89]
+ [ 124   80  944]]
+  McNemar v6 vs v3: chỉ v6 đúng=228, chỉ v3 đúng=193, p=0.0974
+  McNemar v6 vs v5_noaug: chỉ v6 đúng=204, chỉ v5_noaug đúng=191, p=0.5460
+  McNemar v6 vs v5_aug: chỉ v6 đúng=230, chỉ v5_aug đúng=192, p=0.0716
+
+[ORACLE, chỉ báo cáo] ViWikiFC test với gold 1 câu: acc=0.8776 | evidence v6 chọn (k=1): acc=0.8369
+DEV  v6        0.8633
+DEV  v3        0.8583
+DEV  v5_noaug  0.8600
+DEV  v5_aug    0.8450
+DEV  ENSEMBLE(v6+v3+v5_noaug+v5_aug) 0.8617 (model đơn tốt nhất 0.8633)
+Ensemble không hơn model đơn trên dev -> không dùng, không xem test.
+
+Xong sau 5.9 giờ. Nhớ Save Version để giữ file ở Output.

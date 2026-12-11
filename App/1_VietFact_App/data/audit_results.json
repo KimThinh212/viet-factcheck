@@ -1,0 +1,343 @@
+{
+  "test": {
+    "n": 3538,
+    "correct": 3022,
+    "accuracy": 0.8541548897682306,
+    "macro_f1": 0.8538136222378858,
+    "confusion": [
+      [
+        1082,
+        51,
+        83
+      ],
+      [
+        89,
+        996,
+        89
+      ],
+      [
+        124,
+        80,
+        944
+      ]
+    ],
+    "per_label": {
+      "Supports": {
+        "precision": 0.8355212355212355,
+        "recall": 0.8898026315789473,
+        "f1": 0.8618080446037435,
+        "support": 1216
+      },
+      "Refutes": {
+        "precision": 0.8837622005323869,
+        "recall": 0.848381601362862,
+        "f1": 0.8657105606258149,
+        "support": 1174
+      },
+      "Not_Enough_Information": {
+        "precision": 0.8458781362007168,
+        "recall": 0.8222996515679443,
+        "f1": 0.833922261484099,
+        "support": 1148
+      }
+    }
+  },
+  "dev": {
+    "n": 600,
+    "correct": 518,
+    "accuracy": 0.8633333333333333,
+    "macro_f1": 0.8632901077845885,
+    "confusion": [
+      [
+        180,
+        6,
+        14
+      ],
+      [
+        16,
+        173,
+        11
+      ],
+      [
+        21,
+        14,
+        165
+      ]
+    ],
+    "per_label": {
+      "Supports": {
+        "precision": 0.8294930875576036,
+        "recall": 0.9,
+        "f1": 0.8633093525179856,
+        "support": 200
+      },
+      "Refutes": {
+        "precision": 0.8963730569948186,
+        "recall": 0.865,
+        "f1": 0.8804071246819338,
+        "support": 200
+      },
+      "Not_Enough_Information": {
+        "precision": 0.868421052631579,
+        "recall": 0.825,
+        "f1": 0.8461538461538461,
+        "support": 200
+      }
+    }
+  },
+  "wiki_test": {
+    "n": 2091,
+    "correct": 1750,
+    "accuracy": 0.8369201339072214,
+    "macro_f1": 0.8366860252500343,
+    "confusion": [
+      [
+        618,
+        32,
+        58
+      ],
+      [
+        52,
+        580,
+        74
+      ],
+      [
+        82,
+        43,
+        552
+      ]
+    ],
+    "per_label": {
+      "Supports": {
+        "precision": 0.8218085106382979,
+        "recall": 0.8728813559322034,
+        "f1": 0.8465753424657534,
+        "support": 708
+      },
+      "Refutes": {
+        "precision": 0.8854961832061069,
+        "recall": 0.8215297450424929,
+        "f1": 0.852314474650992,
+        "support": 706
+      },
+      "Not_Enough_Information": {
+        "precision": 0.8070175438596491,
+        "recall": 0.8153618906942393,
+        "f1": 0.8111682586333578,
+        "support": 677
+      }
+    }
+  },
+  "vfc_test": {
+    "n": 1447,
+    "correct": 1272,
+    "accuracy": 0.8790601243953006,
+    "macro_f1": 0.8787640128581179,
+    "confusion": [
+      [
+        464,
+        19,
+        25
+      ],
+      [
+        37,
+        416,
+        15
+      ],
+      [
+        42,
+        37,
+        392
+      ]
+    ],
+    "per_label": {
+      "Supports": {
+        "precision": 0.85451197053407,
+        "recall": 0.9133858267716536,
+        "f1": 0.8829686013320647,
+        "support": 508
+      },
+      "Refutes": {
+        "precision": 0.8813559322033898,
+        "recall": 0.8888888888888888,
+        "f1": 0.8851063829787233,
+        "support": 468
+      },
+      "Not_Enough_Information": {
+        "precision": 0.9074074074074074,
+        "recall": 0.832271762208068,
+        "f1": 0.8682170542635659,
+        "support": 471
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "n": 9261,
+      "sources": {
+        "ViWikiFC": 4500,
+        "ViFactCheck": 4761
+      },
+      "labels": {
+        "Not_Enough_Information": 3052,
+        "Refutes": 3058,
+        "Supports": 3151
+      },
+      "evidence_types": {
+        "wiki_gold": 2888,
+        "wiki_top1": 1612,
+        "gold": 1378,
+        "retrieved": 3383
+      }
+    },
+    "dev": {
+      "n": 600,
+      "sources": {
+        "ViWikiFC": 300,
+        "ViFactCheck": 300
+      },
+      "labels": {
+        "Supports": 200,
+        "Refutes": 200,
+        "Not_Enough_Information": 200
+      },
+      "evidence_types": {
+        "retrieved": 600
+      }
+    }
+  },
+  "overlap": {
+    "exact_claim_train_dev": 0,
+    "exact_claim_train_test": 0,
+    "exact_claim_dev_test": 0,
+    "shared_ctx_id_train_dev": 499,
+    "note": "Exact string checks only; shared context is not proof of label leakage. No semantic duplicate audit."
+  },
+  "dev_shared_context_by_source": {
+    "ViWikiFC": {
+      "unique_shared_contexts": 250,
+      "dev_rows_with_train_context": 295
+    },
+    "ViFactCheck": {
+      "unique_shared_contexts": 249,
+      "dev_rows_with_train_context": 298
+    }
+  },
+  "eda_rechecked": {
+    "vfc_test_authors": {
+      "Chính Phủ": 234,
+      "Thanh Niên": 189,
+      "Dân Trí": 176,
+      "Tin Tức": 165,
+      "Báo Pháp Luật HCM": 156,
+      "Tuổi Trẻ": 153,
+      "Người lao động": 153,
+      "VnExpress": 112,
+      "Tiền Phong": 109
+    },
+    "vfc_test_raw_topics": {
+      "Giáo dục": 102,
+      "Thời sự": 78,
+      "Kinh tế": 73,
+      "Xã hội": 66,
+      "Thế giới": 59,
+      "THỂ THAO": 57,
+      "Thể thao": 57,
+      "Quốc tế": 55,
+      "Pháp luật": 53,
+      "Chính trị": 50,
+      "GIÁO DỤC": 50,
+      "Công nghệ": 46,
+      "Kinh doanh": 45,
+      "Văn hóa": 41,
+      "Sức khoẻ": 40,
+      "Giải trí": 40,
+      "PHÁP LUẬT": 39,
+      "Văn hoá": 39,
+      "XÃ HỘI": 34,
+      "Giáo dục - Hướng nghiệp": 29,
+      "SỨC KHỎE": 27,
+      "Thời Sự": 27,
+      "Giới trẻ": 25,
+      "KINH TẾ": 23,
+      "Khoa học": 22,
+      "THẾ GIỚI": 21,
+      "Du lịch": 20,
+      "QUỐC TẾ": 18,
+      "Giải Trí": 17,
+      "ĐÔ THỊ": 16,
+      "Đời sống": 16,
+      "VĂN HOÁ": 15,
+      "Y TẾ": 14,
+      "AN NINH TRẬT TỰ": 14,
+      "KHOA HỌC CÔNG NGHỆ": 14,
+      "Nhà đất": 13,
+      "QUÂN SỰ": 13,
+      "VĂN HÓA": 13,
+      "Khoa giáo": 12,
+      "Sức khỏe": 11,
+      "THỜI SỰ": 10,
+      "GIẢI TRÍ": 7,
+      "KHOA HỌC": 7,
+      "Bất động sản": 4,
+      "Số hóa": 3,
+      "NGƯỜI LÍNH": 2,
+      "Nhịp sống trẻ": 2,
+      "HOA HẬU": 2,
+      "GIỚI TRẺ": 2,
+      "Bạn đọc làm báo": 2,
+      "NHỊP SỐNG PHƯƠNG NAM": 1,
+      "ĐỊA PHƯƠNG": 1
+    },
+    "vfc_test_context_chars": {
+      "count": 1447.0,
+      "mean": 3164.477539737388,
+      "std": 1725.920408130277,
+      "min": 314.0,
+      "25%": 1979.0,
+      "50%": 2824.0,
+      "75%": 3950.5,
+      "max": 16403.0
+    },
+    "vfc_test_fraction_context_over_2200_chars": 0.6717346233586731,
+    "wiki_test_context_chars": {
+      "count": 2091.0,
+      "mean": 718.8656145384983,
+      "std": 407.8248810538023,
+      "min": 134.0,
+      "25%": 421.5,
+      "50%": 636.0,
+      "75%": 925.0,
+      "max": 2385.0
+    }
+  },
+  "adapter": {
+    "checkpoint-550": {
+      "sha256": "35210a463452bee5941ede194c2bc62965907daa76a943d8ca50e28b8f1deff9",
+      "bytes": 161533192,
+      "tensors": 392,
+      "parameters": 40370176,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "checkpoint-579": {
+      "sha256": "3e48e2c0970b8609d099a18ca0000d6c7a4340c8c96a283af36a578d1cc81c6c",
+      "bytes": 161533192,
+      "tensors": 392,
+      "parameters": 40370176,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "final_adapter": {
+      "sha256": "3e48e2c0970b8609d099a18ca0000d6c7a4340c8c96a283af36a578d1cc81c6c",
+      "bytes": 161533192,
+      "tensors": 392,
+      "parameters": 40370176,
+      "dtypes": [
+        "F32"
+      ]
+    }
+  }
+}

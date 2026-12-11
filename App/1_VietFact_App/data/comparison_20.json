@@ -1,0 +1,222 @@
+[
+  {
+    "id": "in-01",
+    "set": "in_dataset_test",
+    "pair_id": "uit_359_22_37_1_11",
+    "claim": "Trong lịch sử Trung Quốc thì Lạc Dương, Trường An, Nam Kinh, và Bắc Kinh là các thủ đô của quốc gia này.",
+    "evidence": "Lạc Dương, Trường An, Nam Kinh, và Bắc Kinh từng là thủ đô của Trung Quốc trong lịch sử.",
+    "expected_label": "Supports",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/Trung Hoa",
+    "source_title": "Trung Hoa"
+  },
+  {
+    "id": "in-02",
+    "set": "in_dataset_test",
+    "pair_id": "uit_40_3_1_6_11",
+    "claim": "Tiếng Haiti là một trong những ngôn ngữ creole hiện nay tạo nên từ tiếng Pháp.",
+    "evidence": "Ngày nay, có nhiều ngôn ngữ creole dựa trên tiếng Pháp, đáng chú ý nhất là tiếng Haiti.",
+    "expected_label": "Supports",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/tiếng Pháp",
+    "source_title": "tiếng Pháp"
+  },
+  {
+    "id": "in-03",
+    "set": "in_dataset_test",
+    "pair_id": "uit_351_22_22_2_12",
+    "claim": "Tiếp nối nhà Tần thì đến thời nhà Hán trị vì đến năm 220 CN.",
+    "evidence": "Sau khi nhà Tần sụp đổ vào năm 207 TCN thì đến thời nhà Hán kéo dài đến năm 220 CN.",
+    "expected_label": "Supports",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/Trung Hoa",
+    "source_title": "Trung Hoa"
+  },
+  {
+    "id": "in-04",
+    "set": "in_dataset_test",
+    "pair_id": "uit_108_5_127_3_12",
+    "claim": "Hệ thống tàu điện ngầm của Singapore có tổng cộng 84 ga với chiều dài khoảng 129.9 km.",
+    "evidence": "Hệ thống tàu điện ngầm của Singapore có 84 ga với chiều dài 129.9 km  và có giờ làm việc là từ 06:00 tới 24:00.",
+    "expected_label": "Supports",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/Singapore",
+    "source_title": "Singapore"
+  },
+  {
+    "id": "in-05",
+    "set": "in_dataset_test",
+    "pair_id": "uit_567_34_76_2_21",
+    "claim": "Sông Hằng chảy ra Thái Bình Dương.",
+    "evidence": "Dòng sông chảy vào Thái Bình Dương có Amur (cửa sông ở vào eo biển Nevelskoy), Hoàng Hà, Trường Giang, Châu Giang, Mê Kông; dòng sông chảy vào Ấn Độ Dương có sông Ấn Độ, sông Hằng, sông Thanlwin, sông Ayeyarwady, sông Tigris, sông Euphrates; dòng sông chảy vào Bắc Băng Dương có sông Obi, sông Enisei, sông Lena.",
+    "expected_label": "Refutes",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/châu Á",
+    "source_title": "châu Á"
+  },
+  {
+    "id": "in-06",
+    "set": "in_dataset_test",
+    "pair_id": "uit_24_1_115_1_21",
+    "claim": "Áo dài là trang phục truyền thống của Lào và được ưa chuộng mặc tại các dịp đám cưới, lễ hội.",
+    "evidence": "Áo dài là trang phục truyền thống phổ biến ở Việt Nam, thường được nữ giới mặc trong những dịp như đám cưới và lễ hội.",
+    "expected_label": "Refutes",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/Việt Nam",
+    "source_title": "Việt Nam"
+  },
+  {
+    "id": "in-07",
+    "set": "in_dataset_test",
+    "pair_id": "uit_60_4_47_2_21",
+    "claim": "Ở Thái Bình Dương chỉ còn tồn tại duy nhất 10 núi lửa còn hoạt động.",
+    "evidence": "Hệ thống núi Cordillera châu Mĩ ở bờ tây Thái Bình Dương và quần đảo hình dạng vòng hoa ở rìa Tây Thái Bình Dương là khu vực có núi lửa hoạt động mãnh liệt nhất trên thế giới, núi lửa sống phần nhiều đạt hơn 370 quả núi, có danh hiệu \"vòng lửa Thái Bình Dương\", động đất dồn dập.",
+    "expected_label": "Refutes",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/Thái Bình Dương",
+    "source_title": "Thái Bình Dương"
+  },
+  {
+    "id": "in-08",
+    "set": "in_dataset_test",
+    "pair_id": "uit_171_11_196_2_31",
+    "claim": "Cư dân trong thành phố cổ Hội An ngày 14 âm lịch sẽ tắt hết điện chiếu sáng, thay vào đó là ánh sáng rực rỡ từ đèn lồng.",
+    "evidence": "Tại thời điểm đó, cư dân trong thành phố sẽ tắt hết điện chiếu sáng, thay vào đó là ánh sáng rực rỡ từ đèn lồng.",
+    "expected_label": "Not_Enough_Information",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/Quảng Nam",
+    "source_title": "Quảng Nam"
+  },
+  {
+    "id": "in-09",
+    "set": "in_dataset_test",
+    "pair_id": "uit_451_27_122_2_31",
+    "claim": "Những năm sau 2017, Trung Quốc đã chi tiêu hơn 279 tỷ USD cho việc nghiên cứu và phát triển khoa học.",
+    "evidence": "Năm 2017, Trung Quốc chi 279 tỷ USD cho nghiên cứu và phát triển khoa học .",
+    "expected_label": "Not_Enough_Information",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/Trung Quốc",
+    "source_title": "Trung Quốc"
+  },
+  {
+    "id": "in-10",
+    "set": "in_dataset_test",
+    "pair_id": "uit_560_34_64_4_31",
+    "claim": "Bán đảo Arabi nằm ở Ả Rập Xê Út.",
+    "evidence": "Bán đảo Arabi là bán đảo lớn nhất thế giới (diện tích chừng 3 triệu kilômét vuông).",
+    "expected_label": "Not_Enough_Information",
+    "dataset_split": "test",
+    "source_url": "https://vi.wikipedia.org/châu Á",
+    "source_title": "châu Á"
+  },
+  {
+    "id": "ood-01",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Phân của wombat có hình khối lập phương.",
+    "evidence": "Cơ quan môi trường bang Queensland mô tả phân wombat có các khối nhỏ hình lập phương.",
+    "expected_label": "Supports",
+    "dataset_split": null,
+    "source_url": "https://www.detsi.qld.gov.au/our-department/news-media/down-to-earth/animal-droppings-identification",
+    "source_title": "Queensland Department of Environment"
+  },
+  {
+    "id": "ood-02",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Tháp Eiffel cao thêm vài milimét vào mùa hè do giãn nở vì nhiệt.",
+    "evidence": "Trang chính thức của tháp Eiffel cho biết tháp cao thêm vài milimét vào mùa hè; hiện tượng này là giãn nở nhiệt.",
+    "expected_label": "Supports",
+    "dataset_split": null,
+    "source_url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+    "source_title": "The Eiffel Tower official site"
+  },
+  {
+    "id": "ood-03",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Âm thanh truyền trong nước nhanh hơn trong không khí.",
+    "evidence": "NOAA nêu tốc độ âm thanh trong nước khoảng 1.500 m/s, còn trong không khí khoảng 340 m/s.",
+    "expected_label": "Supports",
+    "dataset_split": null,
+    "source_url": "https://oceanservice.noaa.gov/facts/sound.html",
+    "source_title": "NOAA Ocean Service"
+  },
+  {
+    "id": "ood-04",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Bạch tuộc có ba trái tim.",
+    "evidence": "Smithsonian ghi nhận bạch tuộc có ba trái tim; hai tim bơm máu qua mang và một tim bơm máu đi khắp cơ thể.",
+    "expected_label": "Supports",
+    "dataset_split": null,
+    "source_url": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/",
+    "source_title": "Smithsonian Magazine"
+  },
+  {
+    "id": "ood-05",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Theo phân loại thực vật học, quả chuối là quả mọng.",
+    "evidence": "San Diego Zoo giải thích rằng chuối là một loại quả mọng theo nghĩa thực vật học.",
+    "expected_label": "Supports",
+    "dataset_split": null,
+    "source_url": "https://animals.sandiegozoo.org/plants/banana",
+    "source_title": "San Diego Zoo Wildlife Alliance"
+  },
+  {
+    "id": "ood-06",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Có thể nhìn thấy Vạn Lý Trường Thành bằng mắt thường từ Mặt Trăng.",
+    "evidence": "Phi hành gia Apollo Alan Bean nói rằng từ Mặt Trăng có thể thấy Trái Đất như một quả cầu; Vạn Lý Trường Thành không thể nhìn thấy bằng mắt thường.",
+    "expected_label": "Refutes",
+    "dataset_split": null,
+    "source_url": "https://nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf",
+    "source_title": "NASA history archive"
+  },
+  {
+    "id": "ood-07",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Cá vàng chỉ nhớ được thông tin trong ba giây.",
+    "evidence": "Một thí nghiệm giáo dục của Bảo tàng Lịch sử Tự nhiên Hoa Kỳ ghi nhận cá vàng học nhanh và nhớ được điều đã học ít nhất một tháng.",
+    "expected_label": "Refutes",
+    "dataset_split": null,
+    "source_url": "https://www.amnh.org/learn-teach/curriculum-collections/young-naturalist-awards/goldfish-as-a-model-for-understanding-learning-and-memory-more-complex-than-you-think",
+    "source_title": "American Museum of Natural History"
+  },
+  {
+    "id": "ood-08",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Tia sét không bao giờ đánh trúng cùng một nơi hai lần.",
+    "evidence": "Cơ quan Thời tiết Quốc gia Hoa Kỳ xếp câu này là ngộ nhận; sét có thể đánh vào cùng một nơi nhiều lần.",
+    "expected_label": "Refutes",
+    "dataset_split": null,
+    "source_url": "https://www.weather.gov/safety/lightning-myths",
+    "source_title": "U.S. National Weather Service"
+  },
+  {
+    "id": "ood-09",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Kính màu ở nhà thờ cổ dày hơn ở cạnh dưới vì thủy tinh chảy xuống theo thời gian.",
+    "evidence": "Viện Vật lý Anh giải thích rằng người lắp kính thường đặt phần dày hơn ở dưới để giảm nguy cơ nứt; kính không chảy xuống đáng kể ở nhiệt độ thường.",
+    "expected_label": "Refutes",
+    "dataset_split": null,
+    "source_url": "https://spark.iop.org/dont-go-flow",
+    "source_title": "Institute of Physics Spark"
+  },
+  {
+    "id": "ood-10",
+    "set": "outside_dataset",
+    "pair_id": null,
+    "claim": "Cây chuối là cây thân gỗ.",
+    "evidence": "University of Florida IFAS mô tả chuối là cây thân thảo lớn, không phải cây thân gỗ.",
+    "expected_label": "Refutes",
+    "dataset_split": null,
+    "source_url": "https://blogs.ifas.ufl.edu/stlucieco/2026/10/19/bananas-vs-plantains-similar-fruit-different-uses/",
+    "source_title": "University of Florida IFAS Extension"
+  }
+]

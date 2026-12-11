@@ -1,0 +1,212 @@
+[
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/dev_v6_1fwd.npy",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\v6-final\\semviqa_checkpoints\\dev_v6_1fwd.npy",
+    "bytes": 7328
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/README.md",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\README.md",
+    "bytes": 5202
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/adapter_config.json",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\adapter_config.json",
+    "bytes": 1157
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/adapter_model.safetensors",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\adapter_model.safetensors",
+    "bytes": 161533192
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/optimizer.pt",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\optimizer.pt",
+    "bytes": 82470021
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/rng_state.pth",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\rng_state.pth",
+    "bytes": 14645
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/scaler.pt",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\scaler.pt",
+    "bytes": 1383
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/scheduler.pt",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\scheduler.pt",
+    "bytes": 1465
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/trainer_state.json",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\trainer_state.json",
+    "bytes": 10985
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-550/training_args.bin",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-550\\training_args.bin",
+    "bytes": 5265
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/README.md",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\README.md",
+    "bytes": 5202
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/adapter_config.json",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\adapter_config.json",
+    "bytes": 1157
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/adapter_model.safetensors",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\adapter_model.safetensors",
+    "bytes": 161533192
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/optimizer.pt",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\optimizer.pt",
+    "bytes": 82470021
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/rng_state.pth",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\rng_state.pth",
+    "bytes": 14645
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/scaler.pt",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\scaler.pt",
+    "bytes": 1383
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/scheduler.pt",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\scheduler.pt",
+    "bytes": 1465
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/trainer_state.json",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\trainer_state.json",
+    "bytes": 11338
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/checkpoint-579/training_args.bin",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\checkpoint-579\\training_args.bin",
+    "bytes": 5265
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/final_adapter/README.md",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\final_adapter\\README.md",
+    "bytes": 5202
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/final_adapter/adapter_config.json",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\final_adapter\\adapter_config.json",
+    "bytes": 1157
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/final_adapter/adapter_model.safetensors",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\final_adapter\\adapter_model.safetensors",
+    "bytes": 161533192
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/final_adapter/chat_template.jinja",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\final_adapter\\chat_template.jinja",
+    "bytes": 2507
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/final_adapter/tokenizer.json",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\final_adapter\\tokenizer.json",
+    "bytes": 11421892
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_qwen7b_v6/final_adapter/tokenizer_config.json",
+    "local_file": "E:\\VanDe_AI\\models\\checkpoints\\v6-final\\final_adapter\\tokenizer_config.json",
+    "bytes": 694
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_v6_prepared.json",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\v6-final\\semviqa_checkpoints\\qlora_v6_prepared.json",
+    "bytes": 13946193
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_v6_results.json",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\v6-final\\semviqa_checkpoints\\qlora_v6_results.json",
+    "bytes": 88
+  },
+  {
+    "kernel": "krisev/v6-final",
+    "remote_file": "semviqa_checkpoints/qlora_v6_test_1fwd.npy",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\v6-final\\semviqa_checkpoints\\qlora_v6_test_1fwd.npy",
+    "bytes": 42584
+  },
+  {
+    "kernel": "krisev/tonghop",
+    "remote_file": "final/confusion_matrices.txt",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\tonghop\\final\\confusion_matrices.txt",
+    "bytes": 768
+  },
+  {
+    "kernel": "krisev/tonghop",
+    "remote_file": "final/fig_accuracy.png",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\tonghop\\final\\fig_accuracy.png",
+    "bytes": 53922
+  },
+  {
+    "kernel": "krisev/tonghop",
+    "remote_file": "final/fig_per_label.png",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\tonghop\\final\\fig_per_label.png",
+    "bytes": 34025
+  },
+  {
+    "kernel": "krisev/tonghop",
+    "remote_file": "final/final_results.json",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\tonghop\\final\\final_results.json",
+    "bytes": 3792
+  },
+  {
+    "kernel": "krisev/tonghop",
+    "remote_file": "final/mcnemar_pvalues.csv",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\tonghop\\final\\mcnemar_pvalues.csv",
+    "bytes": 245
+  },
+  {
+    "kernel": "krisev/tonghop",
+    "remote_file": "final/per_label_recall.csv",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\tonghop\\final\\per_label_recall.csv",
+    "bytes": 189
+  },
+  {
+    "kernel": "krisev/tonghop",
+    "remote_file": "final/results_table.csv",
+    "local_file": "E:\\VanDe_AI\\outputs\\kaggle\\tonghop\\final\\results_table.csv",
+    "bytes": 261
+  }
+]

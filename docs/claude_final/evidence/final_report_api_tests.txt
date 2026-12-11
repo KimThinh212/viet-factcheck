@@ -1,0 +1,24 @@
+E:\VanDe_AI\tmp\report_final\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_input_validation (demo.test_reference.ReferenceTests.test_input_validation) ... ok
+test_invalid_scores (demo.test_reference.ReferenceTests.test_invalid_scores) ... ok
+test_logit_order_and_stability (demo.test_reference.ReferenceTests.test_logit_order_and_stability) ... ok
+test_ready_live_route_and_busy_guard (demo.test_api.LiveContractTests.test_ready_live_route_and_busy_guard) ... ok
+test_remote_mode_contract_and_error (demo.test_api.LiveContractTests.test_remote_mode_contract_and_error) ... ERROR:root:Could not initialize remote backend
+Traceback (most recent call last):
+  File "E:\VanDe_AI\demo\api.py", line 95, in load
+    predictor = RemotePredictor(resolved_remote_url)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\VanDe_AI\demo\api.py", line 40, in __init__
+    raise ValueError('REMOTE_GPU_URL phải bắt đầu bằng http:// hoặc https://')
+ValueError: REMOTE_GPU_URL phải bắt đầu bằng http:// hoặc https://
+ok
+test_invalid_input (demo.test_api.ReplayTests.test_invalid_input) ... ok
+test_live_disabled_never_returns_replay (demo.test_api.ReplayTests.test_live_disabled_never_returns_replay) ... ok
+test_metrics_match_saved_predictions (demo.test_api.ReplayTests.test_metrics_match_saved_predictions) ... ok
+test_static_health_and_actual_examples (demo.test_api.ReplayTests.test_static_health_and_actual_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.266s
+
+OK

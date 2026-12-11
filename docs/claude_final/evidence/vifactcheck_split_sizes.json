@@ -1,0 +1,59 @@
+{
+  "size": {
+    "dataset": {
+      "dataset": "tranthaihoa/vifactcheck",
+      "num_bytes_original_files": 11781342,
+      "num_bytes_parquet_files": 11781342,
+      "num_bytes_memory": 22999599,
+      "num_rows": 7232,
+      "estimated_num_rows": null
+    },
+    "configs": [
+      {
+        "dataset": "tranthaihoa/vifactcheck",
+        "config": "default",
+        "num_bytes_original_files": 11781342,
+        "num_bytes_parquet_files": 11781342,
+        "num_bytes_memory": 22999599,
+        "num_rows": 7232,
+        "num_columns": 10,
+        "estimated_num_rows": null
+      }
+    ],
+    "splits": [
+      {
+        "dataset": "tranthaihoa/vifactcheck",
+        "config": "default",
+        "split": "train",
+        "num_bytes_parquet_files": 8071153,
+        "num_bytes_memory": 15776817,
+        "num_rows": 5062,
+        "num_columns": 10,
+        "estimated_num_rows": null
+      },
+      {
+        "dataset": "tranthaihoa/vifactcheck",
+        "config": "default",
+        "split": "test",
+        "num_bytes_parquet_files": 2484723,
+        "num_bytes_memory": 4842639,
+        "num_rows": 1447,
+        "num_columns": 10,
+        "estimated_num_rows": null
+      },
+      {
+        "dataset": "tranthaihoa/vifactcheck",
+        "config": "default",
+        "split": "dev",
+        "num_bytes_parquet_files": 1225466,
+        "num_bytes_memory": 2380143,
+        "num_rows": 723,
+        "num_columns": 10,
+        "estimated_num_rows": null
+      }
+    ]
+  },
+  "pending": [],
+  "failed": [],
+  "partial": false
+}

@@ -1,0 +1,244 @@
+{
+  "table": [
+    {
+      "mô hình": "v2",
+      "ViWikiFC": 78.81,
+      "ViFactCheck": 81.62,
+      "accuracy": 79.96,
+      "macro_F1": 80.04,
+      "dev": 82.0
+    },
+    {
+      "mô hình": "v3",
+      "ViWikiFC": 82.07,
+      "ViFactCheck": 87.84,
+      "accuracy": 84.43,
+      "macro_F1": 84.36,
+      "dev": 85.83
+    },
+    {
+      "mô hình": "v4_wiki",
+      "ViWikiFC": 80.3,
+      "ViFactCheck": 72.36,
+      "accuracy": 77.05,
+      "macro_F1": 77.21,
+      "dev": 77.5
+    },
+    {
+      "mô hình": "v5_noaug",
+      "ViWikiFC": 81.92,
+      "ViFactCheck": 89.56,
+      "accuracy": 85.05,
+      "macro_F1": 84.95,
+      "dev": 86.0
+    },
+    {
+      "mô hình": "v5_aug",
+      "ViWikiFC": 80.97,
+      "ViFactCheck": 89.22,
+      "accuracy": 84.34,
+      "macro_F1": 84.31,
+      "dev": 84.5
+    },
+    {
+      "mô hình": "v6",
+      "ViWikiFC": 83.69,
+      "ViFactCheck": 87.91,
+      "accuracy": 85.42,
+      "macro_F1": 85.38,
+      "dev": 86.33
+    }
+  ],
+  "per_label": [
+    {
+      "mô hình": "v2",
+      "Supports": 83.06,
+      "Refutes": 77.09,
+      "Not_Enough_Information": 79.62
+    },
+    {
+      "mô hình": "v3",
+      "Supports": 89.39,
+      "Refutes": 84.41,
+      "Not_Enough_Information": 79.18
+    },
+    {
+      "mô hình": "v4_wiki",
+      "Supports": 73.93,
+      "Refutes": 75.04,
+      "Not_Enough_Information": 82.4
+    },
+    {
+      "mô hình": "v5_noaug",
+      "Supports": 91.53,
+      "Refutes": 85.43,
+      "Not_Enough_Information": 77.79
+    },
+    {
+      "mô hình": "v5_aug",
+      "Supports": 88.65,
+      "Refutes": 83.05,
+      "Not_Enough_Information": 81.1
+    },
+    {
+      "mô hình": "v6",
+      "Supports": 88.98,
+      "Refutes": 84.84,
+      "Not_Enough_Information": 82.23
+    }
+  ],
+  "mcnemar_p": {
+    "v2": {
+      "v2": null,
+      "v3": 0.0,
+      "v4_wiki": 1e-05,
+      "v5_noaug": 0.0,
+      "v5_aug": 0.0,
+      "v6": 0.0
+    },
+    "v3": {
+      "v2": 0.0,
+      "v3": null,
+      "v4_wiki": 0.0,
+      "v5_noaug": 0.18925,
+      "v5_aug": 0.90368,
+      "v6": 0.09739
+    },
+    "v4_wiki": {
+      "v2": 1e-05,
+      "v3": 0.0,
+      "v4_wiki": null,
+      "v5_noaug": 0.0,
+      "v5_aug": 0.0,
+      "v6": 0.0
+    },
+    "v5_noaug": {
+      "v2": 0.0,
+      "v3": 0.18925,
+      "v4_wiki": 0.0,
+      "v5_noaug": null,
+      "v5_aug": 0.15646,
+      "v6": 0.54604
+    },
+    "v5_aug": {
+      "v2": 0.0,
+      "v3": 0.90368,
+      "v4_wiki": 0.0,
+      "v5_noaug": 0.15646,
+      "v5_aug": null,
+      "v6": 0.07156
+    },
+    "v6": {
+      "v2": 0.0,
+      "v3": 0.09739,
+      "v4_wiki": 0.0,
+      "v5_noaug": 0.54604,
+      "v5_aug": 0.07156,
+      "v6": null
+    }
+  },
+  "confusion": {
+    "v2": [
+      [
+        1010,
+        47,
+        159
+      ],
+      [
+        93,
+        905,
+        176
+      ],
+      [
+        178,
+        56,
+        914
+      ]
+    ],
+    "v3": [
+      [
+        1087,
+        63,
+        66
+      ],
+      [
+        87,
+        991,
+        96
+      ],
+      [
+        159,
+        80,
+        909
+      ]
+    ],
+    "v4_wiki": [
+      [
+        899,
+        64,
+        253
+      ],
+      [
+        92,
+        881,
+        201
+      ],
+      [
+        135,
+        67,
+        946
+      ]
+    ],
+    "v5_noaug": [
+      [
+        1113,
+        49,
+        54
+      ],
+      [
+        91,
+        1003,
+        80
+      ],
+      [
+        168,
+        87,
+        893
+      ]
+    ],
+    "v5_aug": [
+      [
+        1078,
+        57,
+        81
+      ],
+      [
+        80,
+        975,
+        119
+      ],
+      [
+        155,
+        62,
+        931
+      ]
+    ],
+    "v6": [
+      [
+        1082,
+        51,
+        83
+      ],
+      [
+        89,
+        996,
+        89
+      ],
+      [
+        124,
+        80,
+        944
+      ]
+    ]
+  }
+}

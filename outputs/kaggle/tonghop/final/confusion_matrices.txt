@@ -1,0 +1,30 @@
+== v2 (hàng: nhãn thật; cột: dự đoán Supports, Refutes, NEI)
+[[1010   47  159]
+ [  93  905  176]
+ [ 178   56  914]]
+
+== v3 (hàng: nhãn thật; cột: dự đoán Supports, Refutes, NEI)
+[[1087   63   66]
+ [  87  991   96]
+ [ 159   80  909]]
+
+== v4_wiki (hàng: nhãn thật; cột: dự đoán Supports, Refutes, NEI)
+[[899  64 253]
+ [ 92 881 201]
+ [135  67 946]]
+
+== v5_noaug (hàng: nhãn thật; cột: dự đoán Supports, Refutes, NEI)
+[[1113   49   54]
+ [  91 1003   80]
+ [ 168   87  893]]
+
+== v5_aug (hàng: nhãn thật; cột: dự đoán Supports, Refutes, NEI)
+[[1078   57   81]
+ [  80  975  119]
+ [ 155   62  931]]
+
+== v6 (hàng: nhãn thật; cột: dự đoán Supports, Refutes, NEI)
+[[1082   51   83]
+ [  89  996   89]
+ [ 124   80  944]]
+

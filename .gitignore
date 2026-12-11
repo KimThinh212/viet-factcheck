@@ -47,3 +47,30 @@ Thumbs.db
 
 # Microsoft Excel lock files
 ~$*.xlsx
+
+# --- Packaging / heavy / scratch (added) ---
+*.zip
+*.rar
+*.7z
+tmp/
+.agents/
+.claude/
+Gui_App/
+App/**/final_adapter/
+node_modules/
+*.log
+
+# Files > 5MB (added)
+docs/HUIT_TinGiaLLM_TienDo.pptx   
+docs/HUIT_TinGiaLLM_TienDo_fix.pptx   
+docs/Nhom07_PhatHienTinGiaLLM_v2.docx   
+docs/Nhom07_PhatHienTinGiaLLM_v3.docx   
+docs/Nhom07_PhatHienTinGiaVietFact.docx   
+docs/Nhom07_PhatHienTinGiaVietFact.pptx   
+docs/TinGiaCuoiKy.ppt   
+docs/TinGiaCuoiKy_final.ppt   
+docs/Vietnamese_LLM_Fact-checking_System.pptx   
+outputs/kaggle/v6-final/semviqa_checkpoints/qlora_v6_prepared.json   
+
+# Word lock files
+~$*

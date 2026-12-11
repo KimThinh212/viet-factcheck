@@ -1,0 +1,38 @@
+{
+  "n": 3538,
+  "correct": 3022,
+  "accuracy": 0.8541548897682306,
+  "macro_f1": 0.8538136222378858,
+  "confusion": [
+    [
+      1082,
+      51,
+      83
+    ],
+    [
+      89,
+      996,
+      89
+    ],
+    [
+      124,
+      80,
+      944
+    ]
+  ],
+  "v6_scores_shape": [
+    3538,
+    3
+  ],
+  "all_model_confusions_match_rounded_metrics": true,
+  "test_environment": {
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.3",
+    "httpx": "0.29.0",
+    "playwright": "1.65.2",
+    "numpy": "2.3.5",
+    "python-docx": "1.2.0",
+    "matplotlib": "3.11.2"
+  },
+  "source_docx_sha256": "7311f20d6643c873f5615c399d846b8b5a209c012ab5918b3a519ec240b03163"
+}

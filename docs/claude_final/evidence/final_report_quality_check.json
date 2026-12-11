@@ -1,0 +1,574 @@
+{
+  "docx": "E:\\VanDe_AI\\docs\\TinGiaLLM_final.docx",
+  "pages": 59,
+  "body_start_pdf_page": 13,
+  "chapters": 8,
+  "figures": 21,
+  "captioned_tables": 25,
+  "caption_locations": {
+    "Bảng 1.1: Phạm vi phân loại và cách đọc ba nhãn": {
+      "pdf_page": 13,
+      "body_page": 1
+    },
+    "Bảng 2.1: Phạm vi sử dụng kết quả của các công trình": {
+      "pdf_page": 17,
+      "body_page": 5
+    },
+    "Bảng 3.1: Quy mô các tập gốc và tập sử dụng trong v6": {
+      "pdf_page": 18,
+      "body_page": 6
+    },
+    "Bảng 3.2: Nhãn và evidence trong tập train v6": {
+      "pdf_page": 19,
+      "body_page": 7
+    },
+    "Hình 3.1: Phân bố ba nhãn trên hai miền test": {
+      "pdf_page": 19,
+      "body_page": 7
+    },
+    "Bảng 3.3: Thống kê độ dài context trên test": {
+      "pdf_page": 20,
+      "body_page": 8
+    },
+    "Hình 3.2: Tóm tắt độ dài context theo miền": {
+      "pdf_page": 20,
+      "body_page": 8
+    },
+    "Hình 3.3: Chín giá trị Author trong ViFactCheck test": {
+      "pdf_page": 21,
+      "body_page": 9
+    },
+    "Bảng 3.4: Kiểm tra trùng lặp trên các dữ liệu đã có": {
+      "pdf_page": 21,
+      "body_page": 9
+    },
+    "Hình 4.1: Pipeline đánh giá v6 theo miền dữ liệu": {
+      "pdf_page": 23,
+      "body_page": 11
+    },
+    "Bảng 4.1: Cấu hình huấn luyện và artifact v6": {
+      "pdf_page": 24,
+      "body_page": 12
+    },
+    "Bảng 5.1: So sánh mô hình đơn trên cùng test gộp": {
+      "pdf_page": 27,
+      "body_page": 15
+    },
+    "Hình 5.1: Accuracy theo miền và toàn bộ test của v2–v6": {
+      "pdf_page": 28,
+      "body_page": 16
+    },
+    "Bảng 5.2: Kết quả v6 đã tính lại từ score và nhãn": {
+      "pdf_page": 28,
+      "body_page": 16
+    },
+    "Bảng 5.3: Precision, Recall và F1 từng nhãn v6": {
+      "pdf_page": 29,
+      "body_page": 17
+    },
+    "Hình 5.2: Ma trận nhầm lẫn v6 trên 3.538 mẫu test": {
+      "pdf_page": 29,
+      "body_page": 17
+    },
+    "Bảng 5.4: Chọn evidence theo Wiki dev và phủ gold trên Wiki test": {
+      "pdf_page": 30,
+      "body_page": 18
+    },
+    "Hình 5.3: Accuracy Wiki dev khi thay số câu evidence": {
+      "pdf_page": 30,
+      "body_page": 18
+    },
+    "Bảng 5.5: McNemar exact hai phía của v6 với đối chứng chính": {
+      "pdf_page": 31,
+      "body_page": 19
+    },
+    "Bảng 5.6: Ensemble là nhánh riêng với quy tắc chọn theo dev": {
+      "pdf_page": 31,
+      "body_page": 19
+    },
+    "Bảng 5.7: Tổng hợp sáu ca trình diễn từ ViWikiFC test": {
+      "pdf_page": 32,
+      "body_page": 20
+    },
+    "Hình 5.4: Replay wiki-test-0 với dự đoán đúng": {
+      "pdf_page": 33,
+      "body_page": 21
+    },
+    "Hình 5.5: Replay wiki-test-51 với dự đoán sai": {
+      "pdf_page": 34,
+      "body_page": 22
+    },
+    "Hình 5.6: Replay wiki-test-2 với dự đoán đúng": {
+      "pdf_page": 35,
+      "body_page": 23
+    },
+    "Hình 5.7: Replay wiki-test-20 với dự đoán sai": {
+      "pdf_page": 36,
+      "body_page": 24
+    },
+    "Hình 5.8: Replay wiki-test-4 với dự đoán đúng": {
+      "pdf_page": 37,
+      "body_page": 25
+    },
+    "Hình 5.9: Replay wiki-test-18 với dự đoán sai": {
+      "pdf_page": 38,
+      "body_page": 26
+    },
+    "Hình 6.1: Kiến trúc VietFact với Remote GPU Kaggle": {
+      "pdf_page": 40,
+      "body_page": 28
+    },
+    "Bảng 6.1: Ba chế độ đã triển khai trong ứng dụng": {
+      "pdf_page": 40,
+      "body_page": 28
+    },
+    "Bảng 6.2: Các endpoint và nội dung phản hồi chính": {
+      "pdf_page": 41,
+      "body_page": 29
+    },
+    "Bảng 6.3: Schema phản hồi suy luận thành công": {
+      "pdf_page": 41,
+      "body_page": 29
+    },
+    "Bảng 6.4: Xử lý lỗi theo mã đã triển khai": {
+      "pdf_page": 42,
+      "body_page": 30
+    },
+    "Bảng 6.5: Kết quả kiểm tra ứng dụng ngày 27/11/2026": {
+      "pdf_page": 44,
+      "body_page": 32
+    },
+    "Hình 6.2: Nhập câu mới với kết quả Supports": {
+      "pdf_page": 45,
+      "body_page": 33
+    },
+    "Hình 6.3: Nhập câu mới với kết quả Refutes": {
+      "pdf_page": 46,
+      "body_page": 34
+    },
+    "Hình 6.4: Nhập câu mới với kết quả NEI": {
+      "pdf_page": 47,
+      "body_page": 35
+    },
+    "Hình 6.5: Trang kết quả thực nghiệm và confusion matrix": {
+      "pdf_page": 48,
+      "body_page": 36
+    },
+    "Hình 6.6: Trang hướng dẫn demo và kết nối backend": {
+      "pdf_page": 49,
+      "body_page": 37
+    },
+    "Hình 6.7: Bố cục nhập liệu và kết quả trên viewport di động": {
+      "pdf_page": 50,
+      "body_page": 38
+    },
+    "Bảng 7.1: Ca 1 và kết quả đối chiếu": {
+      "pdf_page": 52,
+      "body_page": 40
+    },
+    "Bảng 7.2: Ca 2 và kết quả đối chiếu": {
+      "pdf_page": 52,
+      "body_page": 40
+    },
+    "Bảng 7.3: Ca 3 và kết quả đối chiếu": {
+      "pdf_page": 53,
+      "body_page": 41
+    },
+    "Bảng 7.4: Ca 4 và kết quả đối chiếu": {
+      "pdf_page": 53,
+      "body_page": 41
+    },
+    "Hình 7.1: V6 trả NEI cho ca bẫy kiến thức nền": {
+      "pdf_page": 54,
+      "body_page": 42
+    },
+    "Bảng 7.5: Tiêu chí so sánh VietFact v6 và ChatGPT Web": {
+      "pdf_page": 55,
+      "body_page": 43
+    },
+    "Bảng A.1: Các artifact phục vụ tái kiểm tra báo cáo": {
+      "pdf_page": 59,
+      "body_page": 47
+    }
+  },
+  "toc_caption_page_numbers_match": true,
+  "no_unresolved_fields": true,
+  "no_blank_or_outofpage_content": true,
+  "source_sha256_unchanged": "7311f20d6643c873f5615c399d846b8b5a209c012ab5918b3a519ec240b03163",
+  "source_media_preserved_count": 1,
+  "source_media_count": 6,
+  "geometry_cm": [
+    {
+      "page_width": 21.001,
+      "page_height": 29.7,
+      "top_margin": 2.0,
+      "bottom_margin": 2.0,
+      "left_margin": 3.0,
+      "right_margin": 2.0
+    },
+    {
+      "page_width": 21.001,
+      "page_height": 29.7,
+      "top_margin": 2.0,
+      "bottom_margin": 2.0,
+      "left_margin": 3.0,
+      "right_margin": 2.0
+    },
+    {
+      "page_width": 21.001,
+      "page_height": 29.7,
+      "top_margin": 2.0,
+      "bottom_margin": 2.0,
+      "left_margin": 3.0,
+      "right_margin": 2.0
+    }
+  ],
+  "figures_on_disk": {
+    "architecture_demo_v6.png": {
+      "pixels": [
+        2661,
+        1461
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "comparison_v2_v6.png": {
+      "pixels": [
+        2448,
+        1370
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "confusion_matrix_v6.png": {
+      "pixels": [
+        2044,
+        1522
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "demo_guide.png": {
+      "pixels": [
+        2252,
+        2092
+      ],
+      "dpi": null
+    },
+    "demo_live_case-1-supports.png": {
+      "pixels": [
+        2252,
+        2102
+      ],
+      "dpi": null
+    },
+    "demo_live_case-2-refutes.png": {
+      "pixels": [
+        2252,
+        2102
+      ],
+      "dpi": null
+    },
+    "demo_live_case-3-nei.png": {
+      "pixels": [
+        2252,
+        2102
+      ],
+      "dpi": null
+    },
+    "demo_live_case-4-background.png": {
+      "pixels": [
+        2252,
+        2102
+      ],
+      "dpi": null
+    },
+    "demo_metrics.png": {
+      "pixels": [
+        2252,
+        2086
+      ],
+      "dpi": null
+    },
+    "demo_mobile.png": {
+      "pixels": [
+        716,
+        2792
+      ],
+      "dpi": null
+    },
+    "demo_replay_wiki-test-0.png": {
+      "pixels": [
+        2252,
+        2426
+      ],
+      "dpi": null
+    },
+    "demo_replay_wiki-test-18.png": {
+      "pixels": [
+        2252,
+        2426
+      ],
+      "dpi": null
+    },
+    "demo_replay_wiki-test-2.png": {
+      "pixels": [
+        2252,
+        2426
+      ],
+      "dpi": null
+    },
+    "demo_replay_wiki-test-20.png": {
+      "pixels": [
+        2252,
+        2426
+      ],
+      "dpi": null
+    },
+    "demo_replay_wiki-test-4.png": {
+      "pixels": [
+        2252,
+        2426
+      ],
+      "dpi": null
+    },
+    "demo_replay_wiki-test-51.png": {
+      "pixels": [
+        2252,
+        2426
+      ],
+      "dpi": null
+    },
+    "dev_evidence_selection.png": {
+      "pixels": [
+        2239,
+        1221
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "eda_context_lengths.png": {
+      "pixels": [
+        2367,
+        1312
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "eda_test_labels_v6.png": {
+      "pixels": [
+        2360,
+        1341
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "eda_vfc_authors.png": {
+      "pixels": [
+        2371,
+        1404
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "pipeline_v6.png": {
+      "pixels": [
+        2661,
+        1461
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  },
+  "docx_sha256": "33cac56ffdd18aa80a9aabb07c3fe120c161a73d79be31ccff22cba6d3a6cd3a",
+  "pdf_used_for_qa": "E:\\VanDe_AI\\tmp\\report_final\\final_v3.pdf",
+  "visual_review": {
+    "status": "complete",
+    "reviewed_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "method": "Microsoft Word PDF export; packaged document renderer and page PNG inspection",
+    "findings": "No clipped text or pictures, table overflow, overlapping content, blank pages, unresolved fields, or caption page-number mismatches observed. Long tables repeat headers; screenshot pages remain intact.",
+    "limitations": "Layout verified using the installed Microsoft Word renderer; other word processors may repaginate."
+  },
+  "source_media_note": "Original HUIT logo preserved; five obsolete source graphics replaced with verified figures.",
+  "final_pdf_sha256": "e3e6ddc1595c2de1fda87189c793327dbb6fa5d17ff406d807f24f02fe57446f",
+  "figure_embedding_verification": {
+    "architecture_demo_v6.png": {
+      "sha256": "5598fe6cd835a253e1ac3b784109f2d3bf80865446cad67c85186c145f0896f5",
+      "embedded_pixels_match": true
+    },
+    "comparison_v2_v6.png": {
+      "sha256": "e320858d2853357e35647d20b075f06dad5c8e6f8b2dcc662fcb26be0edecab6",
+      "embedded_pixels_match": true
+    },
+    "confusion_matrix_v6.png": {
+      "sha256": "57743c4e50c23d3af748aa8b8636bcb24dfe304549a35baca5ebe186eb27c02c",
+      "embedded_pixels_match": true
+    },
+    "demo_guide.png": {
+      "sha256": "cd8ff85d36d7bcb980ff54c080c88d00d31d53c0e57867f82df722435669dd92",
+      "embedded_pixels_match": true
+    },
+    "demo_live_case-1-supports.png": {
+      "sha256": "3f1ef897b0c0c1a22e1ee99ba44d2b4853e0534a57342a384103365f0ef0eed0",
+      "embedded_pixels_match": true
+    },
+    "demo_live_case-2-refutes.png": {
+      "sha256": "6b9c88291d28ba55575eb7f442e91fa1893e06340d0a4fa6f25d187b22bd4216",
+      "embedded_pixels_match": true
+    },
+    "demo_live_case-3-nei.png": {
+      "sha256": "35d14b8bd0a671e2ec0646aa5deea4d8bdc84cf265f617817eb86296c2e38457",
+      "embedded_pixels_match": true
+    },
+    "demo_live_case-4-background.png": {
+      "sha256": "0ca9ef1614427b95a77cbbfef1e5d04b816953732015d9ba18dc50d0a452ec07",
+      "embedded_pixels_match": true
+    },
+    "demo_metrics.png": {
+      "sha256": "e13f76cd3a7c3cc03f0b03deb4f5d2c795bcaf635ba0ce162bce532559a98e03",
+      "embedded_pixels_match": true
+    },
+    "demo_mobile.png": {
+      "sha256": "c46e2b7d620624b76ffe7135ee64f7d2c7c9e84a0f2f09f7f16f20b74276443e",
+      "embedded_pixels_match": true
+    },
+    "demo_replay_wiki-test-0.png": {
+      "sha256": "c2a4791ef32001da011cf93e2c44f2f29f6921b6d4824eee0e3bf36959f8f1f9",
+      "embedded_pixels_match": true
+    },
+    "demo_replay_wiki-test-18.png": {
+      "sha256": "d863fee86506017f1a4bae6cd581533656651024294da86e262025c7ff8b5566",
+      "embedded_pixels_match": true
+    },
+    "demo_replay_wiki-test-2.png": {
+      "sha256": "b0f503df4f4c18cfd879c53d1fd9862f544187e22a289976f34286def7873f8f",
+      "embedded_pixels_match": true
+    },
+    "demo_replay_wiki-test-20.png": {
+      "sha256": "989da54dbb329f0a6b9d0eab5929effcfa4b90cec117c21699f55b77a9dd06df",
+      "embedded_pixels_match": true
+    },
+    "demo_replay_wiki-test-4.png": {
+      "sha256": "856480209974ff773713c5e518b0bcd2c1579912be28c94d21b274e6b0f16436",
+      "embedded_pixels_match": true
+    },
+    "demo_replay_wiki-test-51.png": {
+      "sha256": "5a5d3992bd472a9e7fa1418ec838110662f2faa25ed787db30717ec10b674f81",
+      "embedded_pixels_match": true
+    },
+    "dev_evidence_selection.png": {
+      "sha256": "c5c4a07d1569f275d13cd39ca32a7418ade027076d2bcc4f95c305172c6962d0",
+      "embedded_pixels_match": true
+    },
+    "eda_context_lengths.png": {
+      "sha256": "fe6e95135e3c1e55e7a4cb22f3da84e2619acbe9d46d816f68660a0636d55f6d",
+      "embedded_pixels_match": true
+    },
+    "eda_test_labels_v6.png": {
+      "sha256": "e46e931d1608439088d47406527752780a3fc1589e7a9cc3b4880dac769676e9",
+      "embedded_pixels_match": true
+    },
+    "eda_vfc_authors.png": {
+      "sha256": "40f04cd5c73f77f851addf152a997cd12e1aa156e5eab75ccc3d731191b6ff4d",
+      "embedded_pixels_match": true
+    },
+    "pipeline_v6.png": {
+      "sha256": "1927ad3312fe0b15f81f0c90db3f80fb567c6408305a0832b573f25e61995779",
+      "embedded_pixels_match": true
+    }
+  },
+  "api_tests": {
+    "passed": 9,
+    "evidence_file": "final_report_api_tests.txt"
+  },
+  "live_checks": {
+    "new_cases": 4,
+    "new_cases_matching_expected": 4,
+    "regression_cases": 6,
+    "regression_same_labels": 6,
+    "evidence_file": "final_report_demo_run.json"
+  },
+  "chatgpt_web": {
+    "status": "not_measured",
+    "user_confirmed": true,
+    "protocol_in_report": "Chapter 7",
+    "prepared_prompts_file": "chatgpt_web_four_cases.txt",
+    "prepared_prompts_match_report": true
+  }
+}

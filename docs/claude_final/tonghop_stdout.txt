@@ -1,0 +1,61 @@
+Test: 3538 | Dev: 600
+[bỏ qua] zero-shot: thiếu hoặc lệch zeroshot_test_1fwd.npy
+[bỏ qua] v4_vfc: thiếu hoặc lệch qlora_v4_vfc_test_1fwd.npy
+Có dự đoán test: ['v2', 'v3', 'v4_wiki', 'v5_noaug', 'v5_aug', 'v6'] | có dev: ['v2', 'v3', 'v4_wiki', 'v5_noaug', 'v5_aug', 'v6']
+ mô hình  ViWikiFC  ViFactCheck  accuracy  macro_F1   dev
+      v2     78.81        81.62     79.96     80.04 82.00
+      v3     82.07        87.84     84.43     84.36 85.83
+ v4_wiki     80.30        72.36     77.05     77.21 77.50
+v5_noaug     81.92        89.56     85.05     84.95 86.00
+  v5_aug     80.97        89.22     84.34     84.31 84.50
+      v6     83.69        87.91     85.42     85.38 86.33
+
+ mô hình  Supports  Refutes  Not_Enough_Information
+      v2     83.06    77.09                   79.62
+      v3     89.39    84.41                   79.18
+ v4_wiki     73.93    75.04                   82.40
+v5_noaug     91.53    85.43                   77.79
+  v5_aug     88.65    83.05                   81.10
+      v6     88.98    84.84                   82.23
+p-value McNemar (hai chiều):
+           v2      v3  v4_wiki  v5_noaug  v5_aug      v6
+v2        NaN  0.0000      0.0    0.0000  0.0000  0.0000
+v3        0.0     NaN      0.0    0.1892  0.9037  0.0974
+v4_wiki   0.0  0.0000      NaN    0.0000  0.0000  0.0000
+v5_noaug  0.0  0.1892      0.0       NaN  0.1565  0.5460
+v5_aug    0.0  0.9037      0.0    0.1565     NaN  0.0716
+v6        0.0  0.0974      0.0    0.5460  0.0716     NaN
+
+ENSEMBLE(v3+v5_noaug+v5_aug): test acc=85.87 macroF1=85.82 | ViWikiFC 82.88 ViFactCheck 90.19
+  dev ensemble 86.67 vs model đơn tốt nhất 86.00 -> quy tắc dev: DÙNG
+  McNemar ENSEMBLE vs v3: chỉ ensemble đúng=91, chỉ v3 đúng=40, p=0.0000
+  McNemar ENSEMBLE vs v5_noaug: chỉ ensemble đúng=95, chỉ v5_noaug đúng=66, p=0.0270
+  McNemar ENSEMBLE vs v5_aug: chỉ ensemble đúng=114, chỉ v5_aug đúng=60, p=0.0001
+  khoảng tin cậy 95% bootstrap: [84.68, 86.94]
+  recall theo nhãn: {'Supports': 90.79, 'Refutes': 85.52, 'Not_Enough_Information': 81.01}
+[[1104   54   58]
+ [  75 1004   95]
+ [ 153   65  930]]
+
+ENSEMBLE(v3+v5_noaug+v5_aug+v6): test acc=86.57 macroF1=86.53 | ViWikiFC 84.03 ViFactCheck 90.26
+  dev ensemble 86.17 vs model đơn tốt nhất 86.33 -> quy tắc dev: KHÔNG dùng
+  McNemar ENSEMBLE vs v3: chỉ ensemble đúng=129, chỉ v3 đúng=53, p=0.0000
+  McNemar ENSEMBLE vs v5_noaug: chỉ ensemble đúng=122, chỉ v5_noaug đúng=68, p=0.0001
+  McNemar ENSEMBLE vs v5_aug: chỉ ensemble đúng=138, chỉ v5_aug đúng=59, p=0.0000
+  McNemar ENSEMBLE vs v6: chỉ ensemble đúng=159, chỉ v6 đúng=118, p=0.0161
+  khoảng tin cậy 95% bootstrap: [85.42, 87.62]
+  recall theo nhãn: {'Supports': 90.71, 'Refutes': 85.86, 'Not_Enough_Information': 82.93}
+[[1103   52   61]
+ [  73 1008   93]
+ [ 132   64  952]]
+Đã lưu hình và bảng vào /kaggle/working/final
+v2         tái tạo=79.96  báo cáo=79.96  OK
+v3         tái tạo=84.43  báo cáo=84.43  OK
+v4_wiki    tái tạo=77.05  báo cáo=77.05  OK
+v5_noaug   tái tạo=85.05  báo cáo=85.05  OK
+v5_aug     tái tạo=84.34  báo cáo=84.34  OK
+v6         tái tạo=85.42  báo cáo=85.42  OK
+ensemble3  tái tạo=85.87  báo cáo=85.87  OK
+
+Tất cả khớp báo cáo.
+Đã lưu /kaggle/working/final/final_results.json

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VietFact · Kiểm chứng theo bằng chứng</title>
+  <link rel="stylesheet" href="/static/styles.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#kiem-chung"><span class="brand-mark">V<span>✓</span></span><span>VietFact<small>Phòng thử nghiệm v6</small></span></a>
+    <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+    <nav aria-label="Điều hướng">
+      <a href="#kiem-chung" class="nav-link active" data-page="verify"><span>◈</span> Kiểm chứng</a>
+      <a href="#thuc-nghiem" class="nav-link" data-page="metrics"><span>▥</span> Kết quả thực nghiệm</a>
+      <a href="#huong-dan" class="nav-link" data-page="guide"><span>☷</span> Hướng dẫn demo</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="small-tag">QWEN2.5 · QLORA</div><p>Phán quyết dựa trên bằng chứng bạn cung cấp.</p><span class="sidebar-caption">Bản test cục bộ · Không tìm kiếm web</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>VietFact / <b id="breadcrumb">Kiểm chứng</b></span><span id="connection" class="connection">Đang kết nối…</span></header>
+    <div id="global-error" class="error-banner hidden" role="alert"></div>
+    <section id="page-verify" class="page">
+      <div class="page-heading"><div><div class="eyebrow">KIỂM CHỨNG THÔNG TIN TIẾNG VIỆT</div><h1>Một phát biểu.<br><span>Ba khả năng kết luận.</span></h1><p>Đặt phát biểu cạnh bằng chứng. Xem mô hình ủng hộ, bác bỏ<br class="desktop-only"> hay nhận định chưa đủ thông tin.</p></div><div class="version-stamp"><span>MODEL</span><strong>v6<span> / final</span></strong><small>Qwen2.5-7B + LoRA</small></div></div>
+      <div class="mode-bar" role="group" aria-label="Chế độ kiểm chứng"><button id="mode-replay" class="mode active" aria-pressed="true">Ví dụ Kaggle <span>Không cần GPU</span></button><button id="mode-live" class="mode" aria-pressed="false">Nhập câu mới <span>Cần backend GPU</span></button></div>
+      <div id="mode-note" class="notice"><span class="notice-icon">i</span><div><strong>Đang xem kết quả đã lưu</strong><p>Chọn một ví dụ từ thí nghiệm Kaggle. Đây không phải suy luận mới trên máy của bạn.</p></div></div>
+      <div class="workbench">
+        <div class="input-panel panel">
+          <div class="panel-title"><h2>Dữ liệu kiểm chứng</h2><button id="clear" class="text-button">Đặt lại</button></div>
+          <div id="example-controls"><label for="example-select">Chọn ví dụ có sẵn</label><select id="example-select"><option>Đang tải ví dụ…</option></select><div id="example-meta" class="field-hint"></div></div>
+          <form id="verify-form">
+            <label for="claim">Phát biểu <span>Claim</span></label><textarea id="claim" rows="3" maxlength="4000" readonly placeholder="Nhập phát biểu tiếng Việt cần kiểm chứng…" required></textarea>
+            <label for="evidence">Bằng chứng <span>Evidence</span></label><textarea id="evidence" rows="5" maxlength="60000" readonly placeholder="Dán đoạn văn có thông tin để đối chiếu phát biểu…" required></textarea>
+            <div class="field-hint" id="input-hint">Nội dung được giữ nguyên để khớp dự đoán đã lưu.</div>
+            <details id="context-wrap"><summary>Xem ngữ cảnh gốc và nguồn dữ liệu</summary><p id="context-text"></p><a id="source-link" target="_blank" rel="noopener noreferrer">Mở nguồn trong bộ dữ liệu</a></details>
+            <button id="submit" class="primary-button" type="submit" disabled>Xem kết quả đã lưu</button>
+          </form>
+        </div>
+        <div class="result-panel panel" aria-live="polite" aria-atomic="true">
+          <div class="panel-title"><h2>Kết quả phân loại</h2><span id="result-mode" class="tag">CHƯA CHẠY</span></div>
+          <div id="result-empty" class="empty"><div class="empty-symbol">≋</div><h3>Bằng chứng nói lên điều gì?</h3><p>Chọn ví dụ và bấm <strong>Xem kết quả đã lưu</strong><br>để xem phán quyết cùng điểm ba nhãn.</p><div class="label-legend"><span>Ủng hộ</span><span>Bác bỏ</span><span>Chưa đủ thông tin</span></div></div>
+          <div id="result-content" class="hidden">
+            <div id="verdict-box" class="verdict-box"><span class="eyebrow">DỰ ĐOÁN CỦA MÔ HÌNH</span><h3 id="verdict"></h3><p id="verdict-description"></p></div>
+            <div class="score-heading"><h3>Điểm tương đối giữa ba nhãn</h3><span>A / B / C</span></div><div id="scores"></div>
+            <p class="score-note">Điểm chưa được hiệu chỉnh. Không phải xác suất thông tin đúng trong thực tế.</p>
+            <div id="gold-box" class="gold-box"><span>Nhãn chuẩn của bộ dữ liệu</span><div><strong id="gold-label"></strong><span id="match-badge"></span></div></div>
+            <div id="truncation-note" class="notice hidden"></div>
+            <div class="result-footer"><span id="result-origin"></span><button id="download" class="text-button" type="button">Tải kết quả JSON</button></div>
+          </div>
+          <div id="request-error" class="error-banner hidden" role="alert"></div>
+        </div>
+      </div>
+      <div class="bottom-note"><strong>Hiểu đúng về demo</strong><p>“Chưa đủ thông tin” không đồng nghĩa với tin giả. Mô hình chỉ đối chiếu phát biểu với bằng chứng, không tự xác nhận độ tin cậy của nguồn.</p></div>
+    </section>
+    <section id="page-metrics" class="page hidden">
+      <div class="eyebrow">ĐÃ ĐỐI CHIẾU TỪ TỆP DỰ ĐOÁN</div><h1>Kết quả thực nghiệm</h1><p class="lead">Mô hình đơn v6 trên tập test gộp ViWikiFC và ViFactCheck.</p>
+      <div id="metric-summary" class="metric-summary"></div>
+      <div class="notice"><span class="notice-icon">i</span><div><strong>Độ chính xác nhãn, không phải Strict FEVER</strong><p>Các chỉ số áp dụng cho evidence của thí nghiệm. Sáu ví dụ trình diễn không dùng để tính những chỉ số này.</p></div></div>
+      <div class="metrics-grid"><div class="panel"><h2>So sánh các phiên bản</h2><div class="table-scroll"><table><thead><tr><th>Mô hình</th><th>Wiki</th><th>VFC</th><th>Accuracy</th><th>Macro-F1</th></tr></thead><tbody id="model-table"></tbody></table></div><p class="field-hint">Đơn vị: %. Các phiên bản có cách chuẩn bị dữ liệu khác nhau.</p></div><div class="panel"><h2>Ma trận nhầm lẫn v6</h2><p class="field-hint">Hàng: nhãn thật · Cột: dự đoán</p><div class="table-scroll"><table class="confusion"><thead><tr><th></th><th>Ủng hộ</th><th>Bác bỏ</th><th>Thiếu TT</th></tr></thead><tbody id="confusion-table"></tbody></table></div></div></div>
+      <div class="bottom-note"><strong>Kết luận cần thận trọng</strong><p>v6 đạt 85,42% accuracy, nhưng chưa khác biệt có ý nghĩa thống kê so với v5_noaug (McNemar p = 0,54604). Không dùng kết quả ensemble 86,57% làm thành tích của model đang demo.</p><small id="metrics-source"></small></div>
+    </section>
+    <section id="page-guide" class="page hidden">
+      <div class="eyebrow">BẮT ĐẦU TRONG VÀI THAO TÁC</div><h1>Cách trình diễn bản test</h1><p class="lead">Không cần GPU để xem kết quả thật đã lưu từ Kaggle.</p>
+      <div class="guide-grid"><article class="panel guide-card"><span class="guide-number">01</span><h2>Chọn một ví dụ</h2><p>Mở Kiểm chứng, giữ chế độ Ví dụ Kaggle. Chọn một trong sáu trường hợp có cả dự đoán đúng và sai.</p></article><article class="panel guide-card"><span class="guide-number">02</span><h2>Đọc cặp claim–evidence</h2><p>Đối chiếu thực thể, con số, thời gian. Có thể mở ngữ cảnh gốc để hiểu dữ liệu trước khi xem đáp án.</p></article><article class="panel guide-card"><span class="guide-number">03</span><h2>Xem và giải thích kết quả</h2><p>Bấm Xem kết quả đã lưu. Quan sát nhãn dự đoán, điểm ba nhãn và nhãn chuẩn. Tải JSON nếu cần đưa vào báo cáo.</p></article></div>
+      <div class="panel guide-detail"><h2>Muốn nhập câu mới thì sao?</h2><p>Chuyển sang <strong>Nhập câu mới</strong>. Bạn có thể soạn claim và evidence, nhưng chỉ chạy được khi backend báo model đã sẵn sàng. Chế độ này không tự dùng kết quả cache để trả lời câu mới.</p><p>Trên máy có GPU NVIDIA và đủ thư viện:</p><pre>python -m demo.run --live --open</pre><p>Nếu dùng GPU trên Kaggle, chạy <code>python -m demo.colab_gpu_server</code> trong phiên GPU, rồi kết nối từ laptop bằng URL HTTPS vừa tạo:</p><pre>python -m demo.run --remote-url &lt;URL&gt; --open</pre><p>Cần base Qwen2.5-7B-Instruct và adapter v6. Giữ phiên Kaggle hoạt động; URL tunnel có thể đổi sau khi khởi động lại. Kiểm tra trạng thái model và chạy thử trước buổi trình diễn.</p><hr><h2>Ba nhãn có nghĩa gì?</h2><ul><li><strong>Ủng hộ:</strong> bằng chứng xác nhận phát biểu.</li><li><strong>Bác bỏ:</strong> bằng chứng mâu thuẫn với phát biểu.</li><li><strong>Chưa đủ thông tin:</strong> bằng chứng chưa đủ để xác nhận hoặc bác bỏ.</li></ul><p>Không có bước tìm kiếm web hay sinh lời giải thích bằng LLM trong bản test. Kết quả đúng/sai được đối chiếu theo nhãn chuẩn của bộ dữ liệu, không phải một phán quyết độc lập về mọi thông tin ngoài đời.</p></div>
+    </section>
+    <footer>VietFact · Bản test phục vụ báo cáo và trình diễn <span>V6 / QLoRA / 3 nhãn</span></footer>
+  </main>
+</body>
+</html>

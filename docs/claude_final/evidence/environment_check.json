@@ -1,0 +1,23 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "torch": "2.9.1",
+    "transformers": null,
+    "peft": null,
+    "accelerate": null,
+    "bitsandbytes": null,
+    "tokenizers": null,
+    "fastapi": "0.135.1",
+    "pydantic": "2.12.5"
+  },
+  "cuda_available": false,
+  "torch_cuda_build": null,
+  "gpu": null,
+  "adapter_model.safetensors": true,
+  "adapter_config.json": true,
+  "tokenizer.json": true,
+  "tokenizer_config.json": true,
+  "chat_template.jinja": true,
+  "live_inference_tested": false
+}

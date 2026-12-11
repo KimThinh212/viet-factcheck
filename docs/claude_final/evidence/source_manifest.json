@@ -1,0 +1,157 @@
+[
+  {
+    "path": "docs/TinGiaLLM_HoanChinh.docx",
+    "bytes": 1202809,
+    "sha256": "7311f20d6643c873f5615c399d846b8b5a209c012ab5918b3a519ec240b03163"
+  },
+  {
+    "path": "data/raw/test.csv",
+    "bytes": 2950356,
+    "sha256": "ff6016f9c04ac6aee6333583876bcf5f88ba455141767f548213f1868726c84c"
+  },
+  {
+    "path": "docs/claude_final/evidence/test-00000-of-00001.parquet",
+    "bytes": 2484723,
+    "sha256": "d797eb5a3797f12c052d4c8dbdda0b9cf7174f3dfce91050f95354b044816214"
+  },
+  {
+    "path": "docs/claude_final/evidence/vifactcheck_dataset_card.md",
+    "bytes": 3573,
+    "sha256": "14bfd8700ba58ac6525c61315ef8f96ba1ec6ce206ae48c28dfd069d18996ee1"
+  },
+  {
+    "path": "docs/claude_final/evidence/vifactcheck_split_sizes.json",
+    "bytes": 1589,
+    "sha256": "7015c4bc05c3b5e50eb09e0425abd3b79001ed4a591b9fb9be2d0e134acd7f58"
+  },
+  {
+    "path": "outputs/kaggle/download_manifest.json",
+    "bytes": 8455,
+    "sha256": "d9f0bb72cbfe08c5779d55fb4d2731723e17353ad285a2693597ddef3fcd6ccd"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/final/confusion_matrices.txt",
+    "bytes": 768,
+    "sha256": "070f9015c1b56657c907f4369a5b38d20ffbe31b21b315e255cfa2cf6f6d293a"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/final/fig_accuracy.png",
+    "bytes": 53922,
+    "sha256": "5aa080e3f7f36ebe584de48f640f28bba9c9c090a9d40a25db7049df968422d1"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/final/fig_per_label.png",
+    "bytes": 34025,
+    "sha256": "9132f654875f649a5b3d7ca918828947a9502fbaa4ae1305e8459e690c34adbd"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/final/final_results.json",
+    "bytes": 3792,
+    "sha256": "f405131648b3c15becbb210d7b2c59b425d13057e97f4916b848b5bd0170a601"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/final/mcnemar_pvalues.csv",
+    "bytes": 245,
+    "sha256": "b24ffe807a3e7e74f19ed06406914fcf00011368b2455e15e9d7b0f4bcec60e9"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/final/per_label_recall.csv",
+    "bytes": 189,
+    "sha256": "bb0fccfeb8500bd112c05eed5431ace273a1bb8464521528d3986b37279ce651"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/final/results_table.csv",
+    "bytes": 261,
+    "sha256": "173802e14a67923e471353799dde83f2895b0cc7765e752bfcae60ebedca16b1"
+  },
+  {
+    "path": "outputs/kaggle/tonghop/tonghop.log",
+    "bytes": 9459,
+    "sha256": "9d5173e0eca0205ce5271b07d1feaf05343c46d21d8caf9c4db44595e3343915"
+  },
+  {
+    "path": "outputs/kaggle/v6-final/semviqa_checkpoints/dev_v6_1fwd.npy",
+    "bytes": 7328,
+    "sha256": "faf4a689c40214e9be067607e460d37db4c07997ff857d7f97fb101966342d76"
+  },
+  {
+    "path": "outputs/kaggle/v6-final/semviqa_checkpoints/qlora_v6_prepared.json",
+    "bytes": 13946193,
+    "sha256": "7e8822261f709fae7c9f6b23b024bcb22d374b712c2e19ee169cf3043f5eb53a"
+  },
+  {
+    "path": "outputs/kaggle/v6-final/semviqa_checkpoints/qlora_v6_results.json",
+    "bytes": 88,
+    "sha256": "6ff01861ffd73be952e35aa299d96038f695f5708a73c8c2bd5e66b638652ffc"
+  },
+  {
+    "path": "outputs/kaggle/v6-final/semviqa_checkpoints/qlora_v6_test_1fwd.npy",
+    "bytes": 42584,
+    "sha256": "703e8c31adac595c54de661a31d39ae524d98d476ee291e3ec5d557ff99abea7"
+  },
+  {
+    "path": "outputs/kaggle/v6-final/v6-final.log",
+    "bytes": 52687,
+    "sha256": "93884403ce41f1397b40522e59154854021e341cfc603710609848d20ef185fd"
+  },
+  {
+    "path": "models/checkpoints/v6-final/final_adapter/adapter_config.json",
+    "bytes": 1157,
+    "sha256": "2154e04d5a49b3619523dbee73b9bd3b9b15fa94d842518c6a84dbb98813ce2a"
+  },
+  {
+    "path": "models/checkpoints/v6-final/final_adapter/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "3e48e2c0970b8609d099a18ca0000d6c7a4340c8c96a283af36a578d1cc81c6c"
+  },
+  {
+    "path": "models/checkpoints/v6-final/final_adapter/chat_template.jinja",
+    "bytes": 2507,
+    "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+  },
+  {
+    "path": "models/checkpoints/v6-final/final_adapter/README.md",
+    "bytes": 5202,
+    "sha256": "0d5bf62d4015245a9d4426b284a7d8b6ee9c4562c6f1803068fe8c808f67bc82"
+  },
+  {
+    "path": "models/checkpoints/v6-final/final_adapter/tokenizer.json",
+    "bytes": 11421892,
+    "sha256": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8"
+  },
+  {
+    "path": "models/checkpoints/v6-final/final_adapter/tokenizer_config.json",
+    "bytes": 694,
+    "sha256": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+  },
+  {
+    "path": "docs/claude_final/source_notebooks/kernel-metadata.json",
+    "bytes": 600,
+    "sha256": "9d9c73ec0b13e124304e17e6adfc13ab68e18eb0e5b1a7025ef12a7b7785574f"
+  },
+  {
+    "path": "docs/claude_final/source_notebooks/tonghop/kernel-metadata.json",
+    "bytes": 610,
+    "sha256": "fcdfe5a6dd258ff69b136eb8f072607609a793a05adcccdcc97c77568f75f03a"
+  },
+  {
+    "path": "docs/claude_final/source_notebooks/tonghop/tonghop.ipynb",
+    "bytes": 10411,
+    "sha256": "dc58d5977a4eec34616558224e48aadff0b00c2a6a59295e76f2786ce2f6ee61"
+  },
+  {
+    "path": "docs/claude_final/source_notebooks/tonghop/tonghop.py",
+    "bytes": 9463,
+    "sha256": "8b89fd79a58d06d72a96a1c6d23f5068f00df031997b4e79f4a0c852cae59ad7"
+  },
+  {
+    "path": "docs/claude_final/source_notebooks/v6-final.ipynb",
+    "bytes": 23549,
+    "sha256": "49329be47f0c75c3ff92fb0ceb4e46bde61327af0b1af303fee991565051afce"
+  },
+  {
+    "path": "docs/claude_final/source_notebooks/v6-final.py",
+    "bytes": 22040,
+    "sha256": "6fdb8180eeedd46b18ffaf50f9e8eed7b6cf2c080e53b13e4f809270e45a11ab"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "wiki-test-0",
+    "mode": "replay",
+    "source": "ViWikiFC",
+    "test_index": 0,
+    "claim": "Hồng Kông và Ma Cao đều nằm trong lãnh thổ Trung Quốc, nhưng cả hai vẫn có mức độ tự trị cao.",
+    "context": "Mặc dù Hồng Kông và Ma Cao đều thuộc chủ quyền của Cộng hòa Nhân dân Trung Hoa (Trung Quốc đại lục), cả hai khu vực đều có tính tự trị cao. Hồng Kông và Ma Cao lần lượt được điều chỉnh bởi các điều ước quốc tế được gọi là \" Tuyên bố chung Trung-Anh \" và \" Tuyên bố chung Trung-Bồ Đào Nha \". Cư dân của cả hai khu vực có thể sở hữu nhiều quốc tịch.",
+    "evidence": "Mặc dù Hồng Kông và Ma Cao đều thuộc chủ quyền của Cộng hòa Nhân dân Trung Hoa (Trung Quốc đại lục), cả hai khu vực đều có tính tự trị cao.",
+    "gold_label": "Supports",
+    "prediction": "Supports",
+    "correct": true,
+    "label_scores": {
+      "Supports": 0.9843579530715942,
+      "Refutes": 0.007515666075050831,
+      "Not_Enough_Information": 0.008126371540129185
+    },
+    "log_scores": [
+      -0.015765666961669922,
+      -4.89076566696167,
+      -4.81264066696167
+    ],
+    "url": "https://vi.wikipedia.org/người Trung Quốc",
+    "note": "Saved Kaggle prediction, not a fresh local inference. Selected for illustration, not representative sampling."
+  },
+  {
+    "id": "wiki-test-51",
+    "mode": "replay",
+    "source": "ViWikiFC",
+    "test_index": 51,
+    "claim": "Chỉ khi tận mắt chứng kiến, ta mới có thể xác định được tính đúng sai của sự việc.",
+    "context": "\"Đúng là nếu chỉ đọc báo chí bên ngoài thì tưởng như Triều Tiên rất đói khổ, kiệt quệ. Song nhiều đoàn của Việt Nam và các nước khác sau khi thăm Triều Tiên về đều kinh ngạc: Không ngờ Triều Tiên lại phát triển đến như vậy... Về công nghệ cao, Triều Tiên có nhiều thành tựu mà ta phải ngưỡng mộ. Tiềm lực của người Triều Tiên chính là sức mạnh tinh thần và văn hóa, từ đó dẫn đến tiềm lực quốc phòng của họ... Tôi nghĩ ở đây có vấn đề về thông tin. Chẳng hạn như có 100 thông tin, hình ảnh đăng tải trên thế giới về Triều Tiên thì có đến 80% là từ báo chí phương Tây, hay các nước mà Triều Tiên gọi là thù địch, tức chỉ nói xấu, hay không có thì dựng ra là có. Bản thân Triều Tiên cũng ít đưa hình ảnh của mình ra ngoài, nên dễ dẫn đến bị nhìn nhận sai lệch. Riêng tôi thấy rằng cần bình tĩnh xem xét và đặt lại câu hỏi: “Bao giờ ta có thể làm được như họ?” Trước khi đến, nhiều người cứ nghĩ Triều Tiên là quốc gia vô cùng khốn khổ, người dân thì hiếu chiến, nhưng đó là bởi họ chưa trực tiếp tham quan Triều Tiên. \"Trăm nghe không bằng một thấy\", nếu tiếp nhận thông tin qua nguồn gián tiếp, sự sai lệch sẽ rất nhiều.",
+    "evidence": "Riêng tôi thấy rằng cần bình tĩnh xem xét và đặt lại câu hỏi: “Bao giờ ta có thể làm được như họ?” Trước khi đến, nhiều người cứ nghĩ Triều Tiên là quốc gia vô cùng khốn khổ, người dân thì hiếu chiến, nhưng đó là bởi họ chưa trực tiếp tham quan Triều Tiên.",
+    "gold_label": "Supports",
+    "prediction": "Not_Enough_Information",
+    "correct": false,
+    "label_scores": {
+      "Supports": 0.37315261363983154,
+      "Refutes": 0.19058771431446075,
+      "Not_Enough_Information": 0.43625959753990173
+    },
+    "log_scores": [
+      -0.9857677221298218,
+      -1.6576427221298218,
+      -0.8295177221298218
+    ],
+    "url": "https://vi.wikipedia.org/Bắc Triều Tiên",
+    "note": "Saved Kaggle prediction, not a fresh local inference. Selected for illustration, not representative sampling."
+  },
+  {
+    "id": "wiki-test-2",
+    "mode": "replay",
+    "source": "ViWikiFC",
+    "test_index": 2,
+    "claim": "Độ cao của đỉnh núi Trường Bạch được ghi nhận là 9,003 ft so với mặt đất.",
+    "context": "Những vị khách châu Âu đầu tiên đến Triều Tiên nhận xét rằng đất nước này giống như \"một vùng biển trong một trận gió mạnh\" vì có nhiều dãy núi nối tiếp nhau chạy dọc bán đảo. Khoảng 80 phần trăm địa hình của Bắc Triều Tiên bao gồm các ngọn núi và vùng cao, cách nhau bởi các thung lũng sâu và hẹp. Tất cả các ngọn núi của bán đảo Triều Tiên có độ cao từ 2.000 mét (6.600 ft) trở lên đều nằm ở Bắc Triều Tiên. Điểm cao nhất ở Bắc Triều Tiên là đỉnh núi Trường Bạch, một ngọn núi lửa có độ cao 2.744 mét (9,003 ft) so với mực nước biển, nằm ở biên giới Trung-Triều. Được coi là một nơi linh thiêng của dân tộc Triều Tiên, núi Trường Bạch có ý nghĩa quan trọng trong văn hóa Triều Tiên, đã được đưa vào văn hóa dân gian và dùng để sùng bái chính quyền họ Kim. Ví dụ, bài hát \"Chúng ta sẽ lên núi Trường Bạch\" hát ca ngợi Kim Jong-un và mô tả một chuyến đi bộ mang tính biểu tượng lên núi. Các dãy núi nổi bật khác là dãy Hamgyong ở cực đông bắc và dãy núi Rangrim, nằm ở phía bắc trung bộ của Bắc Triều Tiên. Núi Kumgang thuộc dãy núi Taebaek, kéo dài vào lãnh thổ Hàn Quốc, nổi tiếng với nhiều cảnh đẹp.",
+    "evidence": "Điểm cao nhất ở Bắc Triều Tiên là đỉnh núi Trường Bạch, một ngọn núi lửa có độ cao 2.744 mét (9,003 ft) so với mực nước biển, nằm ở biên giới Trung-Triều.",
+    "gold_label": "Refutes",
+    "prediction": "Refutes",
+    "correct": true,
+    "label_scores": {
+      "Supports": 0.07980964332818985,
+      "Refutes": 0.8580345511436462,
+      "Not_Enough_Information": 0.06215581297874451
+    },
+    "log_scores": [
+      -2.528110980987549,
+      -0.15311093628406525,
+      -2.778110980987549
+    ],
+    "url": "https://vi.wikipedia.org/Bắc Triều Tiên",
+    "note": "Saved Kaggle prediction, not a fresh local inference. Selected for illustration, not representative sampling."
+  },
+  {
+    "id": "wiki-test-20",
+    "mode": "replay",
+    "source": "ViWikiFC",
+    "test_index": 20,
+    "claim": "Dhoti là phong cách y phục duy nhất phổ biến giành cho nam giới.",
+    "context": "Bông được thuần hóa tại Ấn Độ từ khoảng 4000 TCN, và y phục truyền thống Ấn Độ có sự khác biệt về màu sắc và phong cách giữa các vùng và phụ thuộc vào các yếu tố khác nhau, bao gồm khí hậu và đức tin. Phong cách y phục phổ biến gồm phục trang được xếp nếp như sari cho nữ giới và dhoti hay lungi cho nam giới. Các loại phục trang được khâu cũng phổ biến, như shalwar kameez cho nữ giới và kết hợp kurta–pyjama hay quần áo kiểu Âu cho nam giới. Việc đeo đồ kim hoàn tinh tế, được làm theo hình hoa thật thời Ấn Độ cổ đại, là một phần của truyền thống kéo dài từ khoảng 5.000 năm; người Ấn Độ cũng đeo đá quý như một thứ bùa.",
+    "evidence": "Bông được thuần hóa tại Ấn Độ từ khoảng 4000 TCN, và y phục truyền thống Ấn Độ có sự khác biệt về màu sắc và phong cách giữa các vùng và phụ thuộc vào các yếu tố khác nhau, bao gồm khí hậu và đức tin.",
+    "gold_label": "Refutes",
+    "prediction": "Not_Enough_Information",
+    "correct": false,
+    "label_scores": {
+      "Supports": 0.0035628885962069035,
+      "Refutes": 0.008546925149857998,
+      "Not_Enough_Information": 0.9878901243209839
+    },
+    "log_scores": [
+      -5.637183666229248,
+      -4.762183666229248,
+      -0.012183766812086105
+    ],
+    "url": "https://vi.wikipedia.org/Ấn Độ",
+    "note": "Saved Kaggle prediction, not a fresh local inference. Selected for illustration, not representative sampling."
+  },
+  {
+    "id": "wiki-test-4",
+    "mode": "replay",
+    "source": "ViWikiFC",
+    "test_index": 4,
+    "claim": "Sự chia bè kết phái trong các nước châu Âu thổi bùng nhiều cuộc chiến đẫm máu.",
+    "context": "Địa lý cũng góp phần vào những khác biệt địa chính trị quan trọng. Trong đa phần lịch sử của mình Trung Quốc, Ấn Độ và Trung Đông đều thống nhất dưới một quyền lực cai trị duy nhất và nó mở rộng cho đến khi chạm tới những vùng núi non và sa mạc. Vào năm 1600, Đế quốc Ottoman kiểm soát hầu như toàn bộ Trung Đông, nhà Minh cai quản Trung Quốc, và Đế quốc Mughal từng cai trị toàn bộ Ấn Độ. Trái lại, châu Âu hầu như luôn bị chia rẽ trong số các nước chiến quốc. Các đế quốc \"toàn Âu\", ngoại trừ Đế quốc La Mã, sớm trước đó, đều có khuynh hướng suy sụp sớm ngay sau khi họ nổi lên. Nghịch lý, sự cạnh tranh dữ dội giữa các nước đối nghịch thường được miêu tả như là một nguồn gốc của sự thành công của châu Âu. Ở những vùng khác, sự ổn định thường được ưu tiên hơn so với sự phát triển. Ví dụ, sự nổi lên của Trung Quốc với tư cách cường quốc trên biển đã bị Hai jin nhà Minh ngăn cản. Ở châu Âu sự cấm đoán như vậy là không thể xảy ra vì có sự bất hoà, nếu bất kỳ một nước nào áp đặt lệnh cấm đó, nó sẽ nhanh chóng bị bỏ lại sau so với những kẻ cạnh tranh với nó.",
+    "evidence": "Trái lại, châu Âu hầu như luôn bị chia rẽ trong số các nước chiến quốc.",
+    "gold_label": "Not_Enough_Information",
+    "prediction": "Not_Enough_Information",
+    "correct": true,
+    "label_scores": {
+      "Supports": 0.023645969107747078,
+      "Refutes": 0.03181912750005722,
+      "Not_Enough_Information": 0.9445348978042603
+    },
+    "log_scores": [
+      -3.7445626258850098,
+      -3.4476876258850098,
+      -0.057062648236751556
+    ],
+    "url": "https://vi.wikipedia.org/lịch sử loài người",
+    "note": "Saved Kaggle prediction, not a fresh local inference. Selected for illustration, not representative sampling."
+  },
+  {
+    "id": "wiki-test-18",
+    "mode": "replay",
+    "source": "ViWikiFC",
+    "test_index": 18,
+    "claim": "Cái chết Đen gián tiếp làm giảm số lượng người sùng đạo.",
+    "context": "Một số người lập luận rằng sự tàn phá của Cái chết Đen ở Firenze, đổ bộ vào châu Âu vào những năm 1348-1350, dẫn đến một sự thay đổi thế giới quan của người Italia thế kỷ XIV. Italia là nơi chịu ảnh hưởng đặc biệt nặng nề của trận dịch hạch này, và người ta phỏng đoán rằng sự quen thuộc với chết chóc và sự bất lực của đức tin đã khiến cho nhiều nhà tư tưởng nhìn vào hiện thực trên trần gian hơn là tính tinh thần và thế giới bên kia. Có người suy luận hoàn toàn khác, cho rằng Cái chết Đen đã làm gia tăng lòng mộ đạo thể hiện trong sự bảo trợ các tác phẩm nghệ thuật tôn giáo. Nhưng dù sao thì dịch hạch chỉ là một yếu tố phụ trợ, kết hợp với các yếu tố nêu trên để giải thích sự xuất hiện Phục Hưng ở Ý.",
+    "evidence": "Có người suy luận hoàn toàn khác, cho rằng Cái chết Đen đã làm gia tăng lòng mộ đạo thể hiện trong sự bảo trợ các tác phẩm nghệ thuật tôn giáo.",
+    "gold_label": "Not_Enough_Information",
+    "prediction": "Refutes",
+    "correct": false,
+    "label_scores": {
+      "Supports": 0.02521745301783085,
+      "Refutes": 0.9029447436332703,
+      "Not_Enough_Information": 0.07183784246444702
+    },
+    "log_scores": [
+      -3.6802189350128174,
+      -0.1020938828587532,
+      -2.6333439350128174
+    ],
+    "url": "https://vi.wikipedia.org/Phục Hưng",
+    "note": "Saved Kaggle prediction, not a fresh local inference. Selected for illustration, not representative sampling."
+  }
+]

@@ -1,0 +1,699 @@
+[
+  {
+    "slide_number": 1,
+    "texts": [
+      "BỘ CÔNG THƯƠNG",
+      "TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG THÀNH PHỐ HỒ CHÍ MINH",
+      "MÔ HÌNH NGÔN NGỮ LỚN CHO PHÁT HIỆN TIN GIẢ",
+      "VÀ KIỂM CHỨNG THÔNG TIN TIẾNG VIỆT",
+      "BÁO CÁO TIẾN ĐỘ",
+      "Kiến trúc RAG lai ghép (BM25 + BGE-M3) · TVC 2 bước giải cứu nhãn NEI · Qwen2.5 Reasoning",
+      "Khoa Công nghệ thông tin · Bộ môn Trí tuệ Nhân tạo",
+      "Giảng viên hướng dẫn: TS. Nguyễn Thanh Long",
+      "Sinh viên thực hiện: Nguyễn Hữu Trí - 2045230111",
+      "Võ Bạch Kim Thịnh - 2045230096",
+      "Trần Nguyên Khải - 2045230048",
+      "1"
+    ],
+    "tables": [],
+    "notes": "\"Kính chào Thầy hướng dẫn TS. Nguyễn Thanh Long và toàn thể các bạn sinh viên. \nHôm nay, đại diện cho nhóm nghiên cứu gồm 3 thành viên: Nguyễn Hữu Trí, Võ Bạch Kim Thịnh và Trần Nguyên Khải, em xin phép trình bày Báo cáo tiến độ đồ án môn học Các vấn đề hiện đại trong Trí tuệ Nhân tạo với đề tài: 'Mô hình ngôn ngữ lớn cho phát hiện tin giả và kiểm chứng thông tin tiếng Việt'."
+  },
+  {
+    "slide_number": 2,
+    "texts": [
+      "1",
+      "Bối cảnh & Bản chất bài toán",
+      "Sự bùng nổ của tin giả thời kỳ Generative AI, sự thất bại của bộ phân loại văn phong nhị phân, và yêu cầu chuyển dịch sang kiểm chứng dựa trên bằng chứng.",
+      "2",
+      "Đặc tả Input / Output",
+      "& Ví dụ",
+      "Quy cách dữ liệu đầu vào (Claim + Raw Context), cấu trúc đầu ra JSON Pydantic chuẩn hóa, cùng các ví dụ thực tế minh họa 3 nhãn và phân tích bẫy thời gian.",
+      "3",
+      "Thu thập & Chuẩn hóa",
+      "dữ liệu",
+      "Phân tích 2 benchmark cốt lõi ViWikiFC và ViFactCheck (AAAI 2025), thách thức Context dài 16.403 ký tự, quy trình làm sạch Unicode NFC và hợp nhất lược đồ 4 cột.",
+      "4",
+      "Kiến trúc & Các hoạt động pipeline",
+      "Sơ đồ trực quan từng bước do AI thiết kế: SER đa kênh (BM25 + BGE-M3 + RRF + Reranker), TVC 2 bước giải cứu nhãn NEI, và sinh lập luận CoT tiếng Việt.",
+      "5",
+      "Kết quả tiến độ & Phân",
+      "tích lỗi",
+      "Báo cáo trung thực số liệu chạy thực tế lần đầu trên 3.538 mẫu test (46.52%), bóc tách 2 lỗi hệ thống cốt tử: format JSON (6.5%) và Supports bias của small LLM 3B.",
+      "6",
+      "Giải pháp & Kế hoạch",
+      "Kỹ nghệ Prompt Engineering v2 với ràng buộc chống Supports bias, cơ chế Few-shot phản chứng, lộ trình kiểm thử 150 mẫu và đóng góp khoa học dự kiến.",
+      "NỘI DUNG",
+      "2"
+    ],
+    "tables": [],
+    "notes": "\"Bài báo cáo tiến độ hôm nay của nhóm sẽ đi qua 6 phần trọng tâm:\n1. Bối cảnh và lý do nghiên cứu: Vì sao các phương pháp phát hiện tin giả truyền thống thất bại trước Generative AI.\n2. Đặc tả bài toán: Quy cách Input/Output có cấu trúc và các ví dụ minh họa thực tế 3 nhãn.\n3. Thu thập và chuẩn hóa dữ liệu: Phân tích 2 benchmark ViWikiFC và ViFactCheck (AAAI 2025).\n4. Kiến trúc và hoạt động pipeline: Sơ đồ trực quan AI và chi tiết các mô-đun SER, TVC, RAG CoT.\n5. Kết quả tiến độ và phân tích lỗi: Số liệu chạy thực tế lần đầu trên 3.538 mẫu test, bóc tách lỗi 'Supports bias' và giải pháp Prompt v2.\n6. Kế hoạch hoàn thiện và đóng góp khoa học dự kiến của đề tài.\""
+  },
+  {
+    "slide_number": 3,
+    "texts": [
+      "THÁCH THỨC TỪ GENAI",
+      "• Tin giả do LLM sinh ra có văn phong trau chuốt, cấu trúc ngữ pháp hoàn hảo, không còn lỗi chính tả hay biểu cảm cực đoan thô thiển.\u000b• 'Hallucination' làm cho thông tin bịa đặt nghe rất khoa học và thuyết phục.\u000b• Lan truyền cực nhanh trên mạng xã hội Việt Nam (y tế, tài chính, thiên tai).",
+      "THẤT BẠI CỦA CÁCH CŨ",
+      "• Các mô hình cổ điển (FND nhị phân: Real/Fake) chỉ dựa vào dấu hiệu bề mặt: cảm xúc, độ giật gân, từ khóa.\u000b• Khi văn phong tin giả giống hệt báo chí chính thống, các bộ phân loại văn phong hoàn toàn bị vô hiệu hóa.\u000b• Mô hình hoạt động như 'hộp đen', không giải thích được vì sao tin là giả.",
+      "HƯỚNG ĐI TẤT YẾU",
+      "• Cần chuyển dịch từ 'phán đoán cảm tính' sang 'kiểm chứng dựa trên bằng chứng' (Fact Verification).\u000b• Mọi phát biểu phải được đối chiếu trực tiếp với kho dữ kiện sự thật (Wikipedia, Báo chí chính thống).\u000b• Phải đưa ra phán quyết 3 nhãn chuẩn xác kèm chuỗi suy luận giải thích minh bạch.",
+      "Mục tiêu nghiên cứu của đề tài:",
+      "Xây dựng hệ thống tự động kiểm chứng thông tin tiếng Việt có khả năng tự truy xuất bằng chứng từ kho tri thức mở, giải quyết sụp đổ nhãn 'Not Enough Information' (NEI), và ứng dụng mô hình ngôn ngữ lớn để sinh chuỗi suy luận giải thích (Chain-of-Thought) có cấu trúc chuẩn Pydantic.",
+      "BỐI CẢNH & BẢN CHẤT BÀI TOÁN",
+      "3"
+    ],
+    "tables": [],
+    "notes": "\"Thưa Thầy và các bạn, với sự bùng nổ của các mô hình sinh (Generative AI) như ChatGPT hay LLaMA, tin giả ngày nay đã bước sang một kỷ nguyên hoàn toàn mới. \nTrước đây, tin giả do con người viết thường lộ rõ cảm xúc kích động, lỗi chính tả hoặc văn phong giật gân, giúp các bộ phân loại văn phong cổ điển dễ dàng phát hiện. Nhưng hiện nay, tin giả do LLM tạo ra có văn phong trau chuốt, cấu trúc ngữ pháp hoàn hảo và độ giống với báo chí chính thống gần như tuyệt đối.\n\nĐiều này khiến cách tiếp cận 'phát hiện tin giả cảm tính' hoàn toàn bị vô hiệu hóa. Để giải quyết, hướng đi tất yếu và duy nhất là chuyển dịch căn bản sang 'Kiểm chứng thông tin dựa trên bằng chứng' (Fact Verification). Mọi phát biểu phải được đối chiếu trực tiếp với các kho dữ kiện sự thật tin cậy để đưa ra kết luận có căn cứ chứng minh minh bạch.\""
+  },
+  {
+    "slide_number": 4,
+    "texts": [
+      "BỐI CẢNH & BẢN CHẤT BÀI TOÁN",
+      "4",
+      "Phân định: Phát hiện tin giả khác Kiểm chứng thông tin"
+    ],
+    "tables": [
+      [
+        [
+          "Tiêu chí so sánh",
+          "Phát hiện tin giả truyền thống (FND)",
+          "Kiểm chứng chuẩn mực (FEVER)",
+          "Phương pháp đề xuất của nhóm"
+        ],
+        [
+          "Bản chất bài toán",
+          "Phân loại nhị phân (Real vs Fake)",
+          "Suy luận ngôn ngữ tự nhiên (NLI) 3 nhãn",
+          "RAG lai ghép + TVC 2 bước + LLM CoT"
+        ],
+        [
+          "Không gian nhãn",
+          "2 nhãn: Thật / Giả (Thiếu tính khách quan)",
+          "3 nhãn: Supports / Refutes / NEI",
+          "3 nhãn chuẩn FEVER + Điểm tin cậy (0-1)"
+        ],
+        [
+          "Đầu vào (Input)",
+          "Chỉ bài đăng độc lập (văn bản đơn lẻ)",
+          "Cặp (Claim, Evidence) cung cấp sẵn",
+          "Phát biểu Claim bất kỳ, tự động truy xuất"
+        ],
+        [
+          "Cơ chế nhận diện",
+          "Dựa vào cảm xúc, độ giật gân, văn phong",
+          "Đối soát ngữ nghĩa với dữ kiện sự thật",
+          "SER đa kênh -> Lọc Sufficiency -> Stance"
+        ],
+        [
+          "Khả năng giải thích",
+          "Hộp đen (Black-box), không minh bạch",
+          "Chỉ ra câu bằng chứng vàng (Gold)",
+          "Trích dẫn bằng chứng + Suy luận CoT tiếng Việt"
+        ],
+        [
+          "Ứng phó GenAI",
+          "Thất bại trước tin giả do LLM sinh ra",
+          "Tốt nếu có sẵn tài liệu đối chứng",
+          "Bền vững: Truy xuất nguồn tin chính thống"
+        ]
+      ]
+    ],
+    "notes": "\"Tại slide này, nhóm muốn phân định rõ ràng bản chất giữa hai hướng tiếp cận qua bảng so sánh:\n- Về bản chất: Phát hiện tin giả truyền thống (FND) chỉ là bài toán phân loại nhị phân 2 nhãn Thật/Giả, xem xét văn bản như một 'hộp đen' và không thể giải thích nguyên nhân.\n- Ngược lại, Kiểm chứng thông tin (Fact Verification) chuẩn FEVER là bài toán Suy luận ngôn ngữ tự nhiên (NLI) với 3 nhãn khách quan: Supports (Ủng hộ), Refutes (Bác bỏ), và Not Enough Info (Không đủ thông tin).\n- Phương pháp đề xuất của nhóm: Xây dựng pipeline RAG lai ghép kết hợp phân loại 2 bước TVC. Hệ thống nhận phát biểu bất kỳ, tự động truy xuất bằng chứng từ kho ngữ liệu mở, kiểm tra tính đầy đủ của thông tin, rồi mới đưa ra phán quyết và lập luận giải thích bằng tiếng Việt.\""
+  },
+  {
+    "slide_number": 5,
+    "texts": [
+      "ĐẦU VÀO (INPUT)",
+      "1. Phát biểu cần kiểm chứng (Claim):",
+      "• Chuỗi văn bản tiếng Việt tự nhiên bất kỳ (trích từ mạng xã hội, báo chí hoặc người dùng nhập).\u000b• Độ dài linh hoạt: từ 1 câu ngắn đến đoạn văn.",
+      "2. Ngữ cảnh đối soát (Context / Corpus):",
+      "• Kho tri thức thô gồm 18.828 tài liệu bách khoa Wikipedia tiếng Việt và bài báo từ 9 cơ quan báo chí chính thống.\u000b• Không gán sẵn nhãn câu bằng chứng vàng để đảm bảo tính thực tế.",
+      "3. Quy trình xử lý trung gian:",
+      "• SER: Lọc Top-50 BM25 + Top-50 BGE-M3 -> RRF -> Reranker -> Top-3 câu bằng chứng.\u000b• TVC: Bước 1 (Lọc đủ dữ kiện) -> Bước 2 (Lập trường).",
+      "ĐẦU RA (OUTPUT)",
+      "Cấu trúc đầu ra có cấu trúc (Pydantic Schema):",
+      "{\u000b  \"verdict\": \"SUPPORTED\" | \"REFUTED\" | \"NOT_ENOUGH_INFO\",\u000b  \"confidence_score\": 0.96,\u000b  \"evidence_sentences\": [\u000b    \"Câu trích dẫn nguyên văn bằng chứng 1\",\u000b    \"Câu trích dẫn nguyên văn bằng chứng 2\"\u000b  ],\u000b  \"cot_rationale\": \"Chuỗi lập luận từng bước bằng tiếng Việt giải thích vì sao bằng chứng ủng hộ hoặc bác bỏ phát biểu.\",\u000b  \"processing_time_ms\": 1420\u000b}",
+      "• Chuẩn hóa JSON nghiêm ngặt giúp dễ dàng tích hợp API và giao diện Web/Extension.",
+      "ĐẶC TẢ INPUT & OUTPUT VÀ VÍ DỤ",
+      "5"
+    ],
+    "tables": [],
+    "notes": "\"Đây là đặc tả kỹ thuật nền tảng về Input và Output của hệ thống:\n- ĐẦU VÀO (INPUT):\n  1. Một phát biểu tiếng Việt tự nhiên (Claim), có thể là một câu ngắn hoặc một đoạn văn bản trích từ mạng xã hội hoặc báo chí.\n  2. Kho ngữ cảnh/tri thức đối soát (Raw Context/Corpus) gồm 18.828 tài liệu bách khoa Wikipedia và bài báo từ 9 cơ quan báo chí chính thống. Lưu ý: hệ thống hoàn toàn KHÔNG được cấp sẵn câu bằng chứng vàng để đảm bảo tính thực tế.\n- QUY TRÌNH XỬ LÝ: Phát biểu đi qua mô-đun SER để truy xuất Top-3 câu bằng chứng liên quan nhất, sau đó đi qua TVC để lọc tính đầy đủ và xác minh lập trường.\n- ĐẦU RA (OUTPUT): Được chuẩn hóa nghiêm ngặt theo Pydantic JSON Schema với 4 trường:\n  + 'verdict': Nhãn phán quyết chính thức (SUPPORTED, REFUTED, hoặc NOT_ENOUGH_INFO).\n  + 'confidence_score': Điểm tin cậy từ 0.0 đến 1.0.\n  + 'evidence_sentences': Danh sách các câu bằng chứng trích dẫn nguyên văn từ nguồn.\n  + 'cot_rationale': Chuỗi lập luận Chain-of-Thought giải thích từng bước bằng tiếng Việt tự nhiên.\""
+  },
+  {
+    "slide_number": 6,
+    "texts": [
+      "PHÁN QUYẾT: SUPPORTED",
+      "ĐỘ TIN CẬY: 0.96",
+      "DOMAIN: WIKIPEDIA",
+      "Phát biểu kiểm chứng (Claim):",
+      "“Đại học Quốc gia Hà Nội được thành lập trên cơ sở tổ chức lại các trường đại học lớn tại thủ đô vào năm 1993.”",
+      "Bằng chứng Top-1 truy xuất từ kho ngữ liệu (SER Module):",
+      "“Năm 1993, Chính phủ ban hành Nghị định thành lập Đại học Quốc gia Hà Nội trên cơ sở sắp xếp, tổ chức lại một số trường đại học lớn trên địa bàn Hà Nội.”",
+      "Quá trình suy luận Chain-of-Thought (TVC + RAG):",
+      "1. Bước 1 (Sufficiency Filter): Bằng chứng cung cấp đầy đủ thông tin về thời gian, cơ quan ban hành và phương thức thành lập -> ĐỦ DỮ KIỆN (Sufficient).\u000b2. Bước 2 (Stance Verification): Mốc thời gian 'năm 1993' và hành động 'sắp xếp, tổ chức lại một số trường đại học lớn' hoàn toàn trùng khớp với phát biểu -> ỦNG HỘ (Supported).",
+      "Ví dụ thực tế 1: Phán quyết SUPPORTED (Ủng hộ sự thật)",
+      "6",
+      "ĐẶC TẢ INPUT & OUTPUT VÀ VÍ DỤ"
+    ],
+    "tables": [],
+    "notes": "\"Để quý Thầy và các bạn hình dung rõ ràng, đây là một ví dụ thực tế về phán quyết SUPPORTED trích xuất từ tập kiểm thử:\n- ĐẦU VÀO (CLAIM): 'Đại học Quốc gia Hà Nội được thành lập trên cơ sở tổ chức lại các trường đại học lớn tại thủ đô vào năm 1993.'\n- BẰNG CHỨNG TRUY XUẤT (SER): Hệ thống tìm thấy câu nguyên văn: 'Năm 1993, Chính phủ ban hành Nghị định thành lập Đại học Quốc gia Hà Nội trên cơ sở sắp xếp, tổ chức lại một số trường đại học lớn trên địa bàn Hà Nội.'\n- QUÁ TRÌNH SUY LUẬN TVC:\n  + Bước 1 (Sufficiency Filter): Bằng chứng chứa đầy đủ thực thể 'Đại học Quốc gia Hà Nội', mốc thời gian 'năm 1993' và hành động 'tái cơ cấu' -> Xác nhận SUFFICIENT (Đủ dữ kiện).\n  + Bước 2 (Stance Verification): Nội dung bằng chứng xác nhận hoàn toàn trùng khớp với phát biểu -> Gán nhãn SUPPORTED với điểm tin cậy cao 0.96.\n- ĐẦU RA: JSON hoàn chỉnh kèm lập luận giải thích logic.\""
+  },
+  {
+    "slide_number": 7,
+    "texts": [
+      "REFUTED (BÁC BỎ)",
+      "TIN CẬY: 0.98",
+      "Phát biểu kiểm chứng (Claim):",
+      "“Việt Nam là quốc gia không có đường biên giới trên đất liền với Cộng hòa Nhân dân Trung Hoa.”",
+      "Bằng chứng truy xuất (Evidence):",
+      "“Đường biên giới trên đất liền giữa Việt Nam và Trung Quốc có chiều dài khoảng 1.449,566 km, trải dài qua 7 tỉnh phía Bắc của Việt Nam.”",
+      "Chuỗi suy luận CoT:",
+      "Bằng chứng khẳng định hai nước có biên giới đất liền dài gần 1.450 km qua 7 tỉnh. Điều này mâu thuẫn trực tiếp với khẳng định 'không có' -> Bác bỏ hoàn toàn phát biểu sai sự thật.",
+      "NOT ENOUGH INFO (NEI)",
+      "TIN CẬY: 0.89",
+      "Phát biểu kiểm chứng (Claim):",
+      "“Bác sĩ Alexandre Yersin đã từng đạt giải Nobel Y học nhờ các công trình nghiên cứu về vi khuẩn dịch hạch tại Việt Nam.”",
+      "Bằng chứng truy xuất (Evidence):",
+      "“Alexandre Yersin là bác sĩ, nhà vi khuẩn học đã phát hiện ra trực khuẩn dịch hạch Yersinia pestis tại Hồng Kông năm 1894 và có nhiều năm nghiên cứu tại Nha Trang.”",
+      "Chuỗi suy luận CoT (Cứu nhãn NEI):",
+      "Ngữ liệu xác nhận công trình dịch hạch, nhưng hoàn toàn KHÔNG đề cập đến giải Nobel. Bộ lọc TVC Bước 1 xác định INSUFFICIENT và lập tức gán nhãn NEI, ngăn chặn LLM tự suy diễn bịa đặt.",
+      "Ví dụ thực tế 2 & 3: Phán quyết REFUTED & NOT ENOUGH INFO",
+      "7",
+      "ĐẶC TẢ INPUT & OUTPUT VÀ VÍ DỤ"
+    ],
+    "tables": [],
+    "notes": "\"Ở slide này là hai trường hợp đối lập rất quan trọng:\n1. Trường hợp REFUTED (Bác bỏ tin xuyên tạc):\n   - Claim: 'Việt Nam là quốc gia không có đường biên giới trên đất liền với Cộng hòa Nhân dân Trung Hoa.'\n   - Bằng chứng SER tìm thấy: Khẳng định đường biên giới trên đất liền dài khoảng 1.449,566 km qua 7 tỉnh phía Bắc.\n   - Suy luận: Bằng chứng chỉ ra hai nước có biên giới dài gần 1.500 km, mâu thuẫn trực tiếp với từ 'không có' -> Hệ thống phán quyết REFUTED với độ tin cậy 0.98.\n2. Trường hợp NOT ENOUGH INFO (Giải cứu sụp đổ NEI):\n   - Claim: 'Bác sĩ Alexandre Yersin đã từng đạt giải Nobel Y học nhờ các công trình nghiên cứu dịch hạch tại Việt Nam.'\n   - Bằng chứng SER tìm thấy: Xác nhận ông tìm ra vi khuẩn dịch hạch năm 1894 tại Hồng Kông và gắn bó tại Nha Trang, nhưng hoàn toàn KHÔNG đề cập việc ông có đạt giải Nobel hay không.\n   - Suy luận: Bộ lọc TVC Bước 1 xác định INSUFFICIENT và lập tức DỪNG lại, gán nhãn NOT_ENOUGH_INFO (0.89). Cơ chế này ngăn chặn LLM tự bịa đặt rằng Yersin có giải Nobel.\""
+  },
+  {
+    "slide_number": 8,
+    "texts": [
+      "ĐẶC TẢ INPUT & OUTPUT VÀ VÍ DỤ",
+      "Phát biểu kiểm chứng (Claim):",
+      "“Thành phố Đà Nẵng đã trở thành đô thị loại 1 trực thuộc Trung ương trước khi bước sang thế kỷ 21.”",
+      "Bằng chứng trích xuất từ văn bản báo chí: “Ngày 6 tháng 11 năm 1996, Quốc hội khóa IX ra Nghị quyết tách tỉnh Quảng Nam - Đà Nẵng thành hai đơn vị hành chính độc lập. Đến năm 2003, Đà Nẵng được Thủ tướng Chính phủ công nhận là đô thị loại 1 trực thuộc Trung ương.”",
+      "Mô hình RAG 1 bước truyền thống: DỰ ĐOÁN SAI",
+      "• Dự đoán: NOT ENOUGH INFO (hoặc lẫn lộn Supports).\u000b• Nguyên nhân: Mô hình bị bối rối giữa hai mốc thời gian: năm 1996 (tách tỉnh độc lập) và năm 2003 (đạt đô thị loại 1).\u000b• Thiếu năng lực lập luận số học: Không suy luận được thế kỷ 21 bắt đầu từ 01/01/2001, nên không biết năm 2003 có nằm trước thế kỷ 21 hay không.",
+      "Mô hình TVC 2 bước + CoT (Đề xuất): CHÍNH XÁC",
+      "• Dự đoán: REFUTED (Điểm tin cậy: 0.94).\u000b• Bước 1 (Sufficiency): Xác định đoạn văn có đầy đủ dữ kiện về mốc công nhận đô thị loại 1 (năm 2003).\u000b• Bước 2 (Stance + Temporal Logic): Năm 2003 thuộc thế kỷ 21, mâu thuẫn hoàn toàn với khẳng định 'trước thế kỷ 21' -> Bác bỏ chính xác.\u000b• Bài học: Cần bổ sung luật suy luận thời gian vào Prompt v2.",
+      "Ví dụ thực tế 4: Phân tích sai sót & Bẫy suy luận thời gian",
+      "8",
+      "ĐẶC TẢ INPUT & OUTPUT VÀ VÍ DỤ"
+    ],
+    "tables": [],
+    "notes": "\"Đây là ca phân tích sai sót điển hình giúp nhóm rút ra bài học thiết kế mô hình:\n- Phát biểu: 'Thành phố Đà Nẵng đã trở thành đô thị loại 1 trực thuộc Trung ương trước khi bước sang thế kỷ 21.'\n- Bằng chứng trích xuất từ báo chí: 'Ngày 6/11/1996 tách tỉnh Quảng Nam - Đà Nẵng... Đến năm 2003, Đà Nẵng được công nhận là đô thị loại 1 trực thuộc Trung ương.'\n- SO SÁNH HIỆU NĂNG:\n  + Mô hình RAG 1 bước truyền thống bị bối rối giữa hai mốc năm 1996 và 2003, đồng thời thiếu khả năng suy luận số học nên không biết năm 2003 có nằm trước thế kỷ 21 hay không -> Dự đoán sai thành NEI.\n  + Trong khi đó, phương pháp TVC 2 bước của nhóm đã bóc tách logic thời gian: năm 2003 thuộc thế kỷ 21, mâu thuẫn với khẳng định 'trước thế kỷ 21' -> Đưa ra phán quyết chính xác REFUTED.\n- Đây là bằng chứng cho thấy cần bổ sung các quy tắc suy luận thời gian vào Prompt v2.\""
+  },
+  {
+    "slide_number": 9,
+    "texts": [
+      "Minh chứng bài báo ViFactCheck (AAAI 2025):",
+      "Bộ dữ liệu kiểm chứng báo chí đầu tiên cho tiếng Việt, tạo tiền đề kiểm thử năng lực tổng quát hóa của các mô hình LLM trên dữ liệu thực tế.",
+      "Thu thập dữ liệu: Hai bộ Benchmark tiếng Việt cốt lõi",
+      "9",
+      "THU THẬP VÀ XỬ LÝ DỮ LIỆU"
+    ],
+    "tables": [
+      [
+        [
+          "Đặc điểm kỹ thuật",
+          "ViWikiFC (arXiv:2405.07615, 2024)",
+          "ViFactCheck (AAAI 2025)"
+        ],
+        [
+          "Miền dữ liệu",
+          "Bách khoa toàn thư Wikipedia tiếng Việt",
+          "9 cơ quan báo chí điện tử chính thống"
+        ],
+        [
+          "Tổng số mẫu",
+          "20.919 mẫu (Cân bằng tuyệt đối 33.3% mỗi nhãn)",
+          "7.232 cặp claim-evidence thực tế"
+        ],
+        [
+          "Phân chia Train / Val / Test",
+          "Train: 16.738 · Dev: 2.090 · Test: 2.091",
+          "Train: 4.339 · Dev: 1.446 · Test: 1.447"
+        ],
+        [
+          "Độ dài ngữ cảnh (Context)",
+          "Ngắn, câu đơn lập (~384 tokens), trích Wikipedia",
+          "Rất dài (TB 3.164 ký tự, tối đa 16.403 ký tự)"
+        ],
+        [
+          "Chất lượng gán nhãn",
+          "Quy trình bán tự động + kiểm tra chéo",
+          "Chuyên gia gán nhãn thủ công (Fleiss Kappa 0.83)"
+        ],
+        [
+          "Độ phức tạp ngôn ngữ",
+          "Văn phong bách khoa, trung tính, cấu trúc chuẩn",
+          "Đa dạng 12 lĩnh vực tin tức, văn phong thời sự thực tế"
+        ]
+      ]
+    ],
+    "notes": "\"Bước sang phần dữ liệu, đề tài tích hợp hai bộ benchmark tiếng Việt lớn và chuẩn mực nhất hiện nay:\n- ViWikiFC (2024): Gồm 20.919 mẫu trên miền Wikipedia tiếng Việt, đặc trưng bởi tỷ lệ 3 nhãn cân bằng tuyệt đối xấp xỉ 33.3%, loại trừ hoàn toàn nguy cơ mô hình học mẹo đoán đa số. Ngữ cảnh ở bộ này tương đối ngắn gọn (~384 tokens).\n- ViFactCheck (công bố tại AAAI 2025): Gồm 7.232 mẫu do con người gán nhãn thủ công với hệ số đồng thuận Fleiss Kappa đạt 0.83. Điểm đặc biệt của ViFactCheck là miền ngữ cảnh báo chí thực tế cực kỳ dài (trung bình hơn 3.100 ký tự và tối đa lên tới 16.403 ký tự).\n- Việc kết hợp hai bộ dữ liệu này cho phép nhóm đánh giá toàn diện cả trên miền bách khoa tri thức đóng và miền tin tức thời sự mở.\""
+  },
+  {
+    "slide_number": 10,
+    "texts": [
+      "Phát hiện cốt lõi từ phân tích khám phá dữ liệu (EDA):",
+      "1. Vượt ngưỡng cửa sổ Transformer (Context Window): Các mô hình phân loại Encoder (PhoBERT, InfoXLM) chỉ nhận tối đa 256–512 tokens. Trong khi đó, văn bản ViFactCheck dài tới 16.403 ký tự (~3.000–4.000 tokens) -> Cắt cụt (truncation) làm mất hoàn toàn bằng chứng ở nửa sau bài viết.\u000b2. Bẫy trùng lặp từ vựng Jaccard: Độ tương đồng từ vựng ở nhãn SUPPORTS đạt tới 0.94, khiến các mô hình nông dễ bị đánh lừa bởi từ khóa tương đồng bề mặt mà không suy luận đúng sự thật.",
+      "Phân tích EDA: Sự tương phản độ dài & Thách thức Domain Gap",
+      "10",
+      "THU THẬP VÀ XỬ LÝ DỮ LIỆU"
+    ],
+    "tables": [],
+    "notes": "\"Hai biểu đồ trên slide thể hiện phát hiện quan trọng nhất trong quá trình phân tích khám phá dữ liệu (EDA):\n- Biểu đồ bên trái thể hiện sự tương quan quy mô, trong khi biểu đồ bên phải (trích từ bài báo ViFactCheck) cho thấy độ dài context của báo chí trải dài tới hơn 16.000 ký tự.\n- THÁCH THỨC KỸ THUẬT: Các mô hình phân loại Encoder như PhoBERT hay InfoXLM chỉ có cửa sổ ngữ cảnh tối đa 256–512 tokens. Khi áp dụng lên ViFactCheck, việc cắt cụt văn bản (truncation) sẽ làm mất tới hơn 80% nội dung, đánh rơi câu bằng chứng nằm ở cuối bài báo.\n- Ngoài ra, chỉ số trùng lặp từ vựng Jaccard ở nhãn Supports lên tới 0.94, tạo ra bẫy từ vựng khiến các mô hình nông dễ bị lừa nếu không có cơ chế truy xuất ngữ nghĩa sâu.\""
+  },
+  {
+    "slide_number": 11,
+    "texts": [
+      "Độ bao phủ đa lĩnh vực toàn diện:",
+      "• 12 chuyên mục tin tức thời sự: Chính trị, Pháp luật, Xã hội, Kinh tế, Y tế, Giáo dục, Khoa học công nghệ, Văn hóa, Thể thao, Giao thông, Bất động sản, Môi trường.\u000b• Phân bố nguồn từ 9 cơ quan báo chí uy tín:\u000b  - Cổng TTĐT Chính phủ (baochinhphu.vn) chiếm tỷ lệ lớn nhất (~34%).\u000b  - Báo Tuổi Trẻ, Thanh Niên, VnExpress, Dân Trí, CAND, Quân đội Nhân dân, Lao Động, VietnamNet.",
+      "• Ý nghĩa khoa học: Tránh thiên kiến miền hẹp (single-domain bias). Đảm bảo hệ thống kiểm chứng khi triển khai thực tế có thể xử lý tin giả đa lĩnh vực của người dùng Việt Nam.",
+      "Đặc tính ViFactCheck: 12 chuyên mục tin tức & 9 cơ quan báo chí",
+      "11",
+      "THU THẬP VÀ XỬ LÝ DỮ LIỆU"
+    ],
+    "tables": [],
+    "notes": "\"Slide này trình bày chi tiết về độ bao phủ của bộ dữ liệu ViFactCheck theo biểu đồ trích từ bài báo AAAI 2025:\n- Dữ liệu trải rộng trên 12 chuyên mục tin tức đa dạng: từ Chính trị, Pháp luật, Kinh tế, đến Y tế, Giáo dục, Thể thao và Công nghệ.\n- Được thu thập từ đúng 9 cơ quan báo chí điện tử chính thống của Việt Nam, trong đó Cổng Thông tin điện tử Chính phủ chiếm tỷ lệ lớn nhất (~34%), kế đến là Tuổi Trẻ, Thanh Niên, VnExpress.\n- Việc bao phủ 12 chuyên mục đảm bảo hệ thống kiểm chứng khi triển khai thực tế sẽ không bị thiên lệch miền (single-domain bias) mà có thể xử lý tin tức đa ngành trong đời sống xã hội.\""
+  },
+  {
+    "slide_number": 12,
+    "texts": [
+      "1",
+      "Bước 1: Chuẩn hóa Unicode & Ký tự",
+      "Chuyển đổi toàn bộ văn bản về dạng Unicode NFC chuẩn mực. Khử hoàn toàn các lỗi font chữ tiếng Việt (TCVN3, VNI), ký tự điều khiển ẩn và mã HTML rác từ quá trình trích xuất báo chí.",
+      "2",
+      "Bước 2: Phân tách từ ghép tiếng Việt (PyVi)",
+      "Ứng dụng thư viện PyVi để phân tách từ ghép tiếng Việt (Word Segmentation), gắn kết các từ đa âm tiết (ví dụ: 'thủ đô', 'thành lập', 'biên giới') giúp tăng độ chính xác của BM25 và mô hình embedding.",
+      "3",
+      "Bước 3: Ánh xạ không gian nhãn thống nhất",
+      "Đồng bộ hóa nhãn số nguyên của ViFactCheck {0, 1, 2} và nhãn ViWikiFC về 3 nhãn chuẩn FEVER: SUPPORTS (Ủng hộ), REFUTES (Bác bỏ), NOT_ENOUGH_INFO (Không đủ thông tin).",
+      "4",
+      "Bước 4: Xây dựng lược đồ 4 trường chung",
+      "Lược đồ FactCheckSample chuẩn: claim (phát biểu), context (ngữ cảnh thô), gold_label (nhãn chân lý), source (định danh 'viwikifc' hoặc 'vifactcheck' để phục vụ đánh giá phân tích tách biệt từng miền).",
+      "Nguyên tắc then chốt: SER chạy trên ngữ cảnh thô của cả 2 tập, không dùng gold evidence có sẵn để đảm bảo đánh giá toàn trình công bằng.",
+      "Quy trình Chuẩn hóa & Hợp nhất Dữ liệu (Data Harmonization)",
+      "12",
+      "THU THẬP VÀ XỬ LÝ DỮ LIỆU"
+    ],
+    "tables": [],
+    "notes": "\"Do hai bộ dữ liệu xuất phát từ các nguồn khác nhau, nhóm đã xây dựng quy trình chuẩn hóa gồm 4 bước liên hoàn:\n1. Chuẩn hóa mã hóa: Đưa toàn bộ về Unicode NFC, khử sạch lỗi font tiếng Việt cổ (TCVN3, VNI) và mã HTML rác từ quá trình trích xuất báo chí.\n2. Tách từ tiếng Việt: Sử dụng PyVi để phân tách từ ghép, giúp các thuật toán so khớp từ vựng như BM25 và mô hình embedding không bị nhầm lẫn ranh giới từ.\n3. Ánh xạ nhãn thống nhất: Đồng bộ nhãn số {0, 1, 2} của ViFactCheck và nhãn chuỗi của ViWikiFC về chuẩn FEVER (SUPPORTS, REFUTES, NOT_ENOUGH_INFO).\n4. Lược đồ 4 trường chung: claim, context, gold_label, source.\n- NGUYÊN TẮC CÔNG BẰNG BẮT BUỘC: Hệ thống chạy retrieval trên ngữ cảnh thô của cả hai bộ, không dùng câu gold evidence có sẵn làm input để đảm bảo đánh giá toàn trình trung thực.\""
+  },
+  {
+    "slide_number": 13,
+    "texts": [
+      "Các bộ dữ liệu khảo sát đối chuẩn",
+      "13",
+      "THU THẬP VÀ XỬ LÝ DỮ LIỆU"
+    ],
+    "tables": [
+      [
+        [
+          "Tên Dataset",
+          "Ngôn ngữ / Miền",
+          "Quy mô số mẫu",
+          "Không gian nhãn",
+          "Vai trò & Định vị trong đề tài"
+        ],
+        [
+          "ReINTEL (VLSP 2020)",
+          "Việt · Mạng xã hội",
+          "9.998 bài viết",
+          "2 (Reliable vs Unreliable)",
+          "Đại diện tiêu biểu cho hướng tiếp cận phân loại tin giả nhị phân truyền thống"
+        ],
+        [
+          "VFND",
+          "Việt · Báo chí vs Lá cải",
+          "223 bài viết",
+          "2 (Real vs Fake)",
+          "Tập dữ liệu quy mô nhỏ, phục vụ đối chiếu phân tích phong cách viết giật gân"
+        ],
+        [
+          "ISOT (Fake News)",
+          "Anh · Reuters vs Web đồn",
+          "44.898 bài viết",
+          "2 (Real vs Fake)",
+          "Tập đối chuẩn quốc tế tiếng Anh, dùng để đánh giá năng lực nền tảng của LLM"
+        ],
+        [
+          "LIAR (ACL 2017)",
+          "Anh · Tuyên ngôn chính trị",
+          "12.836 phát biểu",
+          "6 mức độ sự thật",
+          "Khảo sát bài toán kiểm chứng có sắc thái đa mức độ (Pants on Fire -> True)"
+        ],
+        [
+          "ViWikiFC (2024)",
+          "Việt · Wikipedia",
+          "20.919 mẫu",
+          "3 nhãn FEVER",
+          "Benchmark kiểm chứng bách khoa cốt lõi để huấn luyện và đánh giá thành phần"
+        ],
+        [
+          "ViFactCheck (2025)",
+          "Việt · Báo chí đa ngành",
+          "7.232 cặp mẫu",
+          "3 nhãn FEVER",
+          "Benchmark kiểm chứng tin tức thời sự chính thống, thách thức ngữ cảnh dài"
+        ]
+      ]
+    ],
+    "notes": "\"Ngoài 2 bộ dữ liệu cốt lõi, nhóm cũng đã khảo sát 4 bộ dữ liệu khác để định vị bài toán:\n- ReINTEL (VLSP 2020) và VFND đại diện cho hướng phân loại tin giả nhị phân tiếng Việt trên mạng xã hội và báo lá cải.\n- ISOT và LIAR là các benchmark tiếng Anh kinh điển giúp nhóm đối chuẩn năng lực zero-shot của các mô hình LLM nền tảng.\n- Kết luận rút ra là: các bộ nhị phân không cung cấp được bằng chứng kiểm chứng, do đó việc tập trung thực nghiệm trên ViWikiFC và ViFactCheck là quyết định chuẩn mực và đúng trọng tâm khoa học nhất.\""
+  },
+  {
+    "slide_number": 14,
+    "texts": [
+      "5 giai đoạn liên hoàn:",
+      "(1) Nhận Claim tiếng Việt -> (2) Truy xuất lai ghép BM25 & BGE-M3 trên Wikipedia/Báo chí -> (3) RRF & Cross-Encoder trích chọn Top-3 bằng chứng -> (4) LLM TVC 2 bước phân tách Sufficiency & Stance -> (5) Xuất kết quả có cấu trúc kèm lý giải CoT.",
+      "KIẾN TRÚC & HOẠT ĐỘNG PIPELINE",
+      "14",
+      "Sơ đồ hoạt động trực quan từng bước của bài toán (AI Design)"
+    ],
+    "tables": [],
+    "notes": "\"Trên màn hình là sơ đồ kiến trúc trực quan quy trình 5 giai đoạn liên hoàn của hệ thống do mô hình AI đồ họa thiết kế:\n1. Giai đoạn 1 (Input Claim): Tiếp nhận phát biểu tiếng Việt cần kiểm chứng từ người dùng.\n2. Giai đoạn 2 (Knowledge Retrieval): Hệ thống đồng thời kích hoạt 2 kênh tìm kiếm trên kho 18.828 văn bản: kênh thưa BM25 bắt từ khóa/số liệu, và kênh dày BGE-M3 bắt ngữ nghĩa tương đồng.\n3. Giai đoạn 3 (Ranking & Extraction): Dung hợp kết quả qua thuật toán RRF và đưa qua Cross-Encoder Reranker để chắt lọc Top-3 câu có độ liên quan cao nhất.\n4. Giai đoạn 4 (LLM Cognitive Verification): Mô hình ngôn ngữ thực hiện phân loại 2 bước: Bước 1 kiểm tra xem dữ kiện có ĐỦ không (Sufficiency); nếu Đủ, Bước 2 mới xác định lập trường ỦNG HỘ hay BÁC BỎ.\n5. Giai đoạn 5 (Structured Output): Xuất huy hiệu phán quyết 3 nhãn kèm lời giải thích Chain-of-Thought và nguồn trích dẫn.\""
+  },
+  {
+    "slide_number": 15,
+    "texts": [
+      "3 Mô-đun cốt lõi:",
+      "1. Mô-đun SER (Retrieval):\u000bLai ghép Sparse BM25 + Dense BGE-M3, dung hợp thứ hạng RRF và tái xếp hạng Cross-Encoder.\u000b\u000b2. Mô-đun TVC (Classification):\u000bPhân tách thành 2 bước phân loại nhị phân liên tiếp: Lọc tính đầy đủ -> Phán quyết lập trường.\u000b\u000b3. Mô-đun RAG Rationale:\u000bQwen2.5 suy luận CoT tiếng Việt và ép khuôn JSON Pydantic.",
+      "Ràng buộc phần cứng: Tối ưu vận hành trên 1 GPU Tesla T4 (15GB VRAM), thời gian kiểm chứng < 2 giây/mẫu.",
+      "Kiến trúc tổng thể hệ thống: Đường ống 3 mô-đun SER + TVC + RAG Fact-Checking tiếng Việt",
+      "15",
+      "KIẾN TRÚC & HOẠT ĐỘNG PIPELINE"
+    ],
+    "tables": [],
+    "notes": "\"Đi sâu vào chi tiết kỹ thuật, hệ thống được cấu trúc thành 3 mô-đun độc lập, có tính mở rộng cao:\n- Mô-đun 1 (SER): Chịu trách nhiệm truy xuất bằng chứng ngữ nghĩa từ kho tài liệu mở.\n- Mô-đun 2 (TVC): Đảm nhiệm vai trò phân loại phán quyết hai bước để khắc phục hiện tượng suy diễn quá đà.\n- Mô-đun 3 (RAG Rationale): Khai thác năng lực của LLM để sinh chuỗi lập luận tự nhiên và khóa định dạng JSON bằng Pydantic.\n- RÀNG BUỘC PHẦN CỨNG THỰC TẾ: Nhóm tối ưu hóa toàn bộ pipeline để có thể chạy mượt mà trên 1 GPU Tesla T4 (15GB VRAM) của môi trường Colab miễn phí, với tốc độ xử lý dưới 2 giây cho mỗi lượt kiểm chứng.\""
+  },
+  {
+    "slide_number": 16,
+    "texts": [
+      "Cơ chế lai ghép Sparse + Dense:",
+      "• Truy xuất từ vựng (BM25Okapi):\u000bBắt chính xác thực thể, tên riêng, ngày tháng và con số thống kê (k1=1.5, b=0.75, Top-50).\u000b\u000b• Truy xuất ngữ nghĩa (BGE-M3 + FAISS):\u000bVector 1024 chiều nhận diện các cách diễn đạt đồng nghĩa, hoán dụ mà từ vựng không khớp (Top-50).\u000b\u000b• Dung hợp thứ hạng RRF (k=60):\u000bKết hợp thứ hạng của 2 kênh mà không bị ảnh hưởng bởi thang đo điểm số khác nhau (giữ Top-20).\u000b\u000b• Tái xếp hạng Cross-Encoder (bge-reranker-v2-m3):\u000bChấm điểm tương tác chéo giữa Claim và từng câu, chắt lọc Top-3 câu bằng chứng chính xác nhất.",
+      "KIẾN TRÚC & HOẠT ĐỘNG PIPELINE",
+      "16",
+      "Mô-đun SER: Truy xuất bằng chứng lai ghép đa kênh (Hybrid Retrieval)"
+    ],
+    "tables": [],
+    "notes": "\"Slide này trình bày chi tiết về mô-đun SER, lấy cảm hứng từ kiến trúc SemViQA nhưng được nâng cấp:\n- BM25Okapi: Đóng vai trò then chốt trong việc bắt chính xác các thực thể cứng như tên người, cơ quan, con số thống kê và mốc năm (Top-50).\n- BGE-M3 + FAISS: Mô hình Bi-Encoder 1024 chiều chịu trách nhiệm bắt các ngữ cảnh diễn đạt hoán dụ hoặc đồng nghĩa mà từ vựng không trùng khớp (Top-50).\n- Reciprocal Rank Fusion (RRF, k=60): Dung hợp danh sách Top-50 của hai kênh dựa trên thứ vị xếp hạng mà không lo ngại sự chênh lệch thang đo điểm số, giữ lại Top-20 câu ứng viên.\n- Cross-Encoder (bge-reranker-v2-m3): Chấm điểm tương tác chéo sâu giữa Claim và từng câu ứng viên để chọn ra Top-3 câu bằng chứng tinh túy nhất gửi cho LLM.\""
+  },
+  {
+    "slide_number": 17,
+    "texts": [
+      "Giải quyết điểm nghẽn của LLM:",
+      "• Hiện tượng sụp đổ nhãn NEI:\u000bKhi phân loại 3 nhãn trong 1 lượt, LLM luôn có thiên hướng 'cố gắng suy diễn' dựa trên kiến thức nội tại, dẫn đến F1 nhãn NEI sụp đổ xuống chỉ 17.30%.\u000b\u000b• Quy trình TVC hai bước (Two-step Verdict Classification):\u000b  - Bước 1 (Sufficiency Filter): Đặt câu hỏi nhị phân: 'Bằng chứng có đủ dữ kiện để khẳng định hoặc phủ định không?' -> Nếu Không, DỪNG NGAY và gán NOT ENOUGH INFO.\u000b  - Bước 2 (Stance Verification): Nếu Đủ dữ kiện, tiến hành phân định SUPPORTS hay REFUTES.",
+      "• Kết quả thực tế từ SemViQA: Cơ chế TVC giúp tăng F1 nhãn NEI từ 47.9% lên 78.4%.",
+      "KIẾN TRÚC & HOẠT ĐỘNG PIPELINE",
+      "17",
+      "Mô-đun TVC: Phân loại hai bước giải cứu sụp đổ nhãn NEI"
+    ],
+    "tables": [],
+    "notes": "\"Đây là kỹ thuật cốt lõi để giải quyết điểm yếu chí tử của LLM trong kiểm chứng thông tin:\n- Như ma trận nhầm lẫn từ bài báo SemViQA trên màn hình đã chỉ ra: khi phân loại đồng thời 3 nhãn, LLM thường có xu hướng 'cố đoán mò' dựa trên kiến thức tham số nội tại, khiến F1 của nhãn Not Enough Info sụp đổ xuống chỉ 17.30%.\n- GIẢI PHÁP TVC HAI BƯỚC:\n  + Bước 1 (Sufficiency Filter): Đặt câu hỏi nhị phân nghiêm ngặt: 'Ngữ cảnh này có cung cấp đủ dữ kiện để khẳng định hay phủ định phát biểu không?' Nếu Không, hệ thống lập tức gán nhãn NOT_ENOUGH_INFO và dừng lại.\n  + Bước 2 (Stance Verification): Chỉ khi dữ kiện đã đủ, mô hình mới tiến hành so sánh lập trường để chọn SUPPORTED hoặc REFUTED.\n- Thực nghiệm SemViQA đã chứng minh TVC nâng F1 nhãn NEI từ 47.9% lên 78.4%.\""
+  },
+  {
+    "slide_number": 18,
+    "texts": [
+      "MÔ HÌNH NGÔN NGỮ LỚN",
+      "Lựa chọn cấu hình phần cứng tối ưu:",
+      "• Qwen2.5-3B-Instruct (Baseline hiện tại):\u000bMô hình gọn nhẹ, tốc độ suy luận nhanh, phù hợp thử nghiệm nhanh trên Colab T4.\u000b\u000b• Qwen2.5-7B-Instruct (Lượng tử hóa NF4 4-bit):\u000b- Bản gốc FP16 cần > 15GB VRAM (vượt trần T4).\u000b- Lượng tử hóa NF4 + BitsAndBytes giảm còn ≈ 5.2GB VRAM, chừa chỗ cho BGE-M3 và FAISS chạy song song.\u000b- Năng lực suy luận tiếng Việt vượt trội so với các mô hình 3B/7B cùng thế hệ.",
+      "KỸ NGHỆ PROMPTING CoT",
+      "Cấu trúc Prompt suy luận có kiểm soát:",
+      "• Ép buộc trích dẫn bằng chứng trước:\u000bKhông cho phép mô hình phán quyết ngay, mà phải liệt kê câu chứng cứ tìm thấy.\u000b\u000b• Chuỗi suy luận trung gian (Chain-of-Thought):\u000bYêu cầu phân tích đối chiếu từng thực thể, mốc thời gian và quan hệ logic giữa Claim và Evidence.\u000b\u000b• Khóa cấu trúc Pydantic Schema:\u000bXuất đầu ra JSON tuyệt đối để tránh việc sinh văn bản tự do khó xử lý downstream.",
+      "Mô-đun RAG CoT: Suy luận giải thích & Cấu trúc JSON Pydantic",
+      "18",
+      "KIẾN TRÚC & HOẠT ĐỘNG PIPELINE"
+    ],
+    "tables": [],
+    "notes": "\"Ở mô-đun sinh lập luận và xuất kết quả:\n- Về mô hình: Nhóm sử dụng Qwen2.5-3B-Instruct cho các thử nghiệm nhanh hiện tại và đã chuẩn bị sẵn cấu hình Qwen2.5-7B nén lượng tử hóa 4-bit NF4 (Double Quantization) chỉ chiếm khoảng 5.2GB VRAM, hoàn toàn vừa vặn trên GPU T4.\n- Về kỹ nghệ Prompting Chain-of-Thought (CoT): Prompt được thiết kế bắt buộc mô hình phải trích xuất bằng chứng trước, sau đó viết chuỗi phân tích logic đối chiếu, rồi mới được đưa ra nhãn phán quyết cuối cùng.\n- Khóa cấu trúc Pydantic Schema đảm bảo đầu ra luôn là JSON hợp lệ, phục vụ giao diện người dùng và các hệ thống downstream.\""
+  },
+  {
+    "slide_number": 19,
+    "texts": [
+      "THỰC NGHIỆM & KẾT QUẢ",
+      "19",
+      "Khảo sát các mô hình Baseline SOTA đã công bố"
+    ],
+    "tables": [
+      [
+        [
+          "Baseline",
+          "Nguồn công bố",
+          "Cơ chế Retrieval",
+          "Cơ chế Phân loại",
+          "Hiệu năng công bố",
+          "Đánh giá & Khoảng trống"
+        ],
+        [
+          "1. BM25 + InfoXLM",
+          "ViWikiFC (2024)",
+          "BM25 Okapi",
+          "InfoXLM-Large",
+          "Strict Acc 67.00%",
+          "Baseline gốc; phân loại bằng Encoder; không sinh giải thích"
+        ],
+        [
+          "2. SemViQA / Faster",
+          "ACL / arXiv 2025",
+          "BM25 + QATC",
+          "InfoXLM + TVC",
+          "Strict Acc 80.82%",
+          "SOTA hiện tại trên ViWikiFC; bị sụp đổ khi gặp Context dài"
+        ],
+        [
+          "3. ViFactCheck Gemma",
+          "AAAI 2025",
+          "Gold / Full Doc",
+          "Gemma-2B fine-tuned",
+          "Macro-F1 85.94%",
+          "Cận trên lý thuyết của fine-tuning; yêu cầu tài nguyên lớn"
+        ],
+        [
+          "4. ReINTEL PhoBERT",
+          "VLSP 2020",
+          "Không (văn bản đơn)",
+          "PhoBERT + BiLSTM",
+          "Macro-F1 86.25%",
+          "Phân loại nhị phân tin giả mạng xã hội; không có bằng chứng"
+        ],
+        [
+          "5. Program-FC",
+          "ACL 2023",
+          "Dense Retrieval",
+          "Program Reasoning",
+          "+3.5% so với CoT",
+          "Suy luận dạng chương trình; chưa áp dụng cho tiếng Việt"
+        ],
+        [
+          "6. Self-Checker",
+          "EMNLP 2024",
+          "RAG đa nguồn",
+          "LLM Self-checking",
+          "Strict F1 79.5%",
+          "Cần nhiều lượt gọi LLM; chi phí và độ trễ cao"
+        ],
+        [
+          "7. LLM Direct Prompt",
+          "Ablation của nhóm",
+          "Không RAG",
+          "Qwen2.5-3B Prompting",
+          "Strict Acc 0.00%",
+          "Chứng minh LLM thuần túy không thể tự kiểm chứng thông tin"
+        ]
+      ]
+    ],
+    "notes": "\"Slide này tổng hợp 7 mốc baseline đã khảo sát để định vị hệ thống của nhóm:\n- SemViQA hiện là SOTA trên ViWikiFC với Strict Accuracy đạt 80.82%.\n- ViFactCheck Gemma đạt Macro-F1 85.94% khi fine-tune trên toàn bộ bài báo.\n- Tuy nhiên, điểm hạn chế của SemViQA là sử dụng InfoXLM phân loại nên không có khả năng sinh lời giải thích bằng ngôn ngữ tự nhiên.\n- Còn thực nghiệm Direct Prompting của nhóm chứng minh rằng nếu không có RAG, LLM chỉ đạt Strict Accuracy 0.00% vì không trích xuất được bằng chứng.\n- Mục tiêu của nhóm là tiệm cận độ chính xác của SemViQA nhưng vượt trội hoàn toàn về tính minh bạch nhờ sinh giải thích CoT tiếng Việt.\""
+  },
+  {
+    "slide_number": 20,
+    "texts": [
+      "Ý nghĩa mang tính quyết định của thí nghiệm điều tra:",
+      "• Nhóm đã tự cài đặt và chạy thực nghiệm SemViQA gốc trên cả hai bộ dữ liệu để kiểm chứng.\u000b• Phát hiện: Sự suy giảm 24.12% chứng minh các mô hình Encoder truyền thống không thể áp dụng trực tiếp cho báo chí thực tế do giới hạn cửa sổ ngữ cảnh.\u000b• Đây là lý do nhóm quyết định xây dựng kiến trúc SER lai ghép (BGE-M3) kết hợp LLM thế hệ mới có cửa sổ ngữ cảnh lớn.",
+      "THỰC NGHIỆM & KẾT QUẢ",
+      "20",
+      "Thí nghiệm điều tra: Hiện tượng sụt giảm Domain Gap của SemViQA"
+    ],
+    "tables": [
+      [
+        [
+          "Thí nghiệm điều tra ban đầu",
+          "Kết quả Strict Accuracy",
+          "Nhận xét & Phát hiện khoa học"
+        ],
+        [
+          "SemViQA trên ViWikiFC (Đúng miền bách khoa)",
+          "82.31% (Khớp 80.82% paper)",
+          "Mô hình hoạt động rất tốt trên câu ngắn; nhầm lẫn chủ yếu giữa Refutes và Supports."
+        ],
+        [
+          "SemViQA trên ViFactCheck (Chuyển sang báo chí)",
+          "58.19% (TỤT 24.12 ĐIỂM %)",
+          "Mô-đun QATC bị giới hạn 384 tokens -> Cắt cụt context báo chí dài -> Thiên vị đoán mù sang NEI."
+        ],
+        [
+          "Cải tiến BM25-prefilter (Thử nghiệm của nhóm)",
+          "59.02% (Chỉ tăng +0.83%)",
+          "BM25 lọc từ khóa không đủ để cứu vãn domain gap -> Bắt buộc phải có Semantic Retrieval!"
+        ]
+      ]
+    ],
+    "notes": "\"Thưa Thầy và các bạn, đây là thí nghiệm điều tra quan trọng nhất mà nhóm tự thực hiện trước khi thiết kế hệ thống:\n- Nhóm đã tải mã nguồn SemViQA gốc và chạy thử nghiệm chéo trên cả hai tập dữ liệu:\n  + Trên ViWikiFC (đúng miền bách khoa): SemViQA đạt 82.31%, khớp hoàn toàn với số liệu công bố 80.82%.\n  + Tuy nhiên, khi đưa sang ViFactCheck (miền báo chí ngữ cảnh dài): Độ chính xác rơi tự do xuống 58.19%, sụt giảm tới 24.12 điểm phần trăm!\n- Lý do: Mô-đun QATC của SemViQA bị giới hạn 384 tokens, cắt cụt bài báo dài khiến mô hình mất thông tin và đoán mù sang NEI.\n- Thử nghiệm BM25-prefilter của nhóm chỉ giúp tăng nhẹ +0.83% (lên 59.02%), chứng minh rằng chỉ lọc từ khóa là không đủ, bắt buộc phải có Semantic Retrieval như BGE-M3.\""
+  },
+  {
+    "slide_number": 21,
+    "texts": [
+      "Kết quả đo lường Recall@k trên ViWikiFC:",
+      "• Ở ngưỡng k = 5:\u000bCả BM25 và BGE-M3 đều đạt tỷ lệ tìm thấy bằng chứng vàng xấp xỉ 99.7% – 100% đối với ngữ cảnh câu ngắn của Wikipedia.\u000b\u000b• Ở ngưỡng k = 3:\u000bBGE-M3 thể hiện ưu thế vượt trội với Recall đạt 99.0% so với 97.3% của BM25.\u000b\u000b• Nhận định thực nghiệm:\u000bTruy xuất từ vựng BM25 hoạt động tốt khi câu ngắn có từ khóa cụ thể; nhưng BGE-M3 thể hiện năng lực hiểu ngữ nghĩa tốt hơn nhiều khi áp dụng trên các bài báo thời sự dài (ViFactCheck).",
+      "THỰC NGHIỆM & KẾT QUẢ",
+      "21",
+      "Đánh giá thành phần: Hiệu năng mô-đun Truy xuất (SER Recall@k)"
+    ],
+    "tables": [],
+    "notes": "\"Biểu đồ trên màn hình thể hiện kết quả đánh giá thành phần mô-đun SER trên ViWikiFC có đối chiếu với bằng chứng vàng:\n- Ở ngưỡng k = 5: Cả BM25 và BGE-M3 đều đạt tỷ lệ tìm thấy bằng chứng xấp xỉ 99.7% – 100% trên ngữ cảnh ngắn của Wikipedia.\n- Tuy nhiên ở ngưỡng khắt khe hơn k = 3: BGE-M3 thể hiện ưu thế vượt trội khi đạt Recall 99.0% so với 97.3% của BM25.\n- Phát hiện này khẳng định: đối với câu ngắn, BM25 có thể đáp ứng tốt; nhưng khi chuyển sang ngữ cảnh bài báo phức tạp, khả năng nắm bắt ngữ nghĩa của BGE-M3 là nhân tố quyết định thành bại của pipeline.\""
+  },
+  {
+    "slide_number": 22,
+    "texts": [
+      "Đánh giá của nhóm về kết quả chạy đợt 1:",
+      "• Mặc dù độ chính xác 46.52% chưa đạt như mong muốn của đồ án hoàn chỉnh, việc chạy thành công trên toàn bộ 3.538 mẫu test đã giúp nhóm thu thập đầy đủ log suy luận để tiến hành phân tích lỗi có phương pháp (Error Analysis).\u000b• Đã khoanh vùng được 2 nguyên nhân cốt lõi gây sụt giảm hiệu năng: Lỗi cú pháp format JSON (6.5%) và lỗi thiên vị đồng thuận ('Supports bias') của mô hình Qwen2.5-3B.",
+      "THỰC NGHIỆM & KẾT QUẢ",
+      "22",
+      "Kết quả thực nghiệm Full Pipeline lần đầu: Số liệu tiến độ thực tế"
+    ],
+    "tables": [
+      [
+        [
+          "Tập dữ liệu kiểm thử",
+          "Số lượng mẫu test",
+          "Số mẫu dự đoán đúng",
+          "Độ chính xác (Accuracy)",
+          "Nhận xét sơ bộ"
+        ],
+        [
+          "Tổng hợp toàn bộ tập test",
+          "3.538 mẫu",
+          "1.646 mẫu",
+          "46.52%",
+          "Thấp hơn baseline SemViQA (80.82%); phản ánh zero-shot small LLM"
+        ],
+        [
+          "Phân tập ViWikiFC (Bách khoa)",
+          "2.091 mẫu",
+          "1.031 mẫu",
+          "49.31%",
+          "Đạt gần 50%; mô hình dễ bắt từ khóa trên ngữ cảnh ngắn"
+        ],
+        [
+          "Phân tập ViFactCheck (Báo chí)",
+          "1.447 mẫu",
+          "615 mẫu",
+          "42.50%",
+          "Bị ảnh hưởng nặng bởi độ dài context và hiện tượng Supports bias"
+        ]
+      ]
+    ],
+    "notes": "\"Thưa Thầy, do đây là buổi Báo cáo Tiến độ, nhóm xin phép báo cáo hoàn toàn trung thực số liệu đo lường thực tế đợt 1 vừa chạy xong trên toàn bộ 3.538 mẫu test gộp:\n- Độ chính xác toàn trình đạt 46.52% (1.646 mẫu đúng trên 3.538 mẫu).\n- Phân tích theo từng miền: Tập bách khoa ViWikiFC đạt 49.31%, trong khi tập báo chí ViFactCheck đạt 42.50%.\n- Nhóm nhìn nhận thẳng thắn: Kết quả vòng 1 này thấp hơn so với baseline SemViQA (80.82%) và thấp hơn kỳ vọng hoàn thiện của đồ án. Tuy nhiên, đây là kết quả zero-shot thực tế của mô hình ngôn ngữ nhỏ Qwen2.5-3B khi chưa tối ưu prompt.\n- Điều quan trọng nhất là việc chạy toàn bộ 3.538 mẫu đã cung cấp bộ log dữ liệu đầy đủ để nhóm tiến hành phân tích lỗi có hệ thống ở slide tiếp theo.\""
+  },
+  {
+    "slide_number": 23,
+    "texts": [
+      "2 Lỗi hệ thống cốt tử được xác định:",
+      "1. Lỗi định dạng cú pháp JSON (6.5% số mẫu):\u000b• Mô hình sinh văn bản tự do ngoài cặp ngoặc nhọn JSON (ví dụ: 'Dưới đây là kết quả kiểm chứng: {...}').\u000b• Dẫn đến lỗi json.loads() parser crash, làm mất điểm đáng tiếc ở các ca mô hình đã suy luận đúng.",
+      "2. Thiên vị đồng thuận ('Supports bias') của Small LLM:\u000b• Qwen2.5-3B chỉ so khớp chủ đề chung: Khi thấy bài báo có nhắc đến cùng thực thể hoặc sự kiện, mô hình vội vã kết luận SUPPORTS.\u000b• Bỏ qua chi tiết vi mô: Sai lệch về con số, năm tháng, đơn vị đo, hoặc sắc thái phủ định bị mô hình xem nhẹ.\u000b• Đây là hiện tượng kinh điển của LLM cỡ nhỏ khi làm bài toán NLI.",
+      "THỰC NGHIỆM & KẾT QUẢ",
+      "23",
+      "Phân tích nguyên nhân lỗi hệ thống (Root-Cause Error Analysis)"
+    ],
+    "tables": [],
+    "notes": "\"Qua phân tích chuyên sâu các ca dự đoán sai, nhóm đã bóc tách được 2 lỗi hệ thống cốt tử:\n1. Lỗi định dạng cú pháp JSON (chiếm 6.5% số mẫu): Mô hình thỉnh thoảng sinh thêm lời dẫn tự do hoặc ký tự markdown rác ngoài cặp ngoặc nhọn, làm bộ phân tích cú pháp JSON bị crash và đánh mất điểm ở những ca mô hình vốn đã suy luận đúng.\n2. Thiên vị đồng thuận ('Supports bias') của Small LLM: Đây là lỗi chính chiếm đa số sai sót. Khi đọc ngữ cảnh dài, mô hình Qwen2.5-3B có xu hướng chỉ khớp chủ đề chung — thấy bài báo nhắc đến đúng sự kiện hoặc nhân vật là lập tức vội vã phán SUPPORTS. Mô hình bỏ qua các chi tiết vi mô mang tính quyết định như mốc thời gian, số liệu thống kê hoặc từ ngữ phủ định ngầm.\""
+  },
+  {
+    "slide_number": 24,
+    "texts": [
+      "1",
+      "1. Ràng buộc chống Supports bias (Anti-Supports Bias Constraints)",
+      "Bổ sung điều khoản nghiêm ngặt trong System Prompt: 'Chỉ được chọn SUPPORTS khi và chỉ khi TẤT CẢ con số, mốc thời gian, tên riêng KHỚP CHÍNH XÁC 100%. Nếu có bất kỳ sai lệch nào dù nhỏ, phải chọn REFUTED; nếu không đề cập, phải chọn NOT_ENOUGH_INFO'.",
+      "2",
+      "2. Cơ chế Few-shot Phản chứng (Counter-examples In-Context)",
+      "Đưa trực tiếp 3 cặp ví dụ đối chứng mẫu vào prompt, minh họa rõ ràng các trường hợp 'cùng chủ đề nhưng khác con số' để dạy mô hình không được rơi vào bẫy Supports bias.",
+      "3",
+      "3. Tối ưu Tokens & Bộ bóc tách dự phòng (Regex Fallback Parser)",
+      "Giảm max_new_tokens từ 512 xuống 256 để mô hình tập trung suy luận cô đọng; đồng thời cài đặt regex extractor tự động bóc tách JSON bên trong text tự do để cứu vãn 6.5% lỗi cú pháp.",
+      "Tiến độ hiện tại: Nhóm đã viết xong Prompt v2 và đang chạy kiểm thử nghiệm thu trên tập con 150 mẫu (50 mẫu/mỗi nhãn) trước khi chạy lại full pipeline 3.538 mẫu.",
+      "PHẦN 5: THỰC NGHIỆM ĐIỀU TRA & KẾT QUẢ",
+      "Biện pháp khắc phục đang triển khai: Kỹ nghệ Prompting v2",
+      "24"
+    ],
+    "tables": [],
+    "notes": "\"Để khắc phục triệt để 2 lỗi hệ thống trên, nhóm đã thiết kế phiên bản Prompt Engineering v2 với 3 cải tiến lớn:\n1. Ràng buộc chống Supports bias: Bổ sung điều khoản nghiêm ngặt trong System Prompt: 'Chỉ được chọn SUPPORTS khi và chỉ khi TẤT CẢ con số, thời gian, tên riêng trong phát biểu KHỚP CHÍNH XÁC 100% với bằng chứng; nếu có bất kỳ sai lệch nào dù nhỏ, phải chọn REFUTED'.\n2. Cơ chế Few-shot Phản chứng: Đưa trực tiếp 3 cặp ví dụ đối chứng cụ thể vào prompt để dạy mô hình phân biệt giữa 'cùng chủ đề nhưng sai dữ kiện' với 'ủng hộ thực sự'.\n3. Tối ưu Tokens & Regex Fallback Parser: Giảm max tokens sinh từ 512 xuống 256 để tránh lan man, đồng thời bổ sung bộ bóc tách regex tự động trích xuất JSON nhằm cứu vãn 6.5% lỗi cú pháp.\n- Hiện tại, nhóm đang nghiệm thu Prompt v2 trên tập con 150 mẫu trước khi chạy lại full 3.538 mẫu.\""
+  },
+  {
+    "slide_number": 25,
+    "texts": [
+      "3 Cấu hình thực nghiệm đối chứng:",
+      "• Cấu hình 1: LLM thuần túy (Không RAG)\u000bMô hình chỉ dựa vào tham số nội tại -> Sụp đổ hoàn toàn nhãn NEI (F1 17.3%), Strict Accuracy = 0.0% do không có bằng chứng.\u000b\u000b• Cấu hình 2: RAG 1 bước truyền thống\u000bTruy xuất ngữ cảnh và yêu cầu LLM phân loại trực tiếp 3 nhãn -> Mắc kẹt ở Supports bias và nhầm lẫn mốc thời gian.\u000b\u000b• Cấu hình 3: SER + TVC + RAG (Đề xuất)\u000bPhân rã TVC 2 bước độc lập và chuẩn hóa Prompt v2 -> Kỳ vọng cải thiện vượt bậc độ chính xác toàn trình.",
+      "THỰC NGHIỆM & KẾT QUẢ",
+      "25",
+      "Nghiên cứu thành phần: Khung đánh giá Ablation Study"
+    ],
+    "tables": [],
+    "notes": "\"Slide này trình bày khung thực nghiệm Ablation Study nhằm chứng minh tính đóng góp của từng thành phần:\n- Cấu hình 1 (LLM thuần không RAG): Đã chạy xong, F1 nhãn NEI chỉ đạt 17.3% và Strict FEVER là 0.0%, chứng minh LLM không thể tự kiểm chứng nếu thiếu truy xuất ngoài.\n- Cấu hình 2 (RAG 1 bước truyền thống): Mắc kẹt ở Supports bias và nhầm lẫn mốc thời gian.\n- Cấu hình 3 (SER + TVC + RAG đề xuất): Tách biệt khâu lọc đủ dữ kiện và áp dụng Prompt v2, được kỳ vọng sẽ giải quyết triệt để sụp đổ nhãn NEI và đưa độ chính xác tiệm cận mốc mong đợi.\""
+  },
+  {
+    "slide_number": 26,
+    "texts": [
+      "Thời hạn: Tuần 1",
+      "Nhiệm vụ 1: Hoàn tất nghiệm thu Prompt v2 & Chạy lại Full Pipeline",
+      "Chạy xong 150 mẫu test Prompt v2 -> Kiểm tra tỷ lệ lỗi format và cải thiện F1 nhãn Refutes -> Chạy lại full test 3.538 mẫu.",
+      "Thời hạn: Tuần 2",
+      "Nhiệm vụ 2: Đánh giá Scaling Effect với Qwen2.5-7B NF4 (4-bit)",
+      "Nâng cấp LLM backbone từ 3B lên 7B để kiểm tra xem năng lực suy luận logic của 7B có giải quyết triệt để Supports bias hay không.",
+      "Thời hạn: Tuần 3",
+      "Nhiệm vụ 3: Hoàn thiện báo cáo đồ án (Chương 2, Chương 5)",
+      "Viết sâu Chương 2 (Related Work chi tiết về RAG fact-checking), hoàn tất bảng số liệu đối chuẩn cuối cùng và biểu đồ ma trận nhầm lẫn.",
+      "Thời hạn: Tuần 4",
+      "Nhiệm vụ 4: Đóng gói mã nguồn & Xây dựng bản Demo giao diện",
+      "Đóng gói API FastAPI + Giao diện Streamlit tương tác cho phép người dùng nhập Claim và nhận phán quyết kèm trích dẫn thời gian thực.",
+      "GIẢI PHÁP VÀ KẾ HOẠCH",
+      "26",
+      "Kế hoạch công việc tiếp theo & Lộ trình hoàn thiện",
+      "Kế hoạch công việc tiếp theo & Lộ trình hoàn thiện"
+    ],
+    "tables": [],
+    "notes": "\"Từ các kết quả và phân tích trên, nhóm đã đề ra lộ trình 4 tuần hoàn thiện đồ án:\n- Tuần 1: Hoàn tất nghiệm thu Prompt v2 trên 150 mẫu và chạy lại toàn bộ 3.538 mẫu test.\n- Tuần 2: Đánh giá hiệu ứng mở rộng tham số (Scaling Effect) với Qwen2.5-7B lượng tử hóa NF4 4-bit trên GPU T4.\n- Tuần 3: Hoàn thiện báo cáo khoa học, hoàn thành Chương 2 Tổng quan tài liệu và phân tích chi tiết Chương 5.\n- Tuần 4: Đóng gói mã nguồn, xây dựng bản demo giao diện web tương tác bằng Streamlit để phục vụ buổi bảo vệ chính thức.\""
+  },
+  {
+    "slide_number": 27,
+    "texts": [
+      "01",
+      "1. Định lượng hạn chế Domain Gap của Encoder",
+      "Lần đầu tiên thực nghiệm và chỉ rõ sự sụt giảm 24.12 điểm % của SOTA SemViQA khi chuyển từ Wikipedia sang báo chí thời sự do giới hạn cửa sổ ngữ cảnh 384 tokens.",
+      "02",
+      "2. Chứng minh vai trò tất yếu của Semantic Dense Retrieval",
+      "Chứng minh bằng thực nghiệm rằng BM25 lexical retrieval không đủ khả năng xử lý bài báo dài; sự kết hợp BGE-M3 + RRF + Cross-Encoder là bắt buộc để đạt hiệu năng cao.",
+      "03",
+      "3. Bài học thực nghiệm về Prompt Engineering cho Small LLM",
+      "Phát hiện và đề xuất giải pháp kỹ thuật cụ thể (ràng buộc nghiêm ngặt + few-shot counter-examples) để khắc phục hiện tượng 'Supports bias' của LLM trong kiểm chứng thông tin tiếng Việt.",
+      "Đóng góp khoa học dự kiến của đề tài",
+      "27",
+      "GIẢI PHÁP VÀ KẾ HOẠCH"
+    ],
+    "tables": [],
+    "notes": "\"Đề tài hướng tới 3 đóng góp khoa học chính cho cộng đồng nghiên cứu tiếng Việt:\n1. Lần đầu tiên định lượng cụ thể hạn chế Domain Gap của các mô hình Encoder (SemViQA) khi đối mặt với văn bản ngữ cảnh dài từ báo chí thời sự.\n2. Chứng minh bằng thực nghiệm rằng truy xuất từ vựng BM25 là không đủ đối với báo chí tiếng Việt, khẳng định vai trò tất yếu của truy xuất ngữ nghĩa dense vector (BGE-M3).\n3. Cung cấp bài học thực nghiệm quý giá và giải pháp kỹ nghệ Prompting nhằm kiểm soát hiện tượng 'Supports bias' của các mô hình ngôn ngữ nhỏ trong bài toán kiểm chứng thông tin.\""
+  },
+  {
+    "slide_number": 28,
+    "texts": [
+      "Tóm lược 3 thông điệp chính của buổi Báo cáo Tiến độ:",
+      "✓ Đã hoàn thành 100% việc chuẩn hóa và hợp nhất 2 bộ dữ liệu lớn (ViWikiFC + ViFactCheck) với kho 18.828 văn bản tri thức.\u000b✓ Đã xây dựng hoàn chỉnh và chạy thông suốt pipeline toàn trình SER + TVC + RAG trên 3.538 mẫu kiểm thử.\u000b✓ Báo cáo trung thực số liệu vòng 1 (46.52%), đã định vị chính xác 2 nguyên nhân gốc rễ và đang triển khai giải pháp Prompt v2 đúng lộ trình.",
+      "Trân trọng cảm ơn TS. Nguyễn Thanh Long và Các bạn!",
+      "Kính mong nhận được sự nhận xét, góp ý quý báu của Thầy để nhóm hoàn thiện đồ án ở mức xuất sắc nhất.\u000bNhóm sẵn sàng trả lời các câu hỏi trong phần Q&A.",
+      "KẾT LUẬN",
+      "28"
+    ],
+    "tables": [],
+    "notes": "[\"Tóm lại, sau giai đoạn 1, nhóm đã hoàn thành 100% cơ sở dữ liệu và xây dựng thành công pipeline kiểm chứng toàn trình. Mặc dù số liệu vòng 1 (46.52%) chưa đạt kỳ vọng cuối cùng, nhóm đã định vị chính xác nguyên nhân gốc rễ và đang triển khai giải pháp Prompt v2 đúng lộ trình.\n\nThay mặt nhóm nghiên cứu, em xin trân trọng cảm ơn Thầy hướng dẫn TS. Nguyễn Thanh Long và các bạn đã chú ý lắng nghe. Nhóm rất mong nhận được những ý kiến đóng góp, nhận xét quý báu của Thầy để hoàn thiện đồ án tốt nhất. Xin mời Thầy và các bạn bước vào phần thảo luận Q&A!\""
+  }
+]
